@@ -308,12 +308,17 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:760px){.sheet .btn{width:auto}}
 
 /* ---------- 联系我们 ---------- */
-.contact{padding:64px 0 0;background:var(--title);color:#fff}
+.contact{position:relative;overflow:hidden;isolation:isolate;padding:64px 0 0;background:var(--title);color:#fff}
+.contact>.wrap{position:relative;z-index:1}
+.ct-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ct-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.55}
+.ct-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,68,124,.82) 0%,rgba(12,68,124,.9) 45%,var(--title) 100%)}
+@media(min-width:900px){.ct-bg img{object-position:75% 20%}.ct-bg::after{background:linear-gradient(to bottom,transparent 55%,var(--title) 100%),linear-gradient(90deg,var(--title) 0%,rgba(12,68,124,.92) 40%,rgba(12,68,124,.55) 75%,rgba(12,68,124,.7) 100%)}}
 .contact .eyebrow{color:#9CC8F0}
 .contact .sec-title{color:#fff}
 .contact :focus-visible{outline-color:rgba(255,255,255,.75)}
 .ct-grid{display:grid;gap:30px;margin-top:26px}
-@media(min-width:900px){.contact{padding-top:96px}.ct-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}}
+@media(min-width:900px){.contact{padding-top:96px}.ct-grid{max-width:620px}}
 .ct-list{list-style:none;margin:0 0 26px;padding:0}
 .ct-list li{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .ct-list li:first-child{padding-top:0}
@@ -324,9 +329,6 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .ct-val a:hover{border-bottom-color:#fff}
 .contact .btn-wa{width:100%}
 @media(min-width:760px){.contact .btn-wa{width:auto}}
-.founder{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
-.founder img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:20px;-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 96%);mask-image:linear-gradient(to bottom,#000 50%,transparent 96%)}
-.founder figcaption{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:14px;color:rgba(255,255,255,.8)}
 .foot{margin-top:56px;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.6)}
 .foot span{white-space:nowrap}
 @media(min-width:760px){.has-sendbar .foot{padding-bottom:100px}}
@@ -554,6 +556,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 
 <!-- ④ 联系我们：电话和 WhatsApp 都是 012-6352284 -->
 <section class="contact" id="contact">
+  <!-- 创始人背影：放大当背景，用渐变压暗，不抢文字 -->
+  <div class="ct-bg" aria-hidden="true"><img src="images/founder.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt=""></div>
   <div class="wrap">
     <div class="ct-grid">
       <div>
@@ -567,10 +571,6 @@ html[lang=en] .eyebrow{text-transform:uppercase}
         </ul>
         <a class="btn btn-wa" data-wa="general"><svg class="i"><use href="#i-wa"/></svg><span class="z">一键 WhatsApp</span><span class="e">WhatsApp in one tap</span></a>
       </div>
-      <figure class="founder">
-        <img src="images/founder.jpg" width="1080" height="1080" loading="lazy" decoding="async"
-          alt="KAH 创始人的背影，穿着 KAH 制服" data-alt-zh="KAH 创始人的背影，穿着 KAH 制服" data-alt-en="Back view of the KAH founder in a KAH uniform">
-      </figure>
     </div>
     <footer class="foot">
       © <span id="year"></span> KAH Air-cond &amp; Refrigerator Service · Seremban, Negeri Sembilan<br>
@@ -996,7 +996,7 @@ function userToggle() {
 ac.addEventListener('click', userToggle);
 function scheduleHint() { if (hintDone) return; clearTimeout(hintTimer); hintTimer = setTimeout(() => { if (!hintDone) hint.classList.add('show'); }, 3000); }
 function hideHintForever() { clearTimeout(hintTimer); hint.classList.remove('show'); if (!hintDone) { hintDone = true; store.set('kah_hint_done', '1'); } }
-function startAuto() { if (autoStarted) return; autoStarted = true; autoTimer = setTimeout(() => { autoRun = true; setPower(true); }, 1100); }
+function startAuto() { if (autoStarted) return; autoStarted = true; autoTimer = setTimeout(() => { autoRun = true; setPower(true); }, 5000); }
 if ('IntersectionObserver' in window) {
   new IntersectionObserver((entries) => {
     const en = entries[entries.length - 1];
