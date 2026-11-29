@@ -1,0 +1,5 @@
+# 只公开 index.html 和 images/，其余留在电脑
+KAH-网站.html
+index-*.html
+tools/
+phone-preview/
