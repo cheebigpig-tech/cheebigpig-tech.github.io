@@ -113,15 +113,25 @@ img{max-width:100%}
   .stage{order:0}
 }
 /* 小标题 = 降温的台词（2001 年就在这里） */
-.badge{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.04em}
+/* 开头小标签：像一颗温度胶囊。关机是暖色太阳慢慢转、一圈圈热浪；开机变冷色雪花、一圈圈冷气 */
+.badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:5px 16px 5px 5px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(234,88,12,.18);box-shadow:0 6px 18px rgba(234,88,12,.08);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.04em;transition:border-color .6s,box-shadow .6s}
+.badge.cold{border-color:rgba(11,108,196,.2);box-shadow:0 6px 18px rgba(11,108,196,.1)}
 html[lang=en] .badge{letter-spacing:.01em}
 .badge b{font-weight:800;color:var(--title)}
-.badge-ico{position:relative;width:22px;height:22px;flex:none}
-.badge-ico .i{position:absolute;inset:0;width:22px;height:22px;stroke-width:1.9;transition:opacity .45s ease,transform .8s cubic-bezier(.3,1.4,.5,1)}
+.badge-ico{position:relative;width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6E8,#FFD9B0);transition:background .6s}
+.badge.cold .badge-ico{background:radial-gradient(circle at 35% 30%,#F2F9FF,#BFE0FA)}
+.badge-ico::before,.badge-ico::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--hot);opacity:0;animation:badgeRing 2.8s ease-out infinite;transition:border-color .6s}
+.badge-ico::after{animation-delay:1.4s}
+.badge.cold .badge-ico::before,.badge.cold .badge-ico::after{border-color:var(--cold)}
+@keyframes badgeRing{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+.badge-ico .i{position:absolute;top:6px;left:6px;width:20px;height:20px;stroke-width:2;transition:opacity .45s ease,transform .8s cubic-bezier(.3,1.4,.5,1);animation:badgeSpin 14s linear infinite}
+.badge-ico .snow{animation-duration:9s;animation-direction:reverse}
+@keyframes badgeSpin{to{rotate:360deg}}
 .badge-ico .sun{color:var(--hot)}
 .badge-ico .snow{color:var(--cold);opacity:0;transform:rotate(-150deg) scale(.3)}
 .badge.cold .badge-ico .sun{opacity:0;transform:rotate(150deg) scale(.3)}
 .badge.cold .badge-ico .snow{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.badge-ico::before,.badge-ico::after,.badge-ico .i{animation:none}}
 .badge-txt{display:grid}
 .badge-txt .bt{grid-area:1/1;white-space:nowrap;transition:opacity .4s ease,transform .7s cubic-bezier(.3,1.4,.5,1)}
 .bt-hot{color:#B4440B}
@@ -147,7 +157,8 @@ html[lang=en] .hero-title{font-size:36px;letter-spacing:-.01em}
   .hero-title{font-size:clamp(48px,5vw,64px)}
   html[lang=en] .hero-title{font-size:clamp(44px,4.4vw,56px)}
   .badge{font-size:15px;margin-bottom:18px}
-  .badge-ico,.badge-ico .i{width:24px;height:24px}
+  .badge-ico{width:36px;height:36px}
+  .badge-ico .i{top:7px;left:7px;width:22px;height:22px}
   .hero-lead{font-size:18px;margin:20px 0 30px}
 }
 
@@ -197,7 +208,12 @@ html[lang=en] .hero-title{font-size:36px;letter-spacing:-.01em}
 .sec{padding:64px 0}
 .sec-alt{background:var(--bg-alt)}
 .eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--primary)}
-.eyebrow::before{content:"";width:10px;height:10px;flex:none;border-radius:3px;background:var(--yellow)}
+/* 小灯：一台迷你冷气，右边的指示灯在“呼吸” */
+.eyebrow{position:relative}
+.eyebrow::before{content:"";width:22px;height:10px;flex:none;border-radius:4px 4px 5px 5px;background:linear-gradient(#FFFFFF,#E3EEF8);border:1.5px solid #9EBCD9;box-shadow:inset 0 -2.5px 0 #C9DAEA}
+.eyebrow::after{content:"";position:absolute;left:15px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#22B8FF;box-shadow:0 0 6px 1px rgba(34,184,255,.85);animation:led 2.4s ease-in-out infinite}
+@keyframes led{0%,100%{opacity:1;box-shadow:0 0 7px 2px rgba(34,184,255,.9)}50%{opacity:.45;box-shadow:0 0 2px 0 rgba(34,184,255,.4)}}
+@media(prefers-reduced-motion:reduce){.eyebrow::after{animation:none}}
 html[lang=en] .eyebrow{text-transform:uppercase}
 .sec-title{color:var(--title);font-size:28px;font-weight:800;line-height:1.3}
 .sec-desc{margin:10px 0 0;max-width:42em;color:var(--muted)}
@@ -232,7 +248,6 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .svc:hover{transform:translateY(-3px);border-color:#C3D6EA;box-shadow:0 16px 34px rgba(12,68,124,.1)}
 .svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--cold),#7CC4F5);opacity:0;transition:opacity .2s}
 .svc:hover::before,.svc:has([aria-pressed=true])::before{opacity:1}
-.svc::after{content:"0" counter(svc);position:absolute;top:6px;right:14px;font-size:54px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--title);opacity:.06;pointer-events:none}
 .svc .ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(150deg,#3D8FDB,var(--title));color:#fff;box-shadow:0 6px 14px rgba(24,95,165,.25)}
 .svc-grid .chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
 .svc-wide{isolation:isolate;background:#0A2340;border-color:#0A2340;color:#fff}
@@ -241,7 +256,6 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .svc-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0A2340 25%,rgba(10,35,64,.72) 60%,rgba(10,35,64,.35))}
 .svc.svc-wide h3{color:#fff}
 .svc.svc-wide p{color:rgba(255,255,255,.75)}
-.svc-wide::after{color:#fff;opacity:.12}
 .svc-wide .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .svc-wide .chip:hover{border-color:rgba(255,255,255,.6)}
 .svc-wide .chip[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--title)}
@@ -368,6 +382,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .ct-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,68,124,.82) 0%,rgba(12,68,124,.9) 45%,var(--title) 100%)}
 @media(min-width:900px){.ct-bg img{object-position:75% 20%}.ct-bg::after{background:linear-gradient(to bottom,transparent 55%,var(--title) 100%),linear-gradient(90deg,var(--title) 0%,rgba(12,68,124,.92) 40%,rgba(12,68,124,.55) 75%,rgba(12,68,124,.7) 100%)}}
 .contact .eyebrow{color:#9CC8F0}
+.contact .eyebrow::before{background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.08));border-color:rgba(255,255,255,.45);box-shadow:inset 0 -2.5px 0 rgba(255,255,255,.18)}
+.contact .eyebrow::after{background:#7FE0FF}
 .contact .sec-title{color:#fff}
 .contact :focus-visible{outline-color:rgba(255,255,255,.75)}
 .ct-grid{display:grid;gap:30px;margin-top:26px}
