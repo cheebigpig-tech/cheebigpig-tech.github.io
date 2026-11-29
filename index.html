@@ -304,29 +304,27 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .type .more{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--primary)}
 .type .more.none{color:#8A97A5;font-weight:500}
 .type .more .i{width:15px;height:15px}
-/* 创意版：深色展示厅，按大小从房间排到厂房 */
-.types-sec{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(70% 60% at 85% 0%,rgba(61,143,219,.28),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(124,196,245,.14),transparent 70%),#071A30;color:#fff}
-.types-sec .eyebrow{color:#9CC8F0}
-.types-sec .sec-title{color:#fff}
-.types-sec .sec-desc{color:rgba(255,255,255,.7)}
-.types-sec :focus-visible{outline-color:rgba(255,255,255,.8)}
-.scale{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:13px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.7)}
-.scale i{position:relative;flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#7CC4F5,#3D8FDB 60%,var(--yellow))}
-.scale i::before,.scale i::after{content:"";position:absolute;top:50%;width:9px;height:9px;border-radius:50%;transform:translateY(-50%)}
-.scale i::before{left:0;background:#7CC4F5}
-.scale i::after{right:0;background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
-.types{counter-reset:ty;margin-top:20px}
-.types-sec .type{position:relative;counter-increment:ty;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);box-shadow:none;color:#fff}
-.types-sec .type:hover{border-color:rgba(124,196,245,.55);background:rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 1px rgba(124,196,245,.25)}
-.types-sec .type::before{content:"0" counter(ty);position:absolute;z-index:1;top:10px;left:12px;font-size:13px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.55)}
-.types-sec .type-img{background:radial-gradient(60% 55% at 50% 50%,rgba(124,196,245,.35) 0%,rgba(124,196,245,.08) 55%,transparent 75%)}
-.types-sec .type-img img{filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
-.types-sec .type:hover .type-img img{transform:scale(1.07) translateY(-2px)}
-.types-sec .type .tn{color:#fff}
-.types-sec .type .tu{color:rgba(255,255,255,.62)}
-.types-sec .type .more{color:#7CC4F5}
-.types-sec .type .more.none{color:rgba(255,255,255,.4)}
-@media(prefers-reduced-motion:reduce){.types-sec .type:hover .type-img img{transform:none}}
+/* 冷气类型：弧形焦点画廊。背景用浅色，中间一束柔和的光照着正中那台 */
+.types-sec{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-alt) 55%,#E4EFF9 100%)}
+.types-sec::before{content:"";position:absolute;z-index:-1;left:50%;top:38%;width:min(900px,140vw);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+.arc{position:relative;margin-top:30px;height:400px;perspective:1300px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.arc::after{content:"";position:absolute;z-index:0;left:50%;bottom:6px;width:min(520px,80%);height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(12,68,124,.16),rgba(12,68,124,0));pointer-events:none}
+.arc .type{position:absolute;left:50%;top:0;width:var(--cw,260px);margin-left:calc(var(--cw,260px) / -2);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.22,.8,.24,1),opacity .45s,box-shadow .35s,border-color .35s;will-change:transform,opacity}
+.arc .type:hover{transform:none}
+.arc .type.on{border-color:#A9C8E6;box-shadow:0 24px 50px rgba(12,68,124,.18),0 0 0 4px rgba(24,95,165,.08)}
+.arc .type:not(.on) .more{visibility:hidden}
+.arc .type:not(.on):hover{border-color:#B6CDE3}
+.arc .type.on .type-img img{transform:scale(1.04)}
+.arc .type .type-img img{transition:transform .6s}
+.arc-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.arc-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--title);cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.arc-btn:hover{border-color:#A9C3DD;transform:scale(1.06)}
+.arc-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arc-dots{display:flex;align-items:center;gap:6px}
+.arc-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#C4D6E8;cursor:pointer;transition:width .3s,background-color .3s}
+.arc-dot[aria-current=true]{width:24px;background:var(--primary)}
+.arc-tip{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.arc .type,.arc .type .type-img img{transition:none}}
 /* 相册：手机从底部弹出，电脑居中 */
 .sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
 .sheet-bg{position:absolute;inset:0;background:rgba(12,40,70,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}
@@ -605,9 +603,13 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   <div class="wrap">
     <p class="eyebrow"><span class="z">冷气类型</span><span class="e">Aircond types</span></p>
     <h2 class="sec-title"><span class="z">你用的是哪一种？</span><span class="e">Which one do you have?</span></h2>
-    <p class="sec-desc"><span class="z">小到房间，大到厂房。点一下，看看我们做过的现场。</span><span class="e">From a bedroom to a whole factory. Tap one to see jobs we've done.</span></p>
-    <div class="scale" aria-hidden="true"><span><span class="z">房间</span><span class="e">Room</span></span><i></i><span><span class="z">厂房</span><span class="e">Factory</span></span></div>
-    <div class="types" id="types-grid"></div>
+    <p class="sec-desc"><span class="z">小到房间，大到厂房。左右滑动，点中间那台看我们做过的现场。</span><span class="e">From a bedroom to a whole factory. Swipe, then tap the middle one to see jobs we've done.</span></p>
+    <div class="arc" id="types-grid" role="group" data-aria-zh="冷气类型画廊" data-aria-en="Aircond types gallery"></div>
+    <div class="arc-ctrl">
+      <button class="arc-btn" id="arc-prev" type="button" data-aria-zh="上一种" data-aria-en="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="arc-dots" id="arc-dots"></div>
+      <button class="arc-btn" id="arc-next" type="button" data-aria-zh="下一种" data-aria-en="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -630,8 +632,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
       </div>
     </div>
     <footer class="foot">
-      © <span id="year"></span> KAH Air-cond &amp; Refrigerator Service · Seremban, Negeri Sembilan<br>
-      <span>SSM 202203048149 (001346644-P)</span>
+      © <span id="year"></span> KAH Air-cond &amp; Refrigerator Service · Seremban, Negeri Sembilan
     </footer>
   </div>
 </section>
@@ -777,10 +778,65 @@ function renderTypes() {
     b.innerHTML = `<span class="type-img"><img src="${t.img}" width="640" height="520" loading="lazy" decoding="async" alt=""></span>
       <span class="type-body"><span class="tn">${L(t.name)}</span><span class="tu">${L(t.use)}</span>
       <span class="more${n ? '' : ' none'}"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>${n ? (lang() === 'zh' ? `${n} 张现场照片` : `${n} site photo${n > 1 ? 's' : ''}`) : (lang() === 'zh' ? '照片整理中' : 'Photos coming soon')}</span></span>`;
-    b.addEventListener('click', () => openSheet(i, b));
+    b.addEventListener('click', () => { if (arcDragged) return; if (i === arcActive) openSheet(i, b); else arcGo(i); });
     grid.appendChild(b);
   });
+  dots.textContent = '';
+  TYPES.forEach((t, i) => {
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'arc-dot'; d.setAttribute('aria-label', L(t.name));
+    d.addEventListener('click', () => arcGo(i));
+    dots.appendChild(d);
+  });
+  layoutArc();
 }
+
+/* 弧形焦点画廊：正中那台最大最近，两边沿弧线往后退 */
+const dots = $('#arc-dots');
+let arcActive = 0, arcDragged = false;
+function layoutArc() {
+  const n = TYPES.length, W = grid.clientWidth || 320, small = W < 600;
+  const cw = Math.round(Math.min(small ? W * 0.66 : 280, 300));
+  grid.style.setProperty('--cw', cw + 'px');
+  const step = cw * (small ? 0.58 : 0.74);
+  let maxH = 0;
+  [...grid.children].forEach((b, i) => {
+    let d = ((i - arcActive) % n + n) % n; if (d > n / 2) d -= n;
+    const a = Math.abs(d), show = a <= (small ? 1 : 2);
+    const x = d * step, y = a * a * 14, z = -a * 160, rot = -d * 22, s = 1 - a * 0.04;
+    b.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${rot}deg) scale(${s})`;
+    b.style.opacity = a === 0 ? '1' : show ? (a === 1 ? '.9' : '.5') : '0';
+    b.style.zIndex = String(10 - a);
+    b.style.pointerEvents = show ? '' : 'none';
+    b.classList.toggle('on', a === 0);
+    b.tabIndex = a === 0 ? 0 : -1;
+    if (show) b.removeAttribute('aria-hidden'); else b.setAttribute('aria-hidden', 'true');
+    maxH = Math.max(maxH, b.offsetHeight);
+  });
+  if (maxH) grid.style.height = (maxH + 46) + 'px';
+  [...dots.children].forEach((d, i) => d.setAttribute('aria-current', String(i === arcActive)));
+}
+function arcGo(i) { const n = TYPES.length; arcActive = ((i % n) + n) % n; layoutArc(); }
+$('#arc-prev').addEventListener('click', () => arcGo(arcActive - 1));
+$('#arc-next').addEventListener('click', () => arcGo(arcActive + 1));
+grid.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault(); arcGo(arcActive + (e.key === 'ArrowRight' ? 1 : -1));
+  grid.children[arcActive].focus({ preventScroll: true });
+});
+let arcX = null, arcY = 0;
+grid.addEventListener('pointerdown', (e) => { arcX = e.clientX; arcY = e.clientY; arcDragged = false; });
+grid.addEventListener('pointerup', (e) => {
+  if (arcX === null) return;
+  const dx = e.clientX - arcX, dy = e.clientY - arcY; arcX = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+    arcDragged = true; arcGo(arcActive + (dx < 0 ? 1 : -1));
+    setTimeout(() => { arcDragged = false; }, 350);
+  }
+});
+grid.addEventListener('pointercancel', () => { arcX = null; });
+let arcRaf = 0;
+window.addEventListener('resize', () => { if (!arcRaf) arcRaf = requestAnimationFrame(() => { arcRaf = 0; layoutArc(); }); });
 const sheet = $('#sheet');
 let sheetIdx = -1, sheetFrom = null, sheetTimer = 0;
 function renderSheetWa() {
