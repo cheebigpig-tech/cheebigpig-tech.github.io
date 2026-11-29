@@ -164,6 +164,8 @@ html[lang=en] .hero-title{font-size:36px;letter-spacing:-.01em}
 .ac-hit{position:absolute;left:43.2%;top:31.3%;width:32.3%;height:20.9%;border:0;border-radius:12px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ac-hit:focus-visible{outline-offset:2px}
 /* 冷气屏幕：网页叠上去的数字，用 matrix3d 贴合屏幕的斜度 */
+.books{opacity:0;transition:opacity .4s}
+.books.ready{opacity:1}
 .books{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent)}
 .books i{position:absolute;inset:0;background-size:calc(var(--bf) * 100%) 100%;background-position:0 0;background-repeat:no-repeat}
 .bk-w{background-image:url(images/books-warm.webp)}
@@ -942,6 +944,10 @@ const scene = $('#scene'), sceneCool = $('#scene-cool'), ac = $('#ac'), acDisp =
 const BOOKS = { x: 1013, y: 626, w: 317, h: 185, frames: 24, W: 1600, H: 1000 };
 const booksEl = $('#books'), booksCool = $('#books-cool'), booksLayers = $$('i', booksEl);
 booksEl.style.cssText = `--bx:${BOOKS.x / BOOKS.W * 100}%;--by:${BOOKS.y / BOOKS.H * 100}%;--bw:${BOOKS.w / BOOKS.W * 100}%;--bh:${BOOKS.h / BOOKS.H * 100}%;--bf:${BOOKS.frames}`;
+{ // 等背景图出来了才显示书本这一小块，不然会先看到一块补丁
+  const warmImg = $('.scene .warm'), showBooks = () => booksEl.classList.add('ready');
+  if (warmImg.complete && warmImg.naturalWidth) showBooks(); else warmImg.addEventListener('load', showBooks);
+}
 function booksFrame(f) { const p = (f / (BOOKS.frames - 1) * 100).toFixed(3) + '% 0'; booksLayers.forEach((l) => { l.style.backgroundPosition = p; }); }
 function dropBooks() {
   if (reduced) return;
