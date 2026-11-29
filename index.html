@@ -234,13 +234,13 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .svc:hover::before,.svc:has([aria-pressed=true])::before{opacity:1}
 .svc::after{content:"0" counter(svc);position:absolute;top:6px;right:14px;font-size:54px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--title);opacity:.06;pointer-events:none}
 .svc .ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(150deg,#3D8FDB,var(--title));color:#fff;box-shadow:0 6px 14px rgba(24,95,165,.25)}
-.chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.svc-grid .chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
 .svc-wide{isolation:isolate;background:#0A2340;border-color:#0A2340;color:#fff}
 .svc-photo{position:absolute;inset:0;z-index:-1}
 .svc-photo img{width:100%;height:100%;object-fit:cover;opacity:.5}
 .svc-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0A2340 25%,rgba(10,35,64,.72) 60%,rgba(10,35,64,.35))}
-.svc-wide h3{color:#fff}
-.svc-wide p{color:rgba(255,255,255,.75)}
+.svc.svc-wide h3{color:#fff}
+.svc.svc-wide p{color:rgba(255,255,255,.75)}
 .svc-wide::after{color:#fff;opacity:.12}
 .svc-wide .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .svc-wide .chip:hover{border-color:rgba(255,255,255,.6)}
