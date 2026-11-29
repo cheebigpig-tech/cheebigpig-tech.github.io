@@ -16,7 +16,7 @@ const CONFIG = {
 <title>KAH 冷气 · 森美兰冷气清洗、安装与维修</title>
 <meta name="description" content="KAH Air-cond &amp; Refrigerator Service：2001 年起在森美兰做冷气清洗、安装与维修，住家、店铺到工厂。Aircond cleaning, installation &amp; repair in Seremban since 2001.">
 <meta name="theme-color" content="#F6FAFE">
-<!-- 分享预览：在 WhatsApp / Facebook 分享网址时显示的标题和说明（放上网后再补 og:image 和 og:url） -->
+<!-- 分享预览：在 WhatsApp / Facebook 分享网址时显示的标题、说明和图片（换域名时要改 og:url / og:image / canonical） -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KAH Air-cond &amp; Refrigerator Service">
 <meta property="og:title" content="KAH 冷气 · 森美兰冷气清洗、安装与维修">
@@ -729,8 +729,8 @@ let sheetIdx = -1, sheetFrom = null, sheetTimer = 0;
 function renderSheetWa() {
   if (sheetIdx < 0) return;
   const t = TYPES[sheetIdx], l = lang();
-  $('#sheet-wa').href = waUrl((l === 'zh' ? `你好 KAH，我想咨询${t.name.zh}冷气。` : `Hi KAH, I'd like to ask about a ${t.name.en.toLowerCase()} aircond.`) + tail(l));
-  $('#sheet-wa-txt').textContent = l === 'zh' ? `咨询${t.name.zh}` : `Ask about ${t.name.en.toLowerCase()}`;
+  $('#sheet-wa').href = waUrl((l === 'zh' ? `你好 KAH，我想咨询：${t.name.zh}。` : `Hi KAH, I'd like to ask about: ${t.name.en}.`) + tail(l));
+  $('#sheet-wa-txt').textContent = l === 'zh' ? `咨询${t.name.zh}` : `Ask about ${t.name.en}`;
 }
 function renderSheet() {
   const t = TYPES[sheetIdx];
@@ -1053,7 +1053,7 @@ function applyLang(l, save) {
   $$('[data-aria-zh]').forEach((el) => el.setAttribute('aria-label', l === 'zh' ? el.dataset.ariaZh : el.dataset.ariaEn));
   $$('[data-alt-zh]').forEach((el) => { el.alt = l === 'zh' ? el.dataset.altZh : el.dataset.altEn; });
   updateWaLinks(); renderSendbar(); renderTypes();
-  if (sheetIdx >= 0) renderSheet();
+  if (sheetIdx >= 0) { renderSheet(); sheetFrom = grid.children[sheetIdx] || null; }
   if (save) store.set('kah_lang', l);
   refresh();
 }
