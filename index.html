@@ -818,6 +818,21 @@ grid.addEventListener('pointerup', (e) => {
 grid.addEventListener('pointercancel', () => { arcX = null; });
 let arcRaf = 0;
 window.addEventListener('resize', () => { if (!arcRaf) arcRaf = requestAnimationFrame(() => { arcRaf = 0; layoutArc(); }); });
+/* 画廊自己慢慢转：每 3.5 秒换下一台；客户一碰（点、拖、鼠标停在上面、键盘）就停，10 秒没动作再继续。
+   只在滑到这一区、网页在前面、相册没打开时才转 */
+{
+  const typesSec = $('#types');
+  let arcSeen = false, arcIdleUntil = 0, arcHover = false;
+  const arcHold = () => { arcIdleUntil = Date.now() + 10000; };
+  setInterval(() => {
+    if (reduced || !arcSeen || arcHover || document.hidden || !sheet.hidden || Date.now() < arcIdleUntil) return;
+    arcGo(arcActive + 1);
+  }, 3500);
+  ['pointerdown', 'keydown', 'focusin'].forEach((ev) => typesSec.addEventListener(ev, arcHold));
+  grid.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') arcHover = true; });
+  grid.addEventListener('pointerleave', () => { if (arcHover) { arcHover = false; arcHold(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { arcSeen = es[es.length - 1].isIntersecting; }, { threshold: 0.4 }).observe(grid);
+}
 const sheet = $('#sheet');
 let sheetIdx = -1, sheetFrom = null, sheetTimer = 0;
 function renderSheetWa() {
