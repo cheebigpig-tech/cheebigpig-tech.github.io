@@ -13,14 +13,14 @@ const CONFIG = {
 (function () { try { var l = localStorage.getItem('kah_lang'); if (l === 'zh' || l === 'en') document.documentElement.lang = l; } catch (e) {} })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KAH 冷气 · 森美兰冷气清洗、安装与维修</title>
-<meta name="description" content="KAH Air-cond &amp; Refrigerator Service：2001 年起在森美兰做冷气清洗、安装与维修，住家、店铺到工厂。Aircond cleaning, installation &amp; repair in Seremban since 2001.">
+<title>KAH 冷气 · 森美兰工厂冷气安装、维修与保养</title>
+<meta name="description" content="KAH Air-cond &amp; Refrigerator Service：2001 年起在森美兰为工厂做冷气、冷水机、冷却塔的安装、维修与定期保养。Factory aircond, chiller &amp; cooling tower installation, repair and maintenance in Seremban since 2001.">
 <meta name="theme-color" content="#F6FAFE">
 <!-- 分享预览：在 WhatsApp / Facebook 分享网址时显示的标题、说明和图片（换域名时要改 og:url / og:image / canonical） -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KAH Air-cond &amp; Refrigerator Service">
-<meta property="og:title" content="KAH 冷气 · 森美兰冷气清洗、安装与维修">
-<meta property="og:description" content="2001 年起，住家、店铺、工厂的冷气清洗、安装与维修。任何冷气免费检查，没有隐藏费用。WhatsApp 012-6352284">
+<meta property="og:title" content="KAH 冷气 · 森美兰工厂冷气安装、维修与保养">
+<meta property="og:description" content="2001 年起，工厂冷气、冷水机、冷却塔的安装、维修与定期保养。任何冷气免费检查，没有隐藏费用。WhatsApp 012-6352284">
 <meta property="og:locale" content="zh_MY">
 <meta property="og:url" content="https://cheebigpig-tech.github.io/">
 <meta property="og:image" content="https://cheebigpig-tech.github.io/images/og.jpg">
@@ -225,66 +225,33 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .sec-desc{margin:10px 0 0;max-width:42em;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
 @media(min-width:900px){.sec{padding:96px 0}.sec-title{font-size:36px}}
-.step{display:flex;align-items:center;gap:10px;margin:30px 0 14px;font-size:15px;font-weight:800;color:var(--title)}
-.step-n{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--title);color:#fff;font-size:13px}
 
-/* ---------- 服务 ---------- */
-.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.place-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px 14px;border-radius:var(--r-card);border:1.5px solid var(--line);background:#fff;color:var(--text);font:inherit;text-align:center;cursor:pointer;transition:border-color .15s,background-color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
-.place-btn:hover{border-color:#A9C3DD}
-.place-btn .pi{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--bg-alt);color:var(--primary);transition:background-color .15s,color .15s}
-.place-btn .pi .i{width:26px;height:26px}
-.place-btn b{font-size:16px;color:var(--title)}
-.place-btn small{font-size:12.5px;line-height:1.4;color:var(--muted)}
-.place-btn[aria-pressed=true]{border-color:var(--primary);background:#F1F7FD;box-shadow:0 0 0 3px rgba(24,95,165,.12)}
-.place-btn[aria-pressed=true] .pi{background:var(--primary);color:#fff}
-@media(max-width:420px){.place-btn small{display:none}}
-/* 创意版：选中变实心深蓝；卡片大号编号；工厂卡用真实工程照片 */
-.place-btn{position:relative;padding:20px 8px 16px;transition:border-color .15s,background-color .2s,box-shadow .2s,transform .2s}
-.place-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(12,68,124,.08)}
-.place-btn .pi{width:52px;height:52px;border-radius:16px}
-.place-btn[aria-pressed=true]{background:linear-gradient(160deg,var(--primary),var(--title));border-color:var(--title);box-shadow:0 12px 26px rgba(12,68,124,.25)}
-.place-btn[aria-pressed=true] b{color:#fff}
-.place-btn[aria-pressed=true] small{color:rgba(255,255,255,.75)}
-.place-btn[aria-pressed=true] .pi{background:rgba(255,255,255,.16);color:#fff}
-.place-btn::after{content:"";position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);background:#fff}
-.place-btn[aria-pressed=true]::after{border-color:var(--yellow);background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230C447C' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
-.svc-grid{counter-reset:svc}
-.svc{position:relative;overflow:hidden;counter-increment:svc;transition:transform .2s,box-shadow .2s,border-color .2s}
-.svc:hover{transform:translateY(-3px);border-color:#C3D6EA;box-shadow:0 16px 34px rgba(12,68,124,.1)}
-.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--cold),#7CC4F5);opacity:0;transition:opacity .2s}
-.svc:hover::before,.svc:has([aria-pressed=true])::before{opacity:1}
-.svc .ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(150deg,#3D8FDB,var(--title));color:#fff;box-shadow:0 6px 14px rgba(24,95,165,.25)}
-.svc-grid .chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
-.svc-wide{isolation:isolate;background:#0A2340;border-color:#0A2340;color:#fff}
-.svc-photo{position:absolute;inset:0;z-index:-1}
-.svc-photo img{width:100%;height:100%;object-fit:cover;opacity:.5}
-.svc-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0A2340 25%,rgba(10,35,64,.72) 60%,rgba(10,35,64,.35))}
-.svc.svc-wide h3{color:#fff}
-.svc.svc-wide p{color:rgba(255,255,255,.75)}
-.svc-wide .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.svc-wide .chip:hover{border-color:rgba(255,255,255,.6)}
-.svc-wide .chip[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--title)}
-.svc-wide .ico{background:rgba(255,255,255,.14);box-shadow:none}
-.svc-wide :focus-visible{outline-color:rgba(255,255,255,.8)}
-@media(min-width:760px){.svc-wide{padding:34px 30px}}
-@media(prefers-reduced-motion:reduce){.place-btn:hover,.svc:hover{transform:none}}
-.svc-grid{display:grid;gap:16px}
-@media(min-width:760px){.svc-grid{grid-template-columns:1fr 1fr;gap:20px}}
-.svc{padding:22px}
-.svc-wide{grid-column:1/-1}
-.svc-head{display:flex;align-items:flex-start;gap:14px}
-.ico{width:44px;height:44px;flex:none;border-radius:12px;background:var(--bg-alt);color:var(--primary);display:grid;place-items:center}
+/* ---------- 工厂常遇到的问题 ---------- */
+.ico{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#3D8FDB,var(--title));color:#fff;box-shadow:0 6px 14px rgba(24,95,165,.25)}
 .ico .i{width:24px;height:24px}
-.svc h3{font-size:18px;line-height:1.4;color:var(--title)}
-.svc p{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);font:inherit;font-size:14.5px;line-height:1;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
-.chip:hover{border-color:#B3CCE4}
-.chip .i{display:none;width:15px;height:15px;stroke-width:2.6}
-.chip[aria-pressed=true]{background:#E6F1FC;border-color:var(--primary);color:var(--title);font-weight:700}
-.chip[aria-pressed=true] .i{display:block}
-.svc-unsure{grid-column:1/-1;display:grid;gap:20px;padding:24px 22px;background:linear-gradient(135deg,#FFF8DC 0%,#FFFFFF 60%)}
+.pain-grid{display:grid;gap:16px;margin-top:30px}
+@media(min-width:760px){.pain-grid{grid-template-columns:1fr 1fr;gap:20px}}
+.pain{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:14px;padding:22px;transition:border-color .3s,box-shadow .3s}
+.pain::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--hot),#FFC46B);opacity:.85}
+.pain:hover{border-color:#C3D6EA;box-shadow:0 14px 30px rgba(12,68,124,.08)}
+.pain .ico{background:#FFF1E4;color:var(--hot);box-shadow:none}
+.pain h3{font-size:18px;line-height:1.4;color:var(--title)}
+.pain p{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.pain-note{display:flex;align-items:center;gap:8px;margin:22px 0 0;font-weight:700;color:var(--primary)}
+.pain-note .i{width:20px;height:20px;flex:none;color:var(--cold)}
+
+/* ---------- 为什么选 KAH ---------- */
+.why-grid{display:grid;gap:14px;margin:30px 0 26px}
+@media(min-width:760px){.why-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.why{padding:22px;border-radius:var(--r-card);background:#fff;border:1px solid var(--line)}
+.why-big{display:flex;align-items:baseline;height:48px;margin-bottom:10px;font-size:44px;font-weight:800;line-height:1;color:var(--primary)}
+.why-big small{font-size:18px;font-weight:700}
+.why-big .i{width:40px;height:40px;align-self:center;color:var(--primary)}
+.why h3{font-size:18px;line-height:1.4;color:var(--title)}
+.why p{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+
+/* ---------- 请师傅上门（全站唯一的动作） ---------- */
+.svc-unsure{display:grid;gap:20px;padding:24px 22px;background:linear-gradient(135deg,#FFF8DC 0%,#FFFFFF 60%)}
 .voices{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .voice{padding:8px 14px;border-radius:16px 16px 16px 4px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(12,68,124,.05);font-size:14.5px;line-height:1.5}
 .voice:nth-child(2){margin-left:28px}
@@ -296,17 +263,6 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   .svc-unsure{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:36px;padding:30px 34px}
   .unsure-copy h3{font-size:22px}
   .unsure-copy .btn{width:auto}
-}
-.sendbar{position:fixed;z-index:45;left:50%;bottom:20px;width:min(660px,calc(100% - 32px));display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px rgba(12,68,124,.14);opacity:0;visibility:hidden;transform:translate(-50%,24px);transition:transform .28s,opacity .28s,visibility 0s linear .28s}
-.sendbar.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:transform .28s,opacity .28s}
-.sb-clear{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
-.sb-clear:hover{color:var(--text);border-color:#B6CDE3}
-.sb-clear .i{width:16px;height:16px;stroke-width:2.2}
-.sb-text{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14.5px}
-.sb-send{flex:none;height:44px;padding:0 18px;border-radius:999px}
-@media(max-width:759px){
-  .sendbar{left:0;right:0;bottom:0;width:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:16px 16px 0 0;transform:translateY(100%)}
-  .sendbar.show{transform:none}
 }
 
 /* ---------- 冷气类型：按钮（模型）→ 点进去看真实照片 ---------- */
@@ -406,7 +362,6 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:760px){.contact .btn-wa{width:auto}}
 .foot{margin-top:56px;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.6)}
 .foot span{white-space:nowrap}
-@media(min-width:760px){.has-sendbar .foot{padding-bottom:100px}}
 
 /* ---------- 电脑：右下角 WhatsApp；手机：底部 WhatsApp ---------- */
 .fab{position:fixed;z-index:44;right:22px;bottom:22px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(31,168,85,.35);transition:transform .2s}
@@ -471,7 +426,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
       <span class="brand-txt"><small>AIR-COND &amp;</small><small>REFRIGERATOR</small></span>
     </a>
     <nav class="nav-links" data-aria-zh="主导航" data-aria-en="Main">
-      <a href="#services"><span class="z">服务项目</span><span class="e">Services</span></a>
+      <a href="#why"><span class="z">为什么选我们</span><span class="e">Why KAH</span></a>
       <a href="#types"><span class="z">冷气类型</span><span class="e">Aircond types</span></a>
       <a href="#contact"><span class="z">联系我们</span><span class="e">Contact</span></a>
     </nav>
@@ -492,17 +447,17 @@ html[lang=en] .eyebrow{text-transform:uppercase}
       <p class="badge" id="badge">
         <span class="badge-ico" aria-hidden="true"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i snow"><use href="#i-snow"/></svg></span>
         <span class="badge-txt">
-          <span class="sr"><span class="z">森美兰四季都是夏天，2001 年起，降温交给我们。</span><span class="e">It's summer all year in Negeri Sembilan. We've been cooling it down since 2001.</span></span>
+          <span class="sr"><span class="z">森美兰四季都是夏天，我们已经做了 <span data-years>25</span> 年。</span><span class="e">It's summer all year in Negeri Sembilan. We've been keeping it cool for <span data-years>25</span> years.</span></span>
           <span class="bt bt-hot" aria-hidden="true"><span class="z">森美兰，四季都是夏天</span><span class="e">Summer all year in Negeri Sembilan</span></span>
-          <span class="bt bt-cool" aria-hidden="true"><span class="z"><b>2001</b> 年起，降温交给我们</span><span class="e">Cooling it down since <b>2001</b></span></span>
+          <span class="bt bt-cool" aria-hidden="true"><span class="z">已经做了 <b data-years>25</b> 年</span><span class="e"><b data-years>25</b> years of keeping it cool</span></span>
         </span>
       </p>
       <h1 class="hero-title">
-        <span class="l1"><span class="z">让每个空间</span><span class="e">Keep every space</span></span>
-        <span class="l2"><span class="z split">凉得刚刚好</span><span class="e split">perfectly cool</span></span>
+        <span class="l1"><span class="z">工厂的冷气</span><span class="e">Your factory's aircond</span></span>
+        <span class="l2"><span class="z split">一刻都不能停</span><span class="e split">can't afford to stop</span></span>
       </h1>
-      <p class="hero-lead"><span class="z">住家、店铺、工厂的冷气清洗、安装与维修。任何冷气免费检查，没有隐藏费用。</span><span class="e">Aircond cleaning, installation and repair for homes, shops and factories. Free check for any aircond, no hidden charges.</span></p>
-      <div class="hero-cta"><a class="btn btn-wa" data-wa="general"><svg class="i"><use href="#i-wa"/></svg><span class="z">WhatsApp 预约</span><span class="e">Book on WhatsApp</span></a></div>
+      <p class="hero-lead"><span class="z">工厂冷气、冷水机、冷却塔的安装、维修和定期保养。任何冷气免费检查，没有隐藏费用。</span><span class="e">Installation, repair and regular maintenance of factory aircond, chillers and cooling towers. Free check for any aircond, no hidden charges.</span></p>
+      <div class="hero-cta"><a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a></div>
     </div>
 
     <div class="stage" id="stage">
@@ -528,96 +483,63 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   </div>
 </section>
 
-<!-- ② 服务 -->
-<section class="sec" id="services">
+<!-- ② 工厂常遇到的问题（4 个都是用户确认亲眼见过的；不写数字） -->
+<section class="sec" id="problems">
   <div class="wrap">
-    <p class="eyebrow"><span class="z">服务项目</span><span class="e">Services</span></p>
-    <h2 class="sec-title" id="services-title" tabindex="-1"><span class="z">你需要什么？可以多选</span><span class="e">What do you need? Pick as many as you like</span></h2>
-    <p class="sec-desc"><span class="z">点选你需要的项目，选好后按下方的 WhatsApp，一次发给我们。</span><span class="e">Tap what you need, then press WhatsApp below to send it all to us in one go.</span></p>
+    <p class="eyebrow"><span class="z">工厂常遇到的问题</span><span class="e">Common factory problems</span></p>
+    <h2 class="sec-title"><span class="z">这些情况，你的工厂有没有？</span><span class="e">Does your factory have any of these?</span></h2>
+    <p class="sec-desc"><span class="z">冷气不只是凉不凉，它关系到生产、员工和成本。</span><span class="e">Aircond isn't just about feeling cool. It affects your production, your staff and your costs.</span></p>
+    <div class="pain-grid">
+      <article class="card pain"><span class="ico"><svg class="i"><use href="#i-wrench"/></svg></span><div>
+        <h3><span class="z">冷气坏了，要停工</span><span class="e">Aircond breaks down, work stops</span></h3>
+        <p><span class="z">生产线停下来等师傅，订单可能因此延误。</span><span class="e">The line stops while you wait for a technician, and orders can be delayed.</span></p>
+      </div></article>
+      <article class="card pain"><span class="ico"><svg class="i"><use href="#i-sun"/></svg></span><div>
+        <h3><span class="z">厂房太热，员工累、出错多</span><span class="e">Too hot, staff tired and making mistakes</span></h3>
+        <p><span class="z">员工的健康、心情和工作效率，都会受影响。</span><span class="e">Your staff's health, mood and productivity all take a hit.</span></p>
+      </div></article>
+      <article class="card pain"><span class="ico"><svg class="i"><use href="#i-factory"/></svg></span><div>
+        <h3><span class="z">机器和产品怕热</span><span class="e">Machines and products don't like heat</span></h3>
+        <p><span class="z">温度不稳，机器容易出状况，产品品质也会受影响。</span><span class="e">Unstable temperature means more machine trouble and lower product quality.</span></p>
+      </div></article>
+      <article class="card pain"><span class="ico"><svg class="i"><use href="#i-gauge"/></svg></span><div>
+        <h3><span class="z">电费越来越高</span><span class="e">Power bills keep going up</span></h3>
+        <p><span class="z">冷气和冷水机很久没保养，会越来越吃电。</span><span class="e">Aircond and chillers that haven't been serviced in a while use more and more power.</span></p>
+      </div></article>
+    </div>
+    <p class="pain-note"><svg class="i" aria-hidden="true"><use href="#i-snow"/></svg><span><span class="z">这些问题，很多可以靠定期保养提前避免。</span><span class="e">Many of these can be prevented with regular maintenance.</span></span></p>
+  </div>
+</section>
 
-    <div class="step"><span class="step-n">1</span><span><span class="z">你的场所</span><span class="e">Your place</span></span></div>
-    <div class="places">
-      <button class="place-btn" type="button" aria-pressed="false" data-place="home"><span class="pi"><svg class="i"><use href="#i-home"/></svg></span><b><span class="z">住家</span><span class="e">Home</span></b><small><span class="z">公寓、排屋、独立式</span><span class="e">Condo, terrace, bungalow</span></small></button>
-      <button class="place-btn" type="button" aria-pressed="false" data-place="shop"><span class="pi"><svg class="i"><use href="#i-shop"/></svg></span><b><span class="z">店铺</span><span class="e">Shop</span></b><small><span class="z">店面、办公室、餐厅</span><span class="e">Shop, office, restaurant</span></small></button>
-      <button class="place-btn" type="button" aria-pressed="false" data-place="factory"><span class="pi"><svg class="i"><use href="#i-factory"/></svg></span><b><span class="z">工厂</span><span class="e">Factory</span></b><small><span class="z">工厂、仓库、大型系统</span><span class="e">Factory, warehouse, large systems</span></small></button>
+<!-- ③ 为什么选 KAH（只写真的事实） + 请师傅上门（全站唯一的动作） -->
+<section class="sec sec-alt" id="why">
+  <div class="wrap">
+    <p class="eyebrow"><span class="z">为什么选 KAH</span><span class="e">Why KAH</span></p>
+    <h2 class="sec-title"><span class="z">把工厂的冷气交给我们</span><span class="e">Leave your factory's aircond to us</span></h2>
+    <div class="why-grid">
+      <div class="why"><b class="why-big"><span data-years>25</span><small><span class="z"> 年</span><span class="e"> years</span></small></b>
+        <h3><span class="z">做了 <span data-years>25</span> 年</span><span class="e"><span data-years>25</span> years in the trade</span></h3>
+        <p><span class="z">从 2001 年开始，一直做到现在。</span><span class="e">Since 2001, and still going today.</span></p></div>
+      <div class="why"><b class="why-big"><svg class="i" aria-hidden="true"><use href="#i-factory"/></svg></b>
+        <h3><span class="z">这些工厂都是我们的客户</span><span class="e">These factories are our clients</span></h3>
+        <p><span class="z">Perodua、Micron、CeramTec……首页那一排标志，都是我们服务的公司。</span><span class="e">Perodua, Micron, CeramTec… every logo at the top of this page is a company we serve.</span></p></div>
+      <div class="why"><b class="why-big"><svg class="i" aria-hidden="true"><use href="#i-ac"/></svg></b>
+        <h3><span class="z">大系统一站做</span><span class="e">Large systems, one team</span></h3>
+        <p><span class="z">风管式冷气、冷水机、冷房、冷却塔，从供应、安装、维修到定期保养。</span><span class="e">Ducted aircond, chillers, cool rooms and cooling towers: supply, installation, repair and regular maintenance.</span></p></div>
     </div>
 
-    <div class="step"><span class="step-n">2</span><span><span class="z">需要的项目</span><span class="e">What you need</span></span></div>
-    <div class="svc-grid">
-      <article class="card svc">
-        <div class="svc-head"><span class="ico"><svg class="i"><use href="#i-drop"/></svg></span><div>
-          <h3><span class="z">冷气清洗</span><span class="e">Aircond cleaning</span></h3>
-          <p><span class="z">很久没洗、有异味或不够冷，可以选化学清洗。</span><span class="e">Not cleaned in a while, smelly or not cold enough? Choose chemical cleaning.</span></p>
-        </div></div>
-        <div class="chips">
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">普通清洗</span><span class="e">Normal cleaning</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">化学清洗</span><span class="e">Chemical cleaning</span></button>
-        </div>
-      </article>
-      <article class="card svc">
-        <div class="svc-head"><span class="ico"><svg class="i"><use href="#i-wrench"/></svg></span><div>
-          <h3><span class="z">检查与维修</span><span class="e">Check &amp; repair</span></h3>
-          <p><span class="z">选你遇到的情况，可以选几个。</span><span class="e">Pick the problems you have. More than one is fine.</span></p>
-        </div></div>
-        <div class="chips">
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">冷气打不开</span><span class="e">Won't turn on</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">出风不冷</span><span class="e">Not cold</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">冷得不均匀</span><span class="e">Uneven cooling</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">冷气滴水</span><span class="e">Water dripping</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">有噪音</span><span class="e">Noisy</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">有异味</span><span class="e">Bad smell</span></button>
-        </div>
-      </article>
-      <article class="card svc">
-        <div class="svc-head"><span class="ico"><svg class="i"><use href="#i-ac"/></svg></span><div>
-          <h3><span class="z">冷气供应与安装</span><span class="e">Supply &amp; installation</span></h3>
-          <p><span class="z">各品牌，逆变与非逆变都可以。</span><span class="e">All brands, inverter and non-inverter.</span></p>
-        </div></div>
-        <div class="chips">
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">新装冷气</span><span class="e">New installation</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">搬迁冷气</span><span class="e">Relocation</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">更换冷气</span><span class="e">Replacement</span></button>
-        </div>
-      </article>
-      <article class="card svc">
-        <div class="svc-head"><span class="ico"><svg class="i"><use href="#i-gauge"/></svg></span><div>
-          <h3><span class="z">零件与其他</span><span class="e">Parts &amp; others</span></h3>
-          <p><span class="z">加气、零件和铜管。</span><span class="e">Gas top-up, parts and copper piping.</span></p>
-        </div></div>
-        <div class="chips">
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">加气</span><span class="e">Gas top-up</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">更换零件</span><span class="e">Parts replacement</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">延长铜管</span><span class="e">Copper pipe extension</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">拆卸冷气</span><span class="e">Dismantling</span></button>
-        </div>
-      </article>
-      <article class="card svc svc-wide">
-        <span class="svc-photo" aria-hidden="true"><img src="images/ceramtec-after.jpg" width="640" height="556" loading="lazy" decoding="async" alt=""></span>
-        <div class="svc-head"><span class="ico"><svg class="i"><use href="#i-factory"/></svg></span><div>
-          <h3><span class="z">工厂与商业系统</span><span class="e">Factory &amp; commercial systems</span></h3>
-          <p><span class="z">大型系统的供应、安装、维修与保养。</span><span class="e">Supply, installation, repair and maintenance of large systems.</span></p>
-        </div></div>
-        <div class="chips">
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">风管式冷气</span><span class="e">Ducted aircond</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">冷水机</span><span class="e">Chiller</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">冷房</span><span class="e">Cool room</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">冷却塔</span><span class="e">Cooling tower</span></button>
-          <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg><span class="z">定期保养</span><span class="e">Regular maintenance</span></button>
-        </div>
-      </article>
-      <article class="card svc-unsure">
+    <article class="card svc-unsure">
         <div class="voices">
-          <p class="voice"><span class="z">「好像没以前那么冷……」</span><span class="e">“It's not as cold as it used to be…”</span></p>
-          <p class="voice"><span class="z">「半夜有怪声，是不是坏了？」</span><span class="e">“Strange noises at night. Is it broken?”</span></p>
-          <p class="voice"><span class="z">「到底该洗，还是该修？」</span><span class="e">“Does it need cleaning, or repair?”</span></p>
+          <p class="voice"><span class="z">「冷气又坏了，生产线等不了！」</span><span class="e">“The aircond's down again. The line can't wait!”</span></p>
+          <p class="voice"><span class="z">「厂房越来越热，员工一直投诉。」</span><span class="e">“It keeps getting hotter. Staff keep complaining.”</span></p>
+          <p class="voice"><span class="z">「电费怎么越来越贵？」</span><span class="e">“Why does the power bill keep going up?”</span></p>
         </div>
         <div class="unsure-copy">
-          <h3><span class="z">说不出是什么问题？没关系。</span><span class="e">Can't tell what's wrong? That's fine.</span></h3>
-          <p><span class="z">不用自己判断，我们上门看清楚再说。</span><span class="e">No need to figure it out yourself. We'll come over and take a proper look.</span></p>
+          <h3><span class="z">不知道问题出在哪？没关系。</span><span class="e">Not sure what's wrong? That's fine.</span></h3>
+          <p><span class="z">不用自己判断，师傅上门看清楚再说。任何冷气免费检查，没有隐藏费用。</span><span class="e">No need to figure it out yourself. We'll come over and take a proper look. Free check for any aircond, no hidden charges.</span></p>
           <a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a>
         </div>
-      </article>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -662,13 +584,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 </main>
 
 <a class="fab" data-wa="general" data-aria-zh="WhatsApp 我们" data-aria-en="WhatsApp us"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></a>
-<div class="mbar"><a class="btn btn-wa" data-wa="general"><svg class="i"><use href="#i-wa"/></svg><span class="z">WhatsApp 预约</span><span class="e">Book on WhatsApp</span></a></div>
-
-<div class="sendbar" id="sendbar">
-  <button class="sb-clear" id="sb-clear" type="button" data-aria-zh="清除已选项目" data-aria-en="Clear selection"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-  <div class="sb-text" id="sb-text" aria-live="polite"></div>
-  <a class="btn btn-wa sb-send" id="sb-send" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span class="z">WhatsApp 发送</span><span class="e">Send</span></a>
-</div>
+<div class="mbar"><a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a></div>
 
 <!-- 冷气类型的相册 -->
 <div class="sheet" id="sheet" hidden>
@@ -716,22 +632,16 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rand = (a, b) => a + Math.random() * (b - a);
 const smooth = (t) => t * t * (3 - 2 * t);
 
-/* ===================== WhatsApp（号码读 CONFIG；场所选了就自动写进去） ===================== */
+/* ===================== WhatsApp（号码读 CONFIG；信息末尾留工厂名称和地址给客户填） ===================== */
 const intl = (n) => '60' + String(n).replace(/\D/g, '').replace(/^0/, '');
 const telHref = (n) => 'tel:+' + intl(n);
 const waUrl = (text) => `https://wa.me/${intl(CONFIG.whatsapp)}?text=${encodeURIComponent(text)}`;
-const PLACES = { home: { zh: '住家', en: 'Home' }, shop: { zh: '店铺', en: 'Shop' }, factory: { zh: '工厂', en: 'Factory' } };
-let place = null;
-function tail(l) {
-  const p = place ? PLACES[place][l] : (l === 'zh' ? '（住家/店铺/工厂）' : '(home / shop / factory)');
-  return l === 'zh' ? `\n\n场所：${p}\n地址：` : `\n\nPlace: ${p}\nAddress: `;
-}
+const tail = (l) => (l === 'zh' ? '\n\n公司/工厂名称：\n地址：' : '\n\nCompany / factory name:\nAddress: ');
 const OPENING = {
-  general: { zh: '你好 KAH，我想咨询冷气服务。', en: "Hi KAH, I'd like to ask about aircond service." },
+  general: { zh: '你好 KAH，我想咨询工厂冷气服务。', en: "Hi KAH, I'd like to ask about aircond service for our factory." },
   egg: { zh: '你好 KAH，我想预约免费检查冷气（从网站彩蛋来的 😆）。', en: "Hi KAH, I'd like to book a free aircond check (found the website easter egg 😆)." },
-  visit: { zh: '你好 KAH，我的冷气好像有问题，但说不清楚是什么，想请你们上门检查。', en: "Hi KAH, something seems wrong with my aircond but I'm not sure what. Could you come and check?" },
+  visit: { zh: '你好 KAH，我们工厂的冷气想请你们派师傅上门看看。', en: "Hi KAH, we'd like you to send someone to check the aircond at our factory." },
 };
-const listMsg = (names, l) => (l === 'zh' ? '你好 KAH，我想咨询以下服务：\n' : "Hi KAH, I'd like to ask about:\n") + names.map((n) => '• ' + n).join('\n');
 function fillNumbers() {
   $$('[data-num]').forEach((el) => { el.textContent = CONFIG[el.dataset.num]; });
   $$('[data-call]').forEach((a) => { a.href = telHref(CONFIG.call); });
@@ -740,30 +650,9 @@ function updateWaLinks() {
   const l = lang();
   $$('[data-wa]').forEach((a) => { a.href = waUrl(OPENING[a.dataset.wa][l] + tail(l)); a.target = '_blank'; a.rel = 'noopener'; });
 }
-
-/* ===================== 服务：场所 + 多选 + 发送栏 ===================== */
-const chips = $$('.chip');
-const placeBtns = $$('.place-btn');
-const sendbar = $('#sendbar'), sbText = $('#sb-text'), sbSend = $('#sb-send');
-const selectedNames = (l) => chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.querySelector(l === 'zh' ? '.z' : '.e').textContent.trim());
-function renderSendbar() {
-  const l = lang();
-  const names = selectedNames(l);
-  const on = names.length > 0;
-  sendbar.classList.toggle('show', on);
-  document.body.classList.toggle('has-sendbar', on);
-  if (!on) return;
-  const pl = place ? PLACES[place][l] + ' · ' : '';
-  sbText.textContent = pl + (l === 'zh' ? `已选 ${names.length} 项：${names.join('、')}` : `${names.length} selected: ${names.join(', ')}`);
-  sbSend.href = waUrl(listMsg(names, l) + tail(l));
-}
-placeBtns.forEach((b) => b.addEventListener('click', () => {
-  place = place === b.dataset.place ? null : b.dataset.place;
-  placeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.place === place)));
-  updateWaLinks(); renderSendbar(); renderSheetWa();
-}));
-chips.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); renderSendbar(); }));
-$('#sb-clear').addEventListener('click', () => { chips.forEach((c) => c.setAttribute('aria-pressed', 'false')); renderSendbar(); $('#services-title').focus({ preventScroll: true }); });
+/* 做了几年：从 2001 年自动算，明年自动变 26 */
+const FOUNDED = 2001;
+function fillYears() { const y = String(new Date().getFullYear() - FOUNDED); $$('[data-years]').forEach((el) => { el.textContent = y; }); }
 
 /* ===================== 冷气类型：按钮 + 相册 ===================== */
 const TYPES = [
@@ -1202,13 +1091,13 @@ $$('[data-egg-close]').forEach((el) => el.addEventListener('click', closeEgg));
 eggWa.addEventListener('click', () => setTimeout(closeEgg, 0));
 
 /* ===================== 语言 ===================== */
-const TITLE = { zh: 'KAH 冷气 · 森美兰冷气清洗、安装与维修', en: 'KAH Air-cond · Aircond cleaning, installation & repair in Seremban' };
+const TITLE = { zh: 'KAH 冷气 · 森美兰工厂冷气安装、维修与保养', en: 'KAH Air-cond · Factory aircond installation, repair & maintenance in Seremban' };
 function applyLang(l, save) {
   root.lang = l;
   document.title = TITLE[l];
   $$('[data-aria-zh]').forEach((el) => el.setAttribute('aria-label', l === 'zh' ? el.dataset.ariaZh : el.dataset.ariaEn));
   $$('[data-alt-zh]').forEach((el) => { el.alt = l === 'zh' ? el.dataset.altZh : el.dataset.altEn; });
-  updateWaLinks(); renderSendbar(); renderTypes();
+  updateWaLinks(); renderTypes();
   if (sheetIdx >= 0) { renderSheet(); sheetFrom = grid.children[sheetIdx] || null; }
   if (save) store.set('kah_lang', l);
   refresh();
@@ -1227,6 +1116,7 @@ document.head.appendChild(ld);
 
 splitTitle();
 fillNumbers();
+fillYears();
 $('#year').textContent = new Date().getFullYear();
 applyLang(lang(), false);
 if (reduced) { autoStarted = true; setPower(true); scheduleHint(); }
