@@ -327,31 +327,24 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 /* 冷气类型：弧形焦点画廊。背景用浅色，中间一束柔和的光照着正中那台 */
 .types-sec{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-alt) 55%,#E4EFF9 100%)}
 .types-sec::before{content:"";position:absolute;z-index:-1;left:50%;top:38%;width:min(900px,140vw);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
-/* 设备：区块钉住，往下滑时一台一台从右往左经过（没开 JS / 减少动态时 = 普通横向滑） */
-.hs-track{display:flex;gap:20px;margin-top:26px;padding:10px 16px 26px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.hs-track .type{flex:none;width:min(70vw,270px);scroll-snap-align:center}
-.types-sec.hs.on{padding:0;overflow:clip}
-.hs.on .hs-pin{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.hs.on .hs-track{overflow:visible;scroll-snap-type:none;width:max-content;padding-left:max(16px,calc((100vw - 1160px) / 2 + 24px));padding-right:max(16px,calc((100vw - 1160px) / 2 + 24px));will-change:transform}
-.hs-bar{display:none;width:min(220px,50vw);height:3px;margin:4px auto 0;border-radius:3px;background:#D5E3F0;overflow:hidden}
-.hs.on .hs-bar{display:block}
-.hs-bar i{display:block;width:100%;height:100%;background:var(--primary);transform-origin:0 50%;transform:scaleX(0)}
-/* 设备图跟着鼠标轻轻倾斜，表面扫过一道冷光（只在有鼠标的电脑上） */
-@media(hover:hover) and (pointer:fine){
-  .hs-track .type{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
-  .hs-track .type.tilting{transition:transform .15s linear,box-shadow .35s,border-color .35s;box-shadow:0 22px 44px rgba(12,68,124,.16)}
-  .type .type-img::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),rgba(200,236,255,.7),rgba(200,236,255,0) 62%)}
-  .type.tilting .type-img::after{opacity:1}
-}
-
-/* 首页图滑动放大：冷气开着的那张图，从小框慢慢放大到满屏 */
-.zm{position:relative;height:210vh;background:#FBF7F2}
-.zm-pin{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));overflow:hidden}
-.zm-frame{position:absolute;inset:0;overflow:hidden;transform:scale(var(--s,.55));border-radius:calc(26px / var(--s,.55));box-shadow:0 30px 80px rgba(12,68,124,calc(.22 * (1 - var(--p,0))));will-change:transform}
-.zm-frame img{width:100%;height:100%;object-fit:cover;object-position:62% 45%;display:block}
-.zm-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,68,124,0) 45%,rgba(12,68,124,.38));opacity:var(--o,0)}
-.zm-cap{position:absolute;z-index:1;left:16px;right:16px;bottom:11%;margin:0;text-align:center;color:#fff;font-size:clamp(28px,5vw,58px);font-weight:900;line-height:1.2;letter-spacing:.02em;text-shadow:0 2px 28px rgba(12,68,124,.5);opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 16px))}
-@media(prefers-reduced-motion:reduce){.zm{height:auto}.zm-pin{position:relative;top:0;height:70vh}.zm-frame{transform:none;border-radius:0}.zm-cap,.zm-frame::after{opacity:1;transform:none}}
+.arc{position:relative;margin-top:30px;height:400px;perspective:1300px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.arc::after{content:"";position:absolute;z-index:0;left:50%;bottom:6px;width:min(520px,80%);height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(12,68,124,.16),rgba(12,68,124,0));pointer-events:none}
+.arc .type{position:absolute;left:50%;top:0;width:var(--cw,260px);margin-left:calc(var(--cw,260px) / -2);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.22,.8,.24,1),opacity .45s,box-shadow .35s,border-color .35s;will-change:transform,opacity}
+.arc .type:hover{transform:none}
+.arc .type.on{border-color:#A9C8E6;box-shadow:0 24px 50px rgba(12,68,124,.18),0 0 0 4px rgba(24,95,165,.08)}
+.arc .type:not(.on) .more{visibility:hidden}
+.arc .type:not(.on):hover{border-color:#B6CDE3}
+.arc .type.on .type-img img{transform:scale(1.04)}
+.arc .type .type-img img{transition:transform .6s}
+.arc-ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.arc-btn{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--muted);cursor:pointer;transition:border-color .15s,transform .15s}
+.arc-btn:hover{border-color:#A9C3DD;color:var(--title)}
+.arc-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arc-dots{display:flex;align-items:center;gap:6px}
+.arc-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#C4D6E8;cursor:pointer;transition:width .3s,background-color .3s}
+.arc-dot[aria-current=true]{width:24px;background:var(--primary)}
+.arc-tip{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.arc .type,.arc .type .type-img img{transition:none}}
 /* 相册：手机从底部弹出，电脑居中 */
 .sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
 .sheet-bg{position:absolute;inset:0;background:rgba(12,40,70,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}
@@ -552,14 +545,6 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   </div>
 </section>
 
-<!-- 首页图滑动放大：往下滑时，开着冷气的那张图从小框放大到满屏，像走进房间 -->
-<section class="zm" id="zoomin" aria-hidden="true">
-  <div class="zm-pin">
-    <div class="zm-frame" id="zm-frame"><img src="images/hero-cool.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" draggable="false"></div>
-    <p class="zm-cap"><span class="z">厂房再热，也凉得下来</span><span class="e">However hot the plant, we'll cool it</span></p>
-  </div>
-</section>
-
 <!-- ② 冷气出状况：四周是一条条带情绪的手机消息（老板、主管、员工、QC、财务都在催），
      正中间是 KAH 冷静的回复「这一天，可以不用这样过」。问题都是用户确认亲眼见过的；不写数字 -->
 <section class="sec trouble" id="trouble">
@@ -590,15 +575,17 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 </section>
 
 <!-- ③ 设备：只留工厂会用到的 4 种（Blender 模型）→ 点进去是真实工程照片 -->
-<section class="sec types-sec hs" id="types">
-  <div class="hs-pin">
+<section class="sec types-sec" id="types">
   <div class="wrap">
     <p class="eyebrow"><span class="z">设备</span><span class="e">Equipment</span></p>
     <h2 class="sec-title"><span class="z">厂里的每一台，我们都熟</span><span class="e">We know every unit in your plant</span></h2>
     <p class="sec-desc"><span class="z">办公室墙上的、天花板里的、机房里的、屋顶上的，大大小小，我们都做。</span><span class="e">On the office wall, above the ceiling, in the plant room, up on the roof. Big or small, we handle them all.</span></p>
-  </div>
-  <div class="hs-track" id="types-grid" role="group" data-aria-zh="冷气类型" data-aria-en="Aircond types"></div>
-  <div class="hs-bar" aria-hidden="true"><i id="hs-fill"></i></div>
+    <div class="arc" id="types-grid" role="group" data-aria-zh="冷气类型画廊" data-aria-en="Aircond types gallery"></div>
+    <div class="arc-ctrl">
+      <button class="arc-btn" id="arc-prev" type="button" data-aria-zh="上一种" data-aria-en="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="arc-dots" id="arc-dots"></div>
+      <button class="arc-btn" id="arc-next" type="button" data-aria-zh="下一种" data-aria-en="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -742,77 +729,65 @@ function renderTypes() {
     b.innerHTML = `<span class="type-img"><img src="${t.img}" width="640" height="520" loading="lazy" decoding="async" alt=""></span>
       <span class="type-body"><span class="tn">${L(t.name)}</span>
       <span class="more${n ? '' : ' none'}"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>${n ? (lang() === 'zh' ? `${n} 张现场照片` : `${n} site photo${n > 1 ? 's' : ''}`) : (lang() === 'zh' ? '照片整理中' : 'Photos coming soon')}</span></span>`;
-    b.addEventListener('click', () => openSheet(i, b));
+    b.addEventListener('click', () => { if (arcDragged) return; if (i === arcActive) openSheet(i, b); else arcGo(i); });
     grid.appendChild(b);
   });
-  hsMeasure();
+  dots.textContent = '';
+  TYPES.forEach((t, i) => {
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'arc-dot'; d.setAttribute('aria-label', L(t.name));
+    d.addEventListener('click', () => arcGo(i));
+    dots.appendChild(d);
+  });
+  layoutArc();
 }
 
-/* 设备：区块钉住，往下滑时一台一台从右往左经过；首页图：往下滑时从小框放大到满屏 */
-const hs = $('#types'), hsPin = $('.hs-pin', hs), hsFill = $('#hs-fill');
-const zm = $('#zoomin'), zmFrame = $('#zm-frame');
-const navH = () => ($('.nav') ? $('.nav').offsetHeight : 64);
-let hsDist = 0, hsOn = false, scrRaf = 0;
-function hsMeasure() {
-  hsOn = !reduced && window.innerHeight >= 500;
-  hs.classList.toggle('on', hsOn);
-  if (!hsOn) { hs.style.height = ''; grid.style.transform = ''; return; }
-  hsDist = Math.max(0, grid.offsetWidth - window.innerWidth);
-  hs.style.height = (hsPin.offsetHeight + hsDist) + 'px';
-  onScroll();
+/* 弧形焦点画廊：正中那台最大最近，两边沿弧线往后退 */
+const dots = $('#arc-dots');
+let arcActive = 0, arcDragged = false;
+function layoutArc() {
+  const n = TYPES.length, W = grid.clientWidth || 320, small = W < 600;
+  const cw = Math.round(Math.min(small ? W * 0.66 : 280, 300));
+  grid.style.setProperty('--cw', cw + 'px');
+  const step = cw * (small ? 0.58 : 0.74);
+  let maxH = 0;
+  [...grid.children].forEach((b, i) => {
+    let d = ((i - arcActive) % n + n) % n; if (d > n / 2) d -= n;
+    const a = Math.abs(d), show = a <= (small || n < 5 ? 1 : 2);
+    const x = d * step, y = a * a * 14, z = -a * 160, rot = -d * 22, s = 1 - a * 0.04;
+    b.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${rot}deg) scale(${s})`;
+    b.style.opacity = a === 0 ? '1' : show ? (a === 1 ? '.9' : '.5') : '0';
+    b.style.zIndex = String(10 - a);
+    b.style.pointerEvents = show ? '' : 'none';
+    b.classList.toggle('on', a === 0);
+    b.tabIndex = a === 0 ? 0 : -1;
+    if (show) b.removeAttribute('aria-hidden'); else b.setAttribute('aria-hidden', 'true');
+    maxH = Math.max(maxH, b.offsetHeight);
+  });
+  if (maxH) grid.style.height = (maxH + 46) + 'px';
+  [...dots.children].forEach((d, i) => d.setAttribute('aria-current', String(i === arcActive)));
 }
-function onScroll() {
-  scrRaf = 0;
-  if (reduced) return;
-  const nh = navH();
-  if (hsOn) {
-    const p = hsDist ? clamp((nh - hs.getBoundingClientRect().top) / hsDist, 0, 1) : 0;
-    grid.style.transform = `translate3d(${(-p * hsDist).toFixed(1)}px,0,0)`;
-    hsFill.style.transform = `scaleX(${p.toFixed(3)})`;
-  }
-  const r = zm.getBoundingClientRect(), run = r.height - (window.innerHeight - nh);
-  if (r.bottom > 0 && r.top < window.innerHeight) {
-    const p = clamp((nh - r.top) / Math.max(1, run), 0, 1);
-    const s0 = window.innerWidth < 760 ? 0.72 : 0.55, k = smooth(clamp(p / 0.75, 0, 1));
-    zmFrame.style.setProperty('--s', (s0 + (1 - s0) * k).toFixed(4));
-    zmFrame.style.setProperty('--p', k.toFixed(3));
-    zm.style.setProperty('--o', smooth(clamp((p - 0.62) / 0.28, 0, 1)).toFixed(3));
-  }
-}
-window.addEventListener('scroll', () => { if (!scrRaf) scrRaf = requestAnimationFrame(onScroll); }, { passive: true });
-let rzRaf = 0;
-window.addEventListener('resize', () => { if (!rzRaf) rzRaf = requestAnimationFrame(() => { rzRaf = 0; hsMeasure(); }); });
-/* 用键盘 Tab 到某一台时，把页面滑到那一台在正中的位置 */
-grid.addEventListener('focusin', (e) => {
-  const c = e.target.closest('.type'); if (!c || !hsOn) return;
-  hsPin.scrollLeft = 0;
-  const x = clamp(c.offsetLeft - (window.innerWidth - c.offsetWidth) / 2, 0, hsDist);
-  window.scrollTo({ top: hs.getBoundingClientRect().top + window.scrollY - navH() + x, behavior: 'auto' });
+function arcGo(i) { const n = TYPES.length; arcActive = ((i % n) + n) % n; layoutArc(); }
+$('#arc-prev').addEventListener('click', () => arcGo(arcActive - 1));
+$('#arc-next').addEventListener('click', () => arcGo(arcActive + 1));
+grid.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault(); arcGo(arcActive + (e.key === 'ArrowRight' ? 1 : -1));
+  grid.children[arcActive].focus({ preventScroll: true });
 });
-/* 设备图跟着鼠标轻轻倾斜 + 冷光 */
-if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  grid.addEventListener('pointermove', (e) => {
-    if (reduced) return;
-    const c = e.target.closest('.type'); if (!c) return;
-    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    c.classList.add('tilting');
-    c.style.transform = `perspective(900px) rotateX(${((0.5 - y) * 9).toFixed(2)}deg) rotateY(${((x - 0.5) * 12).toFixed(2)}deg) translateY(-4px)`;
-    c.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-    c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-  });
-  grid.addEventListener('pointerout', (e) => {
-    const c = e.target.closest('.type');
-    if (c && !c.contains(e.relatedTarget)) { c.classList.remove('tilting'); c.style.transform = ''; }
-  });
-}
-/* 页尾：地区跑马灯多接几份，才能无缝循环；手机上点一下大字也会变凉 */
-(() => {
-  const t = $('#area-track'), items = [...t.children];
-  for (let k = 0; k < 3; k++) items.forEach((s) => { const d = s.cloneNode(true); d.classList.add('dup'); t.appendChild(d); });
-  $$('#kah-big span').forEach((s) => s.addEventListener('click', () => {
-    s.classList.add('cool'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('cool'), 2600);
-  }));
-})();
+let arcX = null, arcY = 0;
+grid.addEventListener('pointerdown', (e) => { arcX = e.clientX; arcY = e.clientY; arcDragged = false; });
+grid.addEventListener('pointerup', (e) => {
+  if (arcX === null) return;
+  const dx = e.clientX - arcX, dy = e.clientY - arcY; arcX = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+    arcDragged = true; arcGo(arcActive + (dx < 0 ? 1 : -1));
+    setTimeout(() => { arcDragged = false; }, 350);
+  }
+});
+grid.addEventListener('pointercancel', () => { arcX = null; });
+let arcRaf = 0;
+window.addEventListener('resize', () => { if (!arcRaf) arcRaf = requestAnimationFrame(() => { arcRaf = 0; layoutArc(); }); });
 const sheet = $('#sheet');
 let sheetIdx = -1, sheetFrom = null, sheetTimer = 0;
 function renderSheetWa() {
@@ -1205,6 +1180,14 @@ if ('IntersectionObserver' in window && !reduced) {
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.2).toFixed(2) + 's'));
 if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add('calm');
 $('#year').textContent = new Date().getFullYear();
+/* 页尾：地区跑马灯多接几份，才能无缝循环；手机上点一下大字也会变凉 */
+(() => {
+  const t = $('#area-track'), items = [...t.children];
+  for (let k = 0; k < 3; k++) items.forEach((s) => { const d = s.cloneNode(true); d.classList.add('dup'); t.appendChild(d); });
+  $$('#kah-big span').forEach((s) => s.addEventListener('click', () => {
+    s.classList.add('cool'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('cool'), 2600);
+  }));
+})();
 applyLang(lang(), false);
 if (reduced) { autoStarted = true; setPower(true); scheduleHint(); }
 else { for (let i = 0; i < 14; i++) spawnHeat(rand(0, 3)); }
