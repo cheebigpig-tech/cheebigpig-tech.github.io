@@ -242,10 +242,10 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .tr-day::before,.tr-day::after{content:"";position:absolute;left:4px;top:10px;width:2px;border-radius:2px}
 .tr-day::before{bottom:10px;background:var(--line)}
 .tr-day::after{height:calc((100% - 20px) * var(--p));background:linear-gradient(#2F80C8,#EA580C)}
-.tr-day li{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;padding:18px 0}
-.tr-day li::before{content:"";position:absolute;left:-22px;top:27px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--c);box-sizing:border-box}
-.tr-day time{padding-top:3px;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:.01em;color:var(--c);font-variant-numeric:tabular-nums}
-.tr-day .tr-month{font-size:17px}
+.tr-day li{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0}
+.tr-day li::before{content:"";position:absolute;left:-22px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--c);box-sizing:border-box}
+.tr-day time{padding-top:3px;font-size:17px;font-weight:800;line-height:1.2;letter-spacing:.01em;color:var(--c);font-variant-numeric:tabular-nums}
+.tr-day .tr-month{font-size:15px}
 .tr-day b{display:block;font-size:18px;font-weight:800;line-height:1.45;color:var(--title)}
 .tr-sub{display:block;margin-top:4px;font-size:15px;line-height:1.65;color:var(--muted)}
 /* 结尾：像冷气打开一样，凉下来 */
@@ -260,7 +260,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:760px){
   .tr-cta{flex-direction:row;align-items:center;gap:16px}
   .tr-cta small{text-align:left}
-  .tr-day li{grid-template-columns:96px minmax(0,1fr);padding:24px 0}
+  .tr-day li{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:24px 0}
   .tr-day li::before{top:33px}
   .tr-day time{font-size:24px}
   .tr-day .tr-month{font-size:20px}
