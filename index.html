@@ -261,23 +261,23 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @keyframes ring{0%{transform:scale(.35);opacity:0}25%{opacity:1}100%{transform:scale(1.25);opacity:0}}
 .core::before{content:"";position:absolute;inset:-10% -20%;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(234,244,253,0))}
 /* 安心：中间那句出来后（.trouble.calm），四周的消息一条条被打勾、摆正、从红变成安静的蓝灰；背景从热变凉 */
-.trouble::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2.4s ease;
+.trouble::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;
   background:radial-gradient(ellipse 60% 55% at 50% 58%,#EAF4FD 0%,#F2F8FE 50%,#E6F1FB 100%)}
 .trouble.calm::after{opacity:1}
 .trouble>.wrap{position:relative;z-index:1}
-.trouble .msg{position:relative;transition:opacity .6s ease,border-color 1.2s ease var(--sd,0s),box-shadow 1.2s ease var(--sd,0s),background-color 1.2s ease var(--sd,0s)}
-.msg .say{transition:color 1.2s ease var(--sd,0s)}
+.trouble .msg{position:relative;transition:opacity .6s ease,border-color .6s ease var(--sd,0s),box-shadow .6s ease var(--sd,0s),background-color .6s ease var(--sd,0s)}
+.msg .say{transition:color .6s ease var(--sd,0s)}
 .msg::after{content:"";position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;background:var(--cold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;
-  box-shadow:0 4px 10px rgba(11,108,196,.35);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1) calc(var(--sd,0s) + .35s)}
+  box-shadow:0 4px 10px rgba(11,108,196,.35);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1) calc(var(--sd,0s) + .15s)}
 .trouble.calm .msg{border-color:#D5E3F0;background:rgba(255,255,255,.75);box-shadow:0 6px 16px rgba(12,68,124,.07)}
 .trouble.calm .msg .say{color:#5D7388}
 .trouble.calm .msg::after{transform:scale(1)}
-.trouble.calm .msg.rv.in{animation:settle 1.2s cubic-bezier(.3,.7,.3,1) var(--sd,0s) both}
+.trouble.calm .msg.rv.in{animation:settle .6s cubic-bezier(.3,.7,.3,1) var(--sd,0s) both}
 @keyframes settle{from{opacity:1;transform:rotate(var(--r,0deg))}to{opacity:.72;transform:rotate(0deg) scale(.97)}}
 /* 中间那句：一阵冷风从左扫到右，字由暖变凉；之后像呼吸一样，慢慢亮、慢慢暗 */
 .core-big{margin:0 0 12px;font-size:clamp(30px,7.4vw,44px);font-weight:800;line-height:1.3;color:var(--cold)}
 .core-big>span{background:linear-gradient(100deg,#0C447C 0%,#0B6CC4 40%,#38BDF8 50%,#EA580C 60%,#C2410C 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
-.trouble.calm .core-big>span{animation:breeze 2.2s cubic-bezier(.4,0,.2,1) forwards,breathe 5s ease-in-out 2.2s infinite}
+.trouble.calm .core-big>span{animation:breeze .8s cubic-bezier(.4,0,.2,1) forwards,breathe 3.5s ease-in-out .8s infinite}
 @keyframes breeze{to{background-position:0 0}}
 @keyframes breathe{0%,100%{filter:drop-shadow(0 0 0 rgba(56,189,248,0))}50%{filter:drop-shadow(0 0 14px rgba(56,189,248,.55))}}
 @media(prefers-reduced-motion:reduce){.core-big>span{background-position:0 0}.trouble.calm .core-big>span,.trouble.calm .msg.rv.in{animation:none}}
@@ -870,7 +870,7 @@ function dropBooks() {
     if (f < BOOKS.frames - 1) requestAnimationFrame(tick);
   })(t0);
 }
-setTimeout(dropBooks, 10000);
+setTimeout(dropBooks, 8500);
 
 // 以下坐标来自 Blender（占整张场景图的百分比）
 const QUAD = [[65.988, 36.998], [69.913, 36.493], [69.934, 38.551], [66.004, 39.022]];   // 屏幕：左上、右上、右下、左下
@@ -1024,7 +1024,7 @@ function frame(now) {
   lastNow = now;
   const target = power ? T_SET : T_ROOM, diff = target - room;
   if (Math.abs(diff) > 0.01) {
-    const speed = (diff < 0 ? 3.0 : 2.0) * Math.min(1, Math.abs(diff) / 2.5 + 0.25);
+    const speed = (diff < 0 ? 5.0 : 3.4) * Math.min(1, Math.abs(diff) / 2.5 + 0.25);
     room += Math.sign(diff) * Math.min(Math.abs(diff), speed * dt);
     render(true);
     if (autoRun && Math.abs(target - room) <= 0.01) { autoRun = false; scheduleHint(); }
@@ -1055,7 +1055,7 @@ function userToggle() {
 ac.addEventListener('click', userToggle);
 function scheduleHint() {}
 function hideHintForever() {}
-function startAuto() { if (autoStarted) return; autoStarted = true; autoTimer = setTimeout(() => { autoRun = true; setPower(true); }, 3000); }
+function startAuto() { if (autoStarted) return; autoStarted = true; autoTimer = setTimeout(() => { autoRun = true; setPower(true); }, 1500); }
 if ('IntersectionObserver' in window) {
   new IntersectionObserver((entries) => {
     const en = entries[entries.length - 1];
@@ -1134,16 +1134,16 @@ fillYears();
 /* 冷气出状况：滑到时，四周的烦恼一个一个浮现，中间那句最后出来 */
 if ('IntersectionObserver' in window && !reduced) {
   const rvs = $$('.msg, .core');
-  rvs.forEach((el, i) => { el.classList.add('rv'); if (el.classList.contains('core')) el.style.transitionDelay = '0.9s'; else el.style.setProperty('--d', (i % 3) * 0.3 + 's'); });
+  rvs.forEach((el, i) => { el.classList.add('rv'); if (el.classList.contains('core')) el.style.transitionDelay = '0.3s'; else el.style.setProperty('--d', (i % 3) * 0.15 + 's'); });
   const ro = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); ro.unobserve(e.target);
-    if (e.target.classList.contains('core')) setTimeout(() => $('#trouble').classList.add('calm'), 1900);
+    if (e.target.classList.contains('core')) setTimeout(() => $('#trouble').classList.add('calm'), 400);
   }), { rootMargin: '0px 0px -8% 0px' });
   rvs.forEach((el) => ro.observe(el));
 }
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
-$$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.28).toFixed(2) + 's'));
+$$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.14).toFixed(2) + 's'));
 if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add('calm');
 $('#year').textContent = new Date().getFullYear();
 applyLang(lang(), false);
