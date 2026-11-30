@@ -340,7 +340,15 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .type-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .type:hover .type-img img{transform:scale(1.05)}
 .type-body{width:100%;padding:12px 14px 14px}
-.type-body{display:block}
+.type-body{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* 有现场照片的卡片：右边一颗小箭头圆钮，正中那张会轻轻往右推，暗示「点进去看」；鼠标移上去变实心 */
+.type .go{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #A9C8E6;color:var(--primary);transition:background-color .3s,color .3s,border-color .3s}
+.type .go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arc .type:not(.on) .go{opacity:0}
+.arc .type.on .go svg{animation:goNudge 1.8s ease-in-out infinite}
+.type.on:hover .go,.type.on:focus-visible .go{background:var(--primary);border-color:var(--primary);color:#fff}
+@keyframes goNudge{0%,100%{transform:none}50%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.arc .type.on .go svg{animation:none}}
 .type .tn{display:block;font-size:16px;font-weight:800;line-height:1.35;color:var(--title)}
 .type .tu{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
 .type .more{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--primary)}
@@ -748,7 +756,7 @@ function renderTypes() {
     b.type = 'button';
     b.className = 'card type';
     b.innerHTML = `<span class="type-img"><img src="${t.img}" width="800" height="640" loading="lazy" decoding="async" alt=""></span>
-      <span class="type-body"><span class="tn">${L(t.name)}</span>
+      <span class="type-body"><span class="tn">${L(t.name)}</span>${n ? `<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>` : ''}
       </span>`;
     b.addEventListener('click', () => { if (arcDragged) return; if (i === arcActive) openSheet(i, b); else arcGo(i); });
     grid.appendChild(b);
