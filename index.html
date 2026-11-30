@@ -344,7 +344,9 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:760px){.types{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
 .type{display:flex;flex-direction:column;padding:0;overflow:hidden;font:inherit;text-align:left;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 .type:hover{transform:translateY(-3px);border-color:#B6CDE3;box-shadow:0 14px 30px rgba(12,68,124,.1)}
-.type-img{position:relative;width:100%;aspect-ratio:5/4;background:radial-gradient(80% 70% at 50% 40%,#FFFFFF 0%,#EAF3FB 100%)}
+.type-img{position:relative;width:100%;aspect-ratio:5/4;overflow:hidden;background:#E9EEF3}
+.type-tag{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.88);font-size:11px;font-weight:600;line-height:1.5;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.type-tag small{font-size:9.5px;font-weight:500}
 .type-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .type:hover .type-img img{transform:scale(1.05)}
 .type-body{width:100%;padding:12px 14px 14px}
@@ -541,8 +543,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
         </span>
       </p>
       <h1 class="hero-title">
-        <span class="l1"><span class="z">工厂的冷气</span><span class="e">Your factory's aircond</span></span>
-        <span class="l2"><span class="z split">一刻都不能停</span><span class="e split">can't afford to stop</span></span>
+        <span class="l1"><span class="z">让每个角落</span><span class="e">Keep every corner</span></span>
+        <span class="l2"><span class="z split">凉得刚刚好</span><span class="e split">perfectly cool</span></span>
       </h1>
       <p class="hero-lead"><span class="z">KAH 在森美兰做冷气，做了 <b data-years>25</b> 年。芙蓉、汝来、波德申，再远到淡边、瓜拉庇劳，厂房在哪里，师傅就到哪里。</span><span class="e">KAH has been doing aircond in Negeri Sembilan for <b data-years>25</b> years. Seremban, Nilai, Port Dickson, all the way out to Tampin and Kuala Pilah: wherever your plant is, we'll be there.</span></p>
       <div class="hero-cta"><a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a></div>
@@ -725,28 +727,28 @@ function fillYears() { const y = String(new Date().getFullYear() - FOUNDED); $$(
 
 /* ===================== 冷气类型：按钮 + 相册 ===================== */
 const TYPES = [
-  { id: 'ducted', img: 'images/ceramtec-after.jpg', name: { zh: '风管式', en: 'Ducted' }, use: { zh: '厂房、办公区', en: 'Plant floors, offices' }, photos: [
+  { id: 'ducted', img: 'images/photo-ducted.jpg', stock: 1, cr: 'pinqui · CC BY-SA 3.0', what: { zh: '机器藏在天花板上，用风管把冷风送到各处', en: 'Hidden above the ceiling; ducts carry cold air everywhere' }, name: { zh: '风管式', en: 'Ducted' }, use: { zh: '厂房、办公区', en: 'Plant floors, offices' }, photos: [
     ['images/ceramtec-before.jpg', { zh: 'CeramTec 厂房 · 施工前', en: 'CeramTec plant · before' }],
     ['images/ceramtec-after.jpg', { zh: 'CeramTec 厂房 · 风管完成后', en: 'CeramTec plant · ducting done' }],
     ['images/ducted-60hp.jpg', { zh: '60HP 风管式机组', en: '60HP ducted unit' }],
   ] },
-  { id: 'outdoor', img: 'images/hero-condensing-unit.jpg', name: { zh: '室外机 / 冷凝机组', en: 'Condensing units' }, use: { zh: '所有分体系统', en: 'Every split system' }, photos: [
+  { id: 'outdoor', img: 'images/photo-outdoor.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '放在屋外的那一台，把热排出去', en: 'The unit outside that pushes the heat out' }, name: { zh: '室外机 / 冷凝机组', en: 'Condensing units' }, use: { zh: '所有分体系统', en: 'Every split system' }, photos: [
     ['images/hero-condensing-unit.jpg', { zh: '冷房用的冷凝机组', en: 'Condensing unit for a cool room' }],
   ] },
-  { id: 'chiller', img: 'images/chiller.jpg', name: { zh: '冷水机与工厂设备', en: 'Chillers & plant equipment' }, use: { zh: '工厂、冷房', en: 'Factories, cool rooms' }, photos: [
+  { id: 'chiller', img: 'images/photo-chiller.jpg', stock: 1, cr: 'P199 · Public domain', what: { zh: '先把水变冷，再用冷水冷整个厂', en: 'Chills water, then uses it to cool the whole plant' }, name: { zh: '冷水机与工厂设备', en: 'Chillers & plant equipment' }, use: { zh: '工厂、冷房', en: 'Factories, cool rooms' }, photos: [
     ['images/chiller.jpg', { zh: '新供应的冷水机组', en: 'Newly supplied chillers' }],
     ['images/cooling-coil.jpg', { zh: '冷却盘管维修与改装', en: 'Cooling coil repair & modification' }],
     ['images/wcpu-repair.jpg', { zh: '85HP 水冷机组维修', en: '85HP water-cooled unit repair' }],
     ['images/air-dryer.jpg', { zh: '空气干燥机保养', en: 'Air dryer servicing' }],
   ] },
-  { id: 'tower', img: 'images/cooling-tower.jpg', name: { zh: '冷却塔', en: 'Cooling towers' }, use: { zh: '工厂', en: 'Factories' }, photos: [
+  { id: 'tower', img: 'images/photo-tower.jpg', stock: 1, cr: 'Aloofmanish · CC BY-SA 4.0', what: { zh: '屋顶上的大水箱，帮冷水机散热', en: 'The big boxes on the roof that cool the chiller water' }, name: { zh: '冷却塔', en: 'Cooling towers' }, use: { zh: '工厂', en: 'Factories' }, photos: [
     ['images/cooling-tower.jpg', { zh: '冷却塔维修', en: 'Cooling tower repair' }],
     ['images/hero-cooling-tower.jpg', { zh: '屋顶冷却塔保养', en: 'Rooftop cooling tower servicing' }],
   ] },
-  { id: 'cassette', img: 'images/photo/cassette.jpg', credit: 'CFEE (Westpoint) · Wikimedia Commons · CC BY-SA 4.0', name: { zh: '嵌入式', en: 'Ceiling cassette' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'ceiling', img: 'images/photo/ceiling.jpg', credit: 'Nameless245 · Wikimedia Commons · CC BY-SA 4.0', name: { zh: '吊顶式', en: 'Ceiling exposed' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'floor', img: 'images/photo/floor.jpg', credit: 'Air fans · Wikimedia Commons · CC0', name: { zh: '落地式', en: 'Floor-standing' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'wall', img: 'images/photo/wall.jpg', credit: 'Dinkun Chen · Wikimedia Commons · CC BY-SA 4.0', name: { zh: '挂壁式', en: 'Wall-mounted' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'cassette', img: 'images/photo-cassette.jpg', stock: 1, cr: 'CFEE (Westpoint) · CC BY-SA 4.0', what: { zh: '嵌在天花板里，四面出风', en: 'Set into the ceiling, blows four ways' }, name: { zh: '嵌入式', en: 'Ceiling cassette' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'ceiling', img: 'images/photo-ceiling.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '挂在天花板下面，一台吹一大片', en: 'Hangs under the ceiling, covers a wide area' }, name: { zh: '吊顶式', en: 'Ceiling exposed' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'floor', img: 'images/photo-floor.jpg', stock: 1, cr: 'Nameless245 · CC BY 4.0', what: { zh: '像柜子一样立在地上', en: 'Stands on the floor like a cabinet' }, name: { zh: '落地式', en: 'Floor-standing' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'wall', img: 'images/photo-wall.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '挂在墙上，最常见的那种', en: 'On the wall, the most common kind' }, name: { zh: '挂壁式', en: 'Wall-mounted' }, use: { zh: '', en: '' }, photos: [] },
 ];
 const grid = $('#types-grid');
 function renderTypes() {
@@ -756,8 +758,8 @@ function renderTypes() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'card type';
-    b.innerHTML = `<span class="type-img"><img src="${t.img}" width="640" height="520" loading="lazy" decoding="async" alt=""></span>
-      <span class="type-body"><span class="tn">${L(t.name)}</span>
+    b.innerHTML = `<span class="type-img"><img src="${t.img}" width="800" height="640" loading="lazy" decoding="async" alt="">${t.stock ? `<span class="type-tag">${lang() === 'zh' ? '示意照片' : 'Sample photo'}<small> · 📷 ${t.cr}</small></span>` : ''}</span>
+      <span class="type-body"><span class="tn">${L(t.name)}</span>${t.what ? `<span class="tu">${L(t.what)}</span>` : ''}
       <span class="more${n ? '' : ' none'}"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>${n ? (lang() === 'zh' ? `${n} 张现场照片` : `${n} site photo${n > 1 ? 's' : ''}`) : (lang() === 'zh' ? '照片整理中' : 'Photos coming soon')}</span></span>`;
     b.addEventListener('click', () => { if (arcDragged) return; if (i === arcActive) openSheet(i, b); else arcGo(i); });
     grid.appendChild(b);
@@ -845,7 +847,7 @@ function renderSheet() {
   const t = TYPES[sheetIdx];
   $('#sheet-img').src = t.img;
   $('#sheet-title').textContent = L(t.name);
-  $('#sheet-use').textContent = t.credit ? (lang() === 'zh' ? '封面照片：' : 'Cover photo: ') + t.credit : '';
+  $('#sheet-use').textContent = '';
   const g = $('#gallery');
   g.textContent = '';
   if (t.photos.length) {
