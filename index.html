@@ -345,7 +345,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .type{display:flex;flex-direction:column;padding:0;overflow:hidden;font:inherit;text-align:left;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 .type:hover{transform:translateY(-3px);border-color:#B6CDE3;box-shadow:0 14px 30px rgba(12,68,124,.1)}
 .type-img{position:relative;width:100%;aspect-ratio:5/4;background:radial-gradient(80% 70% at 50% 40%,#FFFFFF 0%,#EAF3FB 100%)}
-.type-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .35s}
+.type-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .type:hover .type-img img{transform:scale(1.05)}
 .type-body{width:100%;padding:12px 14px 14px}
 .type-body{display:block}
@@ -725,28 +725,28 @@ function fillYears() { const y = String(new Date().getFullYear() - FOUNDED); $$(
 
 /* ===================== 冷气类型：按钮 + 相册 ===================== */
 const TYPES = [
-  { id: 'ducted', img: 'images/type-ducted.webp', name: { zh: '风管式', en: 'Ducted' }, use: { zh: '厂房、办公区', en: 'Plant floors, offices' }, photos: [
+  { id: 'ducted', img: 'images/ceramtec-after.jpg', name: { zh: '风管式', en: 'Ducted' }, use: { zh: '厂房、办公区', en: 'Plant floors, offices' }, photos: [
     ['images/ceramtec-before.jpg', { zh: 'CeramTec 厂房 · 施工前', en: 'CeramTec plant · before' }],
     ['images/ceramtec-after.jpg', { zh: 'CeramTec 厂房 · 风管完成后', en: 'CeramTec plant · ducting done' }],
     ['images/ducted-60hp.jpg', { zh: '60HP 风管式机组', en: '60HP ducted unit' }],
   ] },
-  { id: 'outdoor', img: 'images/type-outdoor.webp', name: { zh: '室外机 / 冷凝机组', en: 'Condensing units' }, use: { zh: '所有分体系统', en: 'Every split system' }, photos: [
+  { id: 'outdoor', img: 'images/hero-condensing-unit.jpg', name: { zh: '室外机 / 冷凝机组', en: 'Condensing units' }, use: { zh: '所有分体系统', en: 'Every split system' }, photos: [
     ['images/hero-condensing-unit.jpg', { zh: '冷房用的冷凝机组', en: 'Condensing unit for a cool room' }],
   ] },
-  { id: 'chiller', img: 'images/type-chiller.webp', name: { zh: '冷水机与工厂设备', en: 'Chillers & plant equipment' }, use: { zh: '工厂、冷房', en: 'Factories, cool rooms' }, photos: [
+  { id: 'chiller', img: 'images/chiller.jpg', name: { zh: '冷水机与工厂设备', en: 'Chillers & plant equipment' }, use: { zh: '工厂、冷房', en: 'Factories, cool rooms' }, photos: [
     ['images/chiller.jpg', { zh: '新供应的冷水机组', en: 'Newly supplied chillers' }],
     ['images/cooling-coil.jpg', { zh: '冷却盘管维修与改装', en: 'Cooling coil repair & modification' }],
     ['images/wcpu-repair.jpg', { zh: '85HP 水冷机组维修', en: '85HP water-cooled unit repair' }],
     ['images/air-dryer.jpg', { zh: '空气干燥机保养', en: 'Air dryer servicing' }],
   ] },
-  { id: 'tower', img: 'images/type-tower.webp', name: { zh: '冷却塔', en: 'Cooling towers' }, use: { zh: '工厂', en: 'Factories' }, photos: [
+  { id: 'tower', img: 'images/cooling-tower.jpg', name: { zh: '冷却塔', en: 'Cooling towers' }, use: { zh: '工厂', en: 'Factories' }, photos: [
     ['images/cooling-tower.jpg', { zh: '冷却塔维修', en: 'Cooling tower repair' }],
     ['images/hero-cooling-tower.jpg', { zh: '屋顶冷却塔保养', en: 'Rooftop cooling tower servicing' }],
   ] },
-  { id: 'cassette', img: 'images/type-cassette.webp', name: { zh: '嵌入式', en: 'Ceiling cassette' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'ceiling', img: 'images/type-ceiling.webp', name: { zh: '吊顶式', en: 'Ceiling exposed' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'floor', img: 'images/type-floor.webp', name: { zh: '落地式', en: 'Floor-standing' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'wall', img: 'images/type-wall34.webp', name: { zh: '挂壁式', en: 'Wall-mounted' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'cassette', img: 'images/photo/cassette.jpg', credit: 'CFEE (Westpoint) · Wikimedia Commons · CC BY-SA 4.0', name: { zh: '嵌入式', en: 'Ceiling cassette' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'ceiling', img: 'images/photo/ceiling.jpg', credit: 'Nameless245 · Wikimedia Commons · CC BY-SA 4.0', name: { zh: '吊顶式', en: 'Ceiling exposed' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'floor', img: 'images/photo/floor.jpg', credit: 'Air fans · Wikimedia Commons · CC0', name: { zh: '落地式', en: 'Floor-standing' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'wall', img: 'images/photo/wall.jpg', credit: 'Dinkun Chen · Wikimedia Commons · CC BY-SA 4.0', name: { zh: '挂壁式', en: 'Wall-mounted' }, use: { zh: '', en: '' }, photos: [] },
 ];
 const grid = $('#types-grid');
 function renderTypes() {
@@ -845,7 +845,7 @@ function renderSheet() {
   const t = TYPES[sheetIdx];
   $('#sheet-img').src = t.img;
   $('#sheet-title').textContent = L(t.name);
-  $('#sheet-use').textContent = '';
+  $('#sheet-use').textContent = t.credit ? (lang() === 'zh' ? '封面照片：' : 'Cover photo: ') + t.credit : '';
   const g = $('#gallery');
   g.textContent = '';
   if (t.photos.length) {
