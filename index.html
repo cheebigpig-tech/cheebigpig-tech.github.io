@@ -749,7 +749,7 @@ function renderTypes() {
     b.className = 'card type';
     b.innerHTML = `<span class="type-img"><img src="${t.img}" width="800" height="640" loading="lazy" decoding="async" alt=""></span>
       <span class="type-body"><span class="tn">${L(t.name)}</span>${t.what ? `<span class="tu">${L(t.what)}</span>` : ''}
-      <span class="more${n ? '' : ' none'}"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>${n ? (lang() === 'zh' ? `${n} 张现场照片` : `${n} site photo${n > 1 ? 's' : ''}`) : (lang() === 'zh' ? '照片整理中' : 'Photos coming soon')}</span></span>`;
+      </span>`;
     b.addEventListener('click', () => { if (arcDragged) return; if (i === arcActive) openSheet(i, b); else arcGo(i); });
     grid.appendChild(b);
   });
