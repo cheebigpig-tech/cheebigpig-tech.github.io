@@ -229,55 +229,51 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:900px){.sec{padding:96px 0}.sec-title{font-size:36px}}
 
 
-/* ---------- 冷气出状况：中间凉、四周热；烦恼围着中间那句话 ---------- */
-.trouble{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 58%,#EAF4FD 0%,#F6FAFE 45%,#FFF1E2 100%)}
+/* ---------- 冷气出状况：四周热（一条条在催的消息），中间凉（KAH 的回复） ---------- */
+.trouble{position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 50% at 50% 58%,#EAF4FD 0%,#F7F9FC 42%,#FFE9D6 78%,#FFD9BF 100%)}
 .tr-title{margin:0;text-align:center;color:var(--title);font-size:clamp(32px,8vw,56px);font-weight:800;line-height:1.2;letter-spacing:-.01em}
-.orbit{position:relative;display:grid;gap:18px;margin-top:36px;
+.orbit{position:relative;display:grid;gap:14px;margin-top:34px;
   grid-template-areas:"w1" "w2" "w3" "core" "w4" "w5" "w6"}
 .w1{grid-area:w1}.w2{grid-area:w2}.w3{grid-area:w3}.w4{grid-area:w4}.w5{grid-area:w5}.w6{grid-area:w6}
-/* 烦恼：不放格子，暖色的字，一左一右错开，轻轻浮着 */
-.worry{margin:0;max-width:15em;font-size:17px;font-weight:700;line-height:1.5;color:#B4471A;opacity:.92;animation:drift 9s ease-in-out infinite}
-.worry::before{content:"";display:block;width:22px;height:2px;margin-bottom:8px;border-radius:2px;background:linear-gradient(90deg,#EA580C,rgba(234,88,12,0))}
-.w1,.w3,.w5{justify-self:start}
-.w2,.w4,.w6{justify-self:end;text-align:right}
-.w2::before,.w4::before,.w6::before{margin-left:auto;background:linear-gradient(270deg,#EA580C,rgba(234,88,12,0))}
-.w2{animation-delay:-2s}.w3{animation-delay:-4s}.w4{animation-delay:-1s}.w5{animation-delay:-5s}.w6{animation-delay:-3s}
-@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-6px)}}
-/* 中间：冷色，一圈圈慢慢往外扩的冷风波纹 */
-.core{grid-area:core;position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;max-width:420px;margin:22px 0;padding:34px 8px;text-align:center}
+/* 消息：像手机弹出来的通知，带人名和时间；歪一点、错开，看起来是一条接一条涌进来 */
+.msg{display:flex;align-items:flex-start;gap:10px;width:min(88%,330px);padding:11px 14px 12px 11px;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid #F6D3BC;box-shadow:0 8px 22px rgba(194,65,12,.12);transform:rotate(var(--r,0deg))}
+.w1,.w3,.w5{justify-self:start;--r:-1.5deg}
+.w2,.w4,.w6{justify-self:end;--r:1.5deg;border-radius:18px 18px 6px 18px}
+.w3{--r:1deg}.w4{--r:-1deg}
+.av{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--av);color:#fff;font-size:13px;font-weight:800}
+.who{display:flex;align-items:baseline;gap:8px;margin:0 0 2px;font-size:13px;color:var(--muted)}
+.who b{color:var(--title);font-size:13.5px}
+.who time{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.say{margin:0;font-size:16px;font-weight:700;line-height:1.5;color:#9A3412}
+/* 中间：KAH 冷静的回复，一圈圈冷风波纹 */
+.core{grid-area:core;position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;max-width:420px;margin:26px 0;padding:30px 8px;text-align:center}
 .rings{position:absolute;left:50%;top:50%;width:0;height:0;z-index:-1}
-.rings i{position:absolute;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;border:1.5px solid rgba(11,108,196,.18);animation:ring 7.5s ease-out infinite}
+.rings i{position:absolute;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;border:1.5px solid rgba(11,108,196,.16);animation:ring 7.5s ease-out infinite}
 .rings i:nth-child(2){animation-delay:-2.5s}.rings i:nth-child(3){animation-delay:-5s}
 @keyframes ring{0%{transform:scale(.35);opacity:0}25%{opacity:1}100%{transform:scale(1.25);opacity:0}}
 .core::before{content:"";position:absolute;inset:-10% -20%;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(234,244,253,0))}
-.core-snow{width:30px;height:30px;color:var(--cold);stroke-width:1.7;animation:snowSpin 16s linear infinite}
-@keyframes snowSpin{to{transform:rotate(360deg)}}
-.core-big{margin:12px 0 10px;font-size:clamp(26px,6.6vw,38px);font-weight:800;line-height:1.3;color:var(--cold)}
+.core-from{display:inline-flex;align-items:center;gap:7px;margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--primary)}
+.core-from i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.core-big{margin:12px 0 10px;font-size:clamp(28px,7vw,40px);font-weight:800;line-height:1.3;color:var(--cold)}
 .core-sub{margin:0 0 22px;font-size:16px;line-height:1.6;color:var(--text)}
 .core .btn{width:100%}
 .core-note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-@media(min-width:760px){
-  .core .btn{width:auto}
-}
+@media(min-width:760px){.core .btn{width:auto}}
 @media(min-width:900px){
-  .orbit{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto;align-items:center;gap:40px 28px;margin-top:56px;
+  .orbit{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:34px 26px;margin-top:56px;
     grid-template-areas:"w1 core w2" "w3 core w4" "w5 core w6"}
+  .msg{width:100%;max-width:320px}
+  .w1{margin-left:24px}.w2{margin-right:24px}.w5{margin-left:34px}.w6{margin-right:34px}
   .core{margin:0;padding:40px 10px}
   .rings i{left:-230px;top:-230px;width:460px;height:460px}
-  .worry{font-size:19px}
-  /* 电脑上再错开一点，像散在四周，不像排好的格子 */
-  .w1{transform:translateX(30px)}.w2{transform:translateX(-30px)}
-  .w3{justify-self:start;margin-left:-10px}.w4{justify-self:end;margin-right:-10px}
-  .w5{transform:translateX(40px)}.w6{transform:translateX(-40px)}
-  .w1,.w2,.w5,.w6{animation-name:driftX}
-  .w1,.w5{--dx:30px}.w2,.w6{--dx:-30px}.w5{--dx:40px}.w6{--dx:-40px}
+  .say{font-size:17px}
 }
-@keyframes driftX{0%,100%{transform:translate(var(--dx,0),0)}50%{transform:translate(var(--dx,0),-6px)}}
-/* 滑到时，烦恼一个一个浮现，最后才是中间那句 */
-.rv{opacity:0;transition:opacity 1.2s ease}
-.rv.in{opacity:.92}
-.core.rv.in{opacity:1}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transition:none}.worry,.rings i,.core-snow{animation:none}.rings{display:none}}
+/* 滑到时，消息一条一条「叮」地弹进来（轻轻震一下，像手机震动），最后才是 KAH 的回复 */
+.rv{opacity:0;transition:opacity .6s ease}
+.rv.in{opacity:1}
+.msg.rv.in{animation:buzz .5s ease-out var(--d,0s) both}
+@keyframes buzz{0%{opacity:0;transform:translateY(8px) rotate(var(--r,0deg))}40%{opacity:1;transform:translate(-2px,0) rotate(var(--r,0deg))}55%{transform:translate(2px,0) rotate(var(--r,0deg))}70%{transform:translate(-1px,0) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transition:none}.msg.rv.in{animation:none}.rings{display:none}}
 
 /* ---------- 冷气类型：按钮（模型）→ 点进去看真实照片 ---------- */
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
@@ -500,26 +496,32 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   </div>
 </section>
 
-<!-- ② 冷气出状况：大标题抓注意 →「这一天，可以不用这样过」放正中间（冷色、一圈圈冷风波纹），
-     烦恼散在四周（暖色，轻轻浮动）。烦恼都是用户确认亲眼见过的；不写数字 -->
+<!-- ② 冷气出状况：四周是一条条带情绪的手机消息（老板、主管、员工、QC、财务都在催），
+     正中间是 KAH 冷静的回复「这一天，可以不用这样过」。问题都是用户确认亲眼见过的；不写数字 -->
 <section class="sec trouble" id="trouble">
   <div class="wrap">
     <h2 class="tr-title"><span class="z">厂里的冷气，<br>又出状况了？</span><span class="e">Factory aircond<br>acting up again?</span></h2>
     <div class="orbit">
-      <p class="worry w1"><span class="z">冷气又停了，<br>整条线在等师傅。</span><span class="e">The aircond's down again.<br>The whole line is waiting.</span></p>
-      <p class="worry w2"><span class="z">下午两点，<br>厂房闷得像蒸笼。</span><span class="e">2 p.m., and the plant<br>feels like a steamer.</span></p>
-      <p class="worry w3"><span class="z">员工头昏、没精神，<br>一直出错。</span><span class="e">Staff are dizzy, tired,<br>making mistakes.</span></p>
+      <div class="msg w1" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>09:12</time></p>
+        <p class="say"><span class="z">冷气又坏？？整条线都停了！</span><span class="e">Aircond's down AGAIN?? The whole line has stopped!</span></p></div></div>
+      <div class="msg w2" style="--av:#B45309"><span class="av"><span class="z">主</span><span class="e">S</span></span><div><p class="who"><b><span class="z">生产主管</span><span class="e">Supervisor</span></b><time>10:05</time></p>
+        <p class="say"><span class="z">师傅到底几点到？订单赶不完了！</span><span class="e">When is the technician coming? We can't make the orders!</span></p></div></div>
+      <div class="msg w3" style="--av:#9A3412"><span class="av"><span class="z">工</span><span class="e">W</span></span><div><p class="who"><b><span class="z">员工</span><span class="e">Worker</span></b><time>13:40</time></p>
+        <p class="say"><span class="z">热到头都晕了，真的做不下去……</span><span class="e">It's so hot I'm dizzy. I really can't keep going…</span></p></div></div>
       <div class="core">
         <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
-        <svg class="i core-snow" aria-hidden="true"><use href="#i-snow"/></svg>
+        <p class="core-from"><i></i>KAH Air-cond</p>
         <p class="core-big"><span class="z">这一天，<br>可以不用这样过。</span><span class="e">It doesn't have to<br>go like this.</span></p>
         <p class="core-sub"><span class="z">在下一次停工之前，让师傅先来看一看。</span><span class="e">Before the next breakdown, let us take a look.</span></p>
         <a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a>
         <small class="core-note"><span class="z">免费检查，没有隐藏费用</span><span class="e">Free check, no hidden charges</span></small>
       </div>
-      <p class="worry w4"><span class="z">机器发烫，<br>品质跟着出问题。</span><span class="e">Machines run hot,<br>quality slips.</span></p>
-      <p class="worry w5"><span class="z">电费单，<br>又比上个月高。</span><span class="e">The power bill<br>is up again.</span></p>
-      <p class="worry w6"><span class="z">冷气很久没保养了，<br>谁也没注意。</span><span class="e">No one's serviced<br>the aircond in ages.</span></p>
+      <div class="msg w4" style="--av:#B91C1C"><span class="av">QC</span><div><p class="who"><b>QC</b><time>14:18</time></p>
+        <p class="say"><span class="z">这批又不合格，机器烫到不行。</span><span class="e">This batch failed again. The machines are boiling.</span></p></div></div>
+      <div class="msg w5" style="--av:#A16207"><span class="av"><span class="z">财</span><span class="e">F</span></span><div><p class="who"><b><span class="z">财务</span><span class="e">Finance</span></b><time><span class="z">月底</span><span class="e">Month-end</span></time></p>
+        <p class="say"><span class="z">电费怎么又涨了？！谁来解释一下</span><span class="e">Why is the power bill up AGAIN?! Someone explain</span></p></div></div>
+      <div class="msg w6" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>17:30</time></p>
+        <p class="say"><span class="z">上次保养是什么时候？没人记得？</span><span class="e">When was it last serviced? Nobody remembers?</span></p></div></div>
     </div>
   </div>
 </section>
@@ -1101,8 +1103,8 @@ fillNumbers();
 fillYears();
 /* 冷气出状况：滑到时，四周的烦恼一个一个浮现，中间那句最后出来 */
 if ('IntersectionObserver' in window && !reduced) {
-  const rvs = $$('.worry, .core');
-  rvs.forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (el.classList.contains('core') ? 0.6 : (i % 3) * 0.18) + 's'; });
+  const rvs = $$('.msg, .core');
+  rvs.forEach((el, i) => { el.classList.add('rv'); if (el.classList.contains('core')) el.style.transitionDelay = '0.9s'; else el.style.setProperty('--d', (i % 3) * 0.3 + 's'); });
   const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   rvs.forEach((el) => ro.observe(el));
 }
