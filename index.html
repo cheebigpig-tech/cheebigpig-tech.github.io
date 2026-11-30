@@ -94,6 +94,8 @@ img{max-width:100%}
 
 /* ---------- 首页 ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hot-bg)}
+/* 首页底部慢慢淡成一个中间色，下一区从同一个颜色开始，看不出分界 */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(251,247,242,0),#FBF7F2)}
 .fx{position:absolute;inset:0;z-index:0;--rx:1px;--ry:1px;--cx:50%;--cy:20%}
 .fx>div{position:absolute;inset:0}
 .bg-hot{background:
@@ -206,7 +208,6 @@ html[lang=en] .hero-title{font-size:36px;letter-spacing:-.01em}
 .clients{position:relative;z-index:2;margin-top:-8px}
 .marquee{overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;align-items:center;gap:52px;width:max-content;animation:marquee 70s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
 .track img{height:30px;width:auto;flex:none;filter:grayscale(1) contrast(1.1);opacity:.4;mix-blend-mode:multiply;transition:filter .3s,opacity .3s}
 .track img:hover{filter:none;opacity:1}
 @keyframes marquee{to{transform:translateX(calc(-50% - 26px))}}
@@ -230,7 +231,10 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 
 
 /* ---------- 冷气出状况：四周热（一条条在催的消息），中间凉（KAH 的回复） ---------- */
-.trouble{position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 50% at 50% 58%,#EAF4FD 0%,#F7F9FC 42%,#FFE9D6 78%,#FFD9BF 100%)}
+.trouble{position:relative;overflow:hidden;background:
+  linear-gradient(180deg,#FBF7F2 0,rgba(251,247,242,0) 240px),
+  linear-gradient(0deg,#F6FAFE 0,rgba(246,250,254,0) 240px),
+  radial-gradient(ellipse 55% 50% at 50% 58%,#EAF4FD 0%,#F7F9FC 42%,#FFE9D6 78%,#FFD9BF 100%)}
 .tr-title{margin:0;text-align:center;color:var(--title);font-size:clamp(32px,8vw,56px);font-weight:800;line-height:1.2;letter-spacing:-.01em}
 .orbit{position:relative;display:grid;gap:14px;margin-top:34px;
   grid-template-areas:"w1" "w2" "w3" "core" "w4" "w5" "w6"}
@@ -347,8 +351,10 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:760px){.sheet .btn{width:auto}}
 
 /* ---------- 联系我们 ---------- */
-.contact{position:relative;overflow:hidden;isolation:isolate;padding:64px 0 0;background:var(--title);color:#fff}
-.contact>.wrap{position:relative;z-index:1}
+.contact{position:relative;overflow:hidden;isolation:isolate;padding:170px 0 0;background:var(--title);color:#fff}
+.contact>.wrap{position:relative;z-index:2}
+/* 上一区的浅蓝慢慢沉成深蓝，不是一刀切 */
+.contact::before{content:"";position:absolute;left:0;right:0;top:0;height:220px;z-index:1;pointer-events:none;background:linear-gradient(180deg,#E4EFF9 0%,rgba(150,185,220,.75) 30%,rgba(12,68,124,0) 100%)}
 .ct-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
 .ct-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.55}
 .ct-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,68,124,.82) 0%,rgba(12,68,124,.9) 45%,var(--title) 100%)}
@@ -359,7 +365,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .contact .sec-title{color:#fff}
 .contact :focus-visible{outline-color:rgba(255,255,255,.75)}
 .ct-grid{display:grid;gap:30px;margin-top:26px}
-@media(min-width:900px){.contact{padding-top:96px}.ct-grid{max-width:620px}}
+@media(min-width:900px){.contact{padding-top:200px}.ct-grid{max-width:620px}}
 .ct-lead{margin:16px 0 28px;font-size:19px;line-height:1.6;color:rgba(255,255,255,.88)}
 @media(min-width:900px){.ct-lead{font-size:21px}}
 .ct-go{margin-bottom:40px}
