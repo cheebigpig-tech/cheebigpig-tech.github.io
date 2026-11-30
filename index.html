@@ -180,12 +180,13 @@ html[lang=en] .hero-title{font-size:36px;letter-spacing:-.01em}
 /* 点冷气本身（位置来自 Blender 算出的机身范围） */
 .ac-hit{position:absolute;left:43.2%;top:31.3%;width:32.3%;height:20.9%;border:0;border-radius:12px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ac-hit:focus-visible{outline-offset:2px}
-/* 提示：不用文字。冷气自己开了之后，机身四周亮起一圈淡淡的冷光，慢慢一明一暗，像在说「碰我」；客户点过一次就熄掉 */
-.ac-hit::after{content:"";position:absolute;top:8%;right:3%;bottom:14%;left:9%;border-radius:22px;pointer-events:none;opacity:0;box-shadow:0 0 26px 6px rgba(90,200,255,.5),0 0 70px 18px rgba(90,200,255,.25);background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(200,245,255,.18),rgba(200,245,255,0));transition:opacity .6s ease}
-@media(hover:hover){.ac-hit:hover::after{opacity:.9}}
-.ac-hit.nudge::after{animation:acGlow 3.2s ease-in-out infinite}
-@keyframes acGlow{0%,100%{opacity:.15}50%{opacity:.95}}
-@media(prefers-reduced-motion:reduce){.ac-hit.nudge::after{animation:none;opacity:.7}}
+/* 提示：不用文字。冷气自己开了之后，沿着机身轮廓（Blender 图上量的百分比坐标）亮起一圈淡淡的冷光，慢慢一明一暗，像在说「碰我」；客户点过一次就熄掉 */
+.ac-glow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .6s ease;filter:drop-shadow(0 0 6px rgba(90,200,255,.9)) drop-shadow(0 0 16px rgba(90,200,255,.55))}
+.ac-glow polygon{fill:none;stroke:rgba(200,240,255,.95);stroke-width:2.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@media(hover:hover){.ac-hit:hover~.ac-glow{opacity:.9}}
+.ac-hit.nudge~.ac-glow{animation:acGlow 3.2s ease-in-out infinite}
+@keyframes acGlow{0%,100%{opacity:.12}50%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.ac-hit.nudge~.ac-glow{animation:none;opacity:.7}}
 /* 冷气屏幕：网页叠上去的数字，用 matrix3d 贴合屏幕的斜度 */
 .books{opacity:0;transition:opacity .4s}
 .books.ready{opacity:1}
@@ -548,6 +549,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
         <div class="books" id="books" aria-hidden="true"><i class="bk-w"></i><i class="bk-c" id="books-cool"></i></div>
         <div class="ac-disp" id="ac-disp" aria-hidden="true"><span class="dg" id="disp-num">32</span><span class="led"></span></div>
         <button class="ac-hit" id="ac" type="button" aria-pressed="false" data-aria-zh="冷气：点一下开关" data-aria-en="Aircond: tap to switch on or off"></button>
+        <svg class="ac-glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="42.8,35.6 73.4,32.6 74.8,34.5 74.8,46 72.2,48.9 44.3,50.6 42.4,48.5 42.2,37"/></svg>
       </div>
     </div>
   </div>
