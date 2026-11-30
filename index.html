@@ -252,27 +252,21 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 /* 上面的问句压小、用暖色，像一句开场白；整区唯一的大字留给中间「这一天，可以不用这样过」 */
 .tr-title{margin:0;text-align:center;color:#9A3412;font-size:clamp(20px,4.6vw,28px);font-weight:700;line-height:1.4;letter-spacing:.02em;opacity:.85}
 @media(min-width:760px){.tr-title br{display:none}}
-/* 差别：一行一个对比。左边常见做法（暖色，滑到时被一条线慢慢划掉、变淡），右边 KAH 的做法随后浮上来 */
-.diff{background:#F6FAFE}
-.df-list{list-style:none;margin:34px 0 0;padding:0}
-.df{display:grid;gap:6px;padding:24px 0;border-top:1px solid var(--line)}
-.df:last-child{border-bottom:1px solid var(--line)}
-.df-tag{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--primary)}
-.df-them{margin:0;font-size:15px;line-height:1.6;color:#93A0AD}
-.df-them s{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 58%/100% 1.5px no-repeat}
-.df-head{margin:0;font-size:21px;font-weight:800;line-height:1.4;color:var(--title)}
-.df-why{margin:4px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}
-.diff.anim .df-them{color:#B45309;transition:color 1s ease .5s}
-.diff.anim .df-them s{background-size:0% 1.5px;transition:background-size 1s cubic-bezier(.4,0,.2,1) .2s}
-.diff.anim .df-us{opacity:0;transform:translateY(10px);transition:opacity .9s ease 1.1s,transform 1s cubic-bezier(.2,.7,.2,1) 1.1s}
-.diff.anim .df.in .df-them{color:#93A0AD}
-.diff.anim .df.in .df-them s{background-size:100% 1.5px}
-.diff.anim .df.in .df-us{opacity:1;transform:none}
-@media(min-width:900px){
-  .diff .sec-title br{display:none}
-  .df{grid-template-columns:150px minmax(0,.9fr) minmax(0,1.4fr);align-items:baseline;column-gap:32px;padding:28px 0}
-  .df-head{font-size:23px}
-}
+/* 每条烦恼下面藏着 KAH 的回答：鼠标移上去（手机点一下）才浮出来，像收到一条回复 */
+.tr-hint{margin:8px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.tr-hint .tp{display:none}
+@media(hover:none){.tr-hint .hv{display:none}.tr-hint .tp{display:inline}}
+.trouble .msg{cursor:pointer;outline-offset:3px}
+.trouble .msg:hover,.trouble .msg:focus-visible,.trouble .msg.open{z-index:5}
+.rep{position:absolute;left:14px;right:-6px;top:calc(100% + 9px);z-index:2;display:flex;gap:9px;align-items:flex-start;padding:10px 13px 11px 10px;border-radius:16px 6px 16px 16px;background:linear-gradient(135deg,#0C447C,#185FA5);box-shadow:0 14px 30px rgba(12,68,124,.28);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:50% 0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.rep::before{content:"";position:absolute;top:-5px;right:30px;width:10px;height:10px;border-radius:2px;background:#13508F;transform:rotate(45deg)}
+.rav{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--title);font-size:10px;font-weight:900;letter-spacing:.02em}
+.rep p{margin:0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.85)}
+.rep b{display:block;margin-bottom:1px;font-size:15px;color:#fff}
+@media(hover:hover){.trouble .msg:hover .rep{opacity:1;transform:none}#trouble .msg:hover{animation:none;opacity:1;transform:none}}
+#trouble .msg.open,#trouble .msg:focus-visible{animation:none;opacity:1;transform:none}
+.trouble .msg:focus-visible .rep,.trouble .msg.open .rep{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rep{transition:none}}
 .orbit{position:relative;display:grid;gap:14px;margin-top:34px;
   grid-template-areas:"w1" "w2" "w3" "core" "w4" "w5" "w6"}
 .w1{grid-area:w1}.w2{grid-area:w2}.w3{grid-area:w3}.w4{grid-area:w4}.w5{grid-area:w5}.w6{grid-area:w6}
@@ -580,13 +574,18 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 <section class="sec trouble" id="trouble">
   <div class="wrap">
     <h2 class="tr-title"><span class="z">厂里的冷气，<br>又出状况了？</span><span class="e">Factory aircond<br>acting up again?</span></h2>
+    <p class="tr-hint" aria-hidden="true"><span class="hv"><span class="z">把鼠标移到消息上，看 KAH 怎么回</span><span class="e">Hover over a message to see how KAH replies</span></span><span class="tp"><span class="z">点一下消息，看 KAH 怎么回</span><span class="e">Tap a message to see how KAH replies</span></span></p>
+    <!-- 每条烦恼下面藏着 KAH 的回答（用户亲口说的 4 个不同：Alkaline 药水、新加坡经验、保修、每次都记录），鼠标移上去 / 点一下才浮出来 -->
     <div class="orbit">
-      <div class="msg w1" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>09:12</time></p>
-        <p class="say"><span class="z">冷气又坏？？整条线都停了！</span><span class="e">Aircond's down AGAIN?? The whole line has stopped!</span></p></div></div>
-      <div class="msg w2" style="--av:#B45309"><span class="av"><span class="z">主</span><span class="e">S</span></span><div><p class="who"><b><span class="z">生产主管</span><span class="e">Supervisor</span></b><time>10:05</time></p>
-        <p class="say"><span class="z">师傅到底几点到？订单赶不完了！</span><span class="e">When is the technician coming? We can't make the orders!</span></p></div></div>
-      <div class="msg w3" style="--av:#9A3412"><span class="av"><span class="z">工</span><span class="e">W</span></span><div><p class="who"><b><span class="z">员工</span><span class="e">Worker</span></b><time>13:40</time></p>
-        <p class="say"><span class="z">热到头都晕了，真的做不下去……</span><span class="e">It's so hot I'm dizzy. I really can't keep going…</span></p></div></div>
+      <div class="msg w1" style="--av:#C2410C" tabindex="0"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>09:12</time></p>
+        <p class="say"><span class="z">冷气又坏？？整条线都停了！</span><span class="e">Aircond's down AGAIN?? The whole line has stopped!</span></p></div>
+        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">每一种冷气都有保修</span><span class="e">Every type of unit comes with a warranty</span></b><span class="z">装的、修的，我们都负责到底。</span><span class="e">Whether we installed it or repaired it, we stand behind it.</span></p></div></div>
+      <div class="msg w2" style="--av:#B45309" tabindex="0"><span class="av"><span class="z">主</span><span class="e">S</span></span><div><p class="who"><b><span class="z">生产主管</span><span class="e">Supervisor</span></b><time>10:05</time></p>
+        <p class="say"><span class="z">师傅到底几点到？订单赶不完了！</span><span class="e">When is the technician coming? We can't make the orders!</span></p></div>
+        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">一条 WhatsApp 就好</span><span class="e">Just one WhatsApp</span></b><span class="z">说说厂里的情况，剩下的，交给我们。</span><span class="e">Tell us what's happening at your plant. Leave the rest to us.</span></p></div></div>
+      <div class="msg w3" style="--av:#9A3412" tabindex="0"><span class="av"><span class="z">工</span><span class="e">W</span></span><div><p class="who"><b><span class="z">员工</span><span class="e">Worker</span></b><time>13:40</time></p>
+        <p class="say"><span class="z">热到头都晕了，真的做不下去……</span><span class="e">It's so hot I'm dizzy. I really can't keep going…</span></p></div>
+        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">我们用 Alkaline 药水洗</span><span class="e">We clean with alkaline chemical</span></b><span class="z">不用 soda 药水。洗得更干净，吹出来的风没有异味。</span><span class="e">Not soda chemical. It cleans deeper, and the air comes out with no odour.</span></p></div></div>
       <div class="core">
         <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
         <p class="core-big"><span class="z">这一天<br>可以不用这样过</span><span class="e">It doesn't have to<br>go like this</span></p>
@@ -594,47 +593,16 @@ html[lang=en] .eyebrow{text-transform:uppercase}
         <a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a>
         <small class="core-note"><span class="z">免费检查，没有隐藏费用</span><span class="e">Free check, no hidden charges</span></small>
       </div>
-      <div class="msg w4" style="--av:#B91C1C"><span class="av">QC</span><div><p class="who"><b>QC</b><time>14:18</time></p>
-        <p class="say"><span class="z">这批又不合格，机器烫到不行。</span><span class="e">This batch failed again. The machines are boiling.</span></p></div></div>
-      <div class="msg w5" style="--av:#A16207"><span class="av"><span class="z">财</span><span class="e">F</span></span><div><p class="who"><b><span class="z">财务</span><span class="e">Finance</span></b><time><span class="z">月底</span><span class="e">Month-end</span></time></p>
-        <p class="say"><span class="z">电费怎么又涨了？！谁来解释一下</span><span class="e">Why is the power bill up AGAIN?! Someone explain</span></p></div></div>
-      <div class="msg w6" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>17:30</time></p>
-        <p class="say"><span class="z">上次保养是什么时候？没人记得？</span><span class="e">When was it last serviced? Nobody remembers?</span></p></div></div>
+      <div class="msg w4" style="--av:#B91C1C" tabindex="0"><span class="av">QC</span><div><p class="who"><b>QC</b><time>14:18</time></p>
+        <p class="say"><span class="z">这批又不合格，机器烫到不行。</span><span class="e">This batch failed again. The machines are boiling.</span></p></div>
+        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">师傅在新加坡做过</span><span class="e">Our technicians have worked in Singapore</span></b><span class="z">把那边的经验，带回森美兰的厂房。</span><span class="e">We bring that experience back to plants in Negeri Sembilan.</span></p></div></div>
+      <div class="msg w5" style="--av:#A16207" tabindex="0"><span class="av"><span class="z">财</span><span class="e">F</span></span><div><p class="who"><b><span class="z">财务</span><span class="e">Finance</span></b><time><span class="z">月底</span><span class="e">Month-end</span></time></p>
+        <p class="say"><span class="z">电费怎么又涨了？！谁来解释一下</span><span class="e">Why is the power bill up AGAIN?! Someone explain</span></p></div>
+        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">Alkaline 药水不伤铝片和铜管</span><span class="e">Alkaline chemical is gentle on fins and pipes</span></b><span class="z">冷气更耐用。</span><span class="e">So the unit lasts longer.</span></p></div></div>
+      <div class="msg w6" style="--av:#C2410C" tabindex="0"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>17:30</time></p>
+        <p class="say"><span class="z">上次保养是什么时候？没人记得？</span><span class="e">When was it last serviced? Nobody remembers?</span></p></div>
+        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">我们记得，每一次都记下来</span><span class="e">We remember. Every job is written down</span></b><span class="z">装冷气、修冷气都有记录，一看就知道这台冷气的来龙去脉。</span><span class="e">Installs and repairs alike, so we know the unit's whole story at a glance.</span></p></div></div>
     </div>
-  </div>
-</section>
-
-<!-- ②½ 差别：左边是常见做法（滑到时被一条线划掉、变淡），右边是 KAH 的做法。内容都是用户亲口说的，没有加数字 -->
-<section class="sec diff" id="diff">
-  <div class="wrap">
-    <p class="eyebrow"><span class="z">KAH 的做法</span><span class="e">The KAH way</span></p>
-    <h2 class="sec-title"><span class="z">同样是冷气师傅，<br>差别在看不见的地方</span><span class="e">Same trade, different hands.<br>The difference is in what you don't see.</span></h2>
-    <ol class="df-list">
-      <li class="df">
-        <p class="df-tag"><span class="z">洗冷气的药水</span><span class="e">Cleaning chemical</span></p>
-        <p class="df-them"><s><span class="z">常见：用 soda 药水</span><span class="e">Common: soda chemical</span></s></p>
-        <div class="df-us"><p class="df-head"><span class="z">我们用 Alkaline 药水</span><span class="e">We use alkaline chemical</span></p>
-          <p class="df-why"><span class="z">不伤铝片和铜管，洗得更干净，吹出来的风没有异味，冷气也更耐用。</span><span class="e">Gentle on the aluminium fins and copper pipes, cleans deeper, no odour in the air, and the unit lasts longer.</span></p></div>
-      </li>
-      <li class="df">
-        <p class="df-tag"><span class="z">师傅的经验</span><span class="e">Experience</span></p>
-        <p class="df-them"><s><span class="z">常见：只在本地学、本地做</span><span class="e">Common: trained and worked only locally</span></s></p>
-        <div class="df-us"><p class="df-head"><span class="z">我们在新加坡做过</span><span class="e">We've worked in Singapore</span></p>
-          <p class="df-why"><span class="z">把在新加坡累积的经验，带回森美兰的厂房。</span><span class="e">We bring what we learned there back to plants in Negeri Sembilan.</span></p></div>
-      </li>
-      <li class="df">
-        <p class="df-tag"><span class="z">做完之后</span><span class="e">After the job</span></p>
-        <p class="df-them"><s><span class="z">常见：做完就走</span><span class="e">Common: job done, gone</span></s></p>
-        <div class="df-us"><p class="df-head"><span class="z">每一种冷气都有保修</span><span class="e">Every type of unit comes with a warranty</span></p>
-          <p class="df-why"><span class="z">装的、修的，我们都负责到底。</span><span class="e">Whether we installed it or repaired it, we stand behind it.</span></p></div>
-      </li>
-      <li class="df">
-        <p class="df-tag"><span class="z">上一次做了什么</span><span class="e">What was done last time</span></p>
-        <p class="df-them"><s><span class="z">常见：「上次什么时候保养？」没人记得</span><span class="e">Common: "When was it last serviced?" Nobody remembers</span></s></p>
-        <div class="df-us"><p class="df-head"><span class="z">每一次，我们都记下来</span><span class="e">We write down every single job</span></p>
-          <p class="df-why"><span class="z">装冷气、修冷气，每一次都有记录。下次来，一看就知道这台冷气的来龙去脉。</span><span class="e">Installs and repairs alike, every visit is recorded. Next time, we know the unit's whole story at a glance.</span></p></div>
-      </li>
-    </ol>
   </div>
 </section>
 
@@ -1248,18 +1216,22 @@ if ('IntersectionObserver' in window && !reduced) {
 }
 /* 滑到时淡入：标题先出来，下面的小字晚一点点 */
 if ('IntersectionObserver' in window && !reduced) {
-  const titles = $$('.tr-title, #diff .sec-title, #types .sec-title, #contact .sec-title');
-  const texts = $$('.clients-cap, #types .sec-desc, .ct-lead, #diff .eyebrow, #types .eyebrow, #contact .eyebrow');
+  const titles = $$('.tr-title, #types .sec-title, #contact .sec-title');
+  const texts = $$('.clients-cap, .tr-hint, #types .sec-desc, .ct-lead, #types .eyebrow, #contact .eyebrow');
   titles.forEach((el) => el.classList.add('rise'));
   texts.forEach((el) => { el.classList.add('rise'); if (!el.classList.contains('eyebrow')) el.style.setProperty('--rd', '.15s'); });
   const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   [...titles, ...texts].forEach((el) => dio.observe(el));
 }
-/* 差别：滑到那一行，左边被划掉，右边浮上来（减少动态时直接显示划好的样子） */
-if ('IntersectionObserver' in window && !reduced) {
-  $('#diff').classList.add('anim');
-  const dfo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dfo.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
-  $$('.df').forEach((el) => dfo.observe(el));
+/* 烦恼消息：手机上点一下打开 KAH 的回答，再点一下或点别的地方就收起（电脑上鼠标移上去就会出现） */
+{
+  const msgs = $$('.trouble .msg');
+  const closeAll = (except) => msgs.forEach((m) => { if (m !== except) m.classList.remove('open'); });
+  msgs.forEach((m) => {
+    m.addEventListener('click', (e) => { e.stopPropagation(); const on = !m.classList.contains('open'); closeAll(m); m.classList.toggle('open', on); });
+    m.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m.click(); } else if (e.key === 'Escape') m.classList.remove('open'); });
+  });
+  document.addEventListener('click', () => closeAll(null));
 }
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.2).toFixed(2) + 's'));
