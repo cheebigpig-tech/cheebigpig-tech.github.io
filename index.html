@@ -206,6 +206,10 @@ html[lang=en] .hero-title{font-size:36px;letter-spacing:-.01em}
 /* 客户标志：从右往左滑 */
 /* 不放白色横条和边线：标志直接淡淡地浮在首页背景上，不像刻意摆的格子 */
 .clients{position:relative;z-index:2;margin-top:-8px}
+/* 标志上方一句话：告诉客户这排标志是什么，雪花两边各一条细线 */
+.clients-cap{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto -4px;padding:0 16px;font-size:13.5px;font-weight:700;letter-spacing:.06em;color:var(--primary)}
+.clients-cap::before,.clients-cap::after{content:"";width:min(60px,10vw);height:1px;background:linear-gradient(90deg,rgba(24,95,165,0),rgba(24,95,165,.45))}
+.clients-cap::after{transform:scaleX(-1)}
 .marquee{overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;align-items:center;gap:52px;width:max-content;animation:marquee 70s linear infinite}
 .track img{height:30px;width:auto;flex:none;filter:grayscale(1) contrast(1.1);opacity:.4;mix-blend-mode:multiply;transition:filter .3s,opacity .3s}
@@ -230,54 +234,128 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:900px){.sec{padding:96px 0}.sec-title{font-size:36px}}
 
 
-/* ---------- 冷气出状况：四周热（一条条在催的消息），中间凉（KAH 的回复） ---------- */
-.trouble{position:relative;overflow:hidden;background:
+/* ---------- 冷气出状况：手机故事（.hot = 越来越热，.cool = KAH 回复后凉下来） ---------- */
+.trouble{--heat:0;position:relative;overflow:hidden;isolation:isolate;background:
   linear-gradient(180deg,#FBF7F2 0,rgba(251,247,242,0) 240px),
   linear-gradient(0deg,#F6FAFE 0,rgba(246,250,254,0) 240px),
-  radial-gradient(ellipse 55% 50% at 50% 58%,#EAF4FD 0%,#F7F9FC 42%,#FFE9D6 78%,#FFD9BF 100%)}
+  linear-gradient(180deg,#FBF5EE,#F7F4F1)}
+.trouble>.wrap{position:relative;z-index:2}
+/* 背景：热的一层跟着 --heat 变浓；凉的一层在 KAH 回复后慢慢盖上来 */
+.tr-hot,.tr-cool{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity 1.6s ease}
+.tr-hot{opacity:calc(var(--heat) * .95);background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(255,170,110,.55),rgba(255,120,60,.25) 45%,rgba(255,200,160,0) 80%)}
+.tr-cool{opacity:0;background:radial-gradient(ellipse 65% 60% at 50% 55%,rgba(170,215,250,.75),rgba(210,232,252,.5) 50%,rgba(236,245,253,0) 85%)}
+.trouble.cool .tr-cool{opacity:1}
+/* 热气：小火星慢慢往上飘，只在越来越热时出现 */
+.tr-embers{position:absolute;left:50%;bottom:0;width:min(900px,100%);height:100%;transform:translateX(-50%);z-index:1;pointer-events:none;opacity:0;transition:opacity 1s}
+.trouble.hot .tr-embers{opacity:calc(.3 + var(--heat) * .7)}
+.tr-embers i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#FB923C;box-shadow:0 0 10px 2px rgba(251,146,60,.6);animation:ember 6s linear infinite}
+.tr-embers i:nth-child(1){left:8%;animation-delay:-1s}.tr-embers i:nth-child(2){left:16%;animation-delay:-3.5s;animation-duration:7s}
+.tr-embers i:nth-child(3){left:24%;animation-delay:-5s}.tr-embers i:nth-child(4){left:33%;animation-delay:-2s;animation-duration:8s}
+.tr-embers i:nth-child(5){left:41%;animation-delay:-4.2s}.tr-embers i:nth-child(6){left:50%;animation-delay:-.5s;animation-duration:7.5s}
+.tr-embers i:nth-child(7){left:58%;animation-delay:-2.8s}.tr-embers i:nth-child(8){left:66%;animation-delay:-6s;animation-duration:6.5s}
+.tr-embers i:nth-child(9){left:74%;animation-delay:-1.6s}.tr-embers i:nth-child(10){left:82%;animation-delay:-3.9s;animation-duration:8.5s}
+.tr-embers i:nth-child(11){left:90%;animation-delay:-5.4s}.tr-embers i:nth-child(12){left:96%;animation-delay:-.9s;animation-duration:7s}
+@keyframes ember{0%{transform:translate(0,0) scale(1);opacity:0}10%{opacity:1}100%{transform:translate(30px,-110vh) scale(.3);opacity:0}}
+/* 雪花：KAH 回复的那一刻，从上面轻轻飘下来一次 */
+.tr-snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.tr-snow i{position:absolute;top:-30px;font-style:normal;font-size:18px;color:#7FC4F5;opacity:0}
+.trouble.cool .tr-snow i{animation:snowfall 5.5s ease-in forwards}
+.tr-snow i:nth-child(1){left:6%;animation-delay:.1s!important}.tr-snow i:nth-child(2){left:13%;animation-delay:.9s!important;font-size:14px}
+.tr-snow i:nth-child(3){left:21%;animation-delay:.4s!important}.tr-snow i:nth-child(4){left:28%;animation-delay:1.3s!important;font-size:22px}
+.tr-snow i:nth-child(5){left:36%;animation-delay:.2s!important;font-size:13px}.tr-snow i:nth-child(6){left:44%;animation-delay:1s!important}
+.tr-snow i:nth-child(7){left:52%;animation-delay:.6s!important;font-size:24px}.tr-snow i:nth-child(8){left:60%;animation-delay:1.5s!important}
+.tr-snow i:nth-child(9){left:67%;animation-delay:.3s!important;font-size:15px}.tr-snow i:nth-child(10){left:74%;animation-delay:1.1s!important}
+.tr-snow i:nth-child(11){left:81%;animation-delay:.7s!important;font-size:20px}.tr-snow i:nth-child(12){left:88%;animation-delay:1.4s!important}
+.tr-snow i:nth-child(13){left:94%;animation-delay:.5s!important;font-size:14px}.tr-snow i:nth-child(14){left:47%;animation-delay:1.8s!important;font-size:16px}
+@keyframes snowfall{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:.9}100%{opacity:0;transform:translate(-40px,110vh) rotate(240deg)}}
+
+/* 标题：「出状况」三个字带热度，KAH 回复后变成凉的颜色 */
 .tr-title{margin:0;text-align:center;color:var(--title);font-size:clamp(32px,8vw,56px);font-weight:800;line-height:1.2;letter-spacing:-.01em}
-.orbit{position:relative;display:grid;gap:14px;margin-top:34px;
-  grid-template-areas:"w1" "w2" "w3" "core" "w4" "w5" "w6"}
-.w1{grid-area:w1}.w2{grid-area:w2}.w3{grid-area:w3}.w4{grid-area:w4}.w5{grid-area:w5}.w6{grid-area:w6}
-/* 消息：像手机弹出来的通知，带人名和时间；歪一点、错开，看起来是一条接一条涌进来 */
-.msg{display:flex;align-items:flex-start;gap:10px;width:min(88%,330px);padding:11px 14px 12px 11px;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid #F6D3BC;box-shadow:0 8px 22px rgba(194,65,12,.12);transform:rotate(var(--r,0deg))}
-.w1,.w3,.w5{justify-self:start;--r:-1.5deg}
-.w2,.w4,.w6{justify-self:end;--r:1.5deg;border-radius:18px 18px 6px 18px}
-.w3{--r:1deg}.w4{--r:-1deg}
-.av{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--av);color:#fff;font-size:13px;font-weight:800}
-.who{display:flex;align-items:baseline;gap:8px;margin:0 0 2px;font-size:13px;color:var(--muted)}
-.who b{color:var(--title);font-size:13.5px}
-.who time{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
-.say{margin:0;font-size:16px;font-weight:700;line-height:1.5;color:#9A3412}
-/* 中间：KAH 冷静的回复，一圈圈冷风波纹 */
-.core{grid-area:core;position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;max-width:420px;margin:26px 0;padding:30px 8px;text-align:center}
-.rings{position:absolute;left:50%;top:50%;width:0;height:0;z-index:-1}
-.rings i{position:absolute;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;border:1.5px solid rgba(11,108,196,.16);animation:ring 7.5s ease-out infinite}
-.rings i:nth-child(2){animation-delay:-2.5s}.rings i:nth-child(3){animation-delay:-5s}
-@keyframes ring{0%{transform:scale(.35);opacity:0}25%{opacity:1}100%{transform:scale(1.25);opacity:0}}
-.core::before{content:"";position:absolute;inset:-10% -20%;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(234,244,253,0))}
-.core-from{display:inline-flex;align-items:center;gap:7px;margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--primary)}
-.core-from i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-.core-big{margin:12px 0 10px;font-size:clamp(28px,7vw,40px);font-weight:800;line-height:1.3;color:var(--cold)}
-.core-sub{margin:0 0 22px;font-size:16px;line-height:1.6;color:var(--text)}
-.core .btn{width:100%}
-.core-note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-@media(min-width:760px){.core .btn{width:auto}}
+.tr-title em{font-style:normal;background:linear-gradient(90deg,#EA580C,#DC2626);-webkit-background-clip:text;background-clip:text;color:transparent;transition:filter 1.2s}
+.trouble.hot .tr-title em{animation:heatText 1.6s ease-in-out infinite}
+.trouble.cool .tr-title em{background-image:linear-gradient(90deg,#0B6CC4,#38BDF8)}
+@keyframes heatText{0%,100%{filter:drop-shadow(0 0 0 rgba(234,88,12,0))}50%{filter:drop-shadow(0 0 10px rgba(234,88,12,.45))}}
+
+.tr-stage{display:grid;justify-items:center;gap:34px;margin-top:38px}
+/* 手机：会跟着鼠标轻轻转一点角度（电脑），平时慢慢浮着 */
+.ph-wrap{position:relative;perspective:1100px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{--rx:0deg;--ry:0deg;position:relative;z-index:2;width:292px;height:560px;padding:10px;border-radius:44px;background:linear-gradient(145deg,#2A2F36,#0E1116);
+  box-shadow:inset 0 0 0 2px #3A414B,0 30px 60px rgba(12,32,60,.28),0 0 calc(10px + var(--heat) * 70px) calc(var(--heat) * 14px) rgba(234,88,12,calc(var(--heat) * .5));
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .4s ease-out,box-shadow 1.2s ease;animation:phFloat 6s ease-in-out infinite}
+.trouble.cool .phone{box-shadow:inset 0 0 0 2px #3A414B,0 30px 60px rgba(12,32,60,.25),0 0 60px 10px rgba(56,170,240,.45)}
+@keyframes phFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.phone.buzz{animation:phBuzz .42s linear,phFloat 6s ease-in-out infinite}
+@keyframes phBuzz{0%,100%{rotate:0deg}15%{rotate:-2.2deg}30%{rotate:2.2deg}45%{rotate:-1.6deg}60%{rotate:1.6deg}75%{rotate:-.8deg}}
+.ph-notch{position:absolute;z-index:5;top:10px;left:50%;width:96px;height:24px;transform:translateX(-50%);border-radius:0 0 16px 16px;background:#0E1116}
+.ph-status{position:absolute;z-index:4;top:16px;left:28px;right:26px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.ph-icons{display:flex;gap:5px;align-items:center}
+.ph-icons .sig{width:15px;height:9px;background:linear-gradient(90deg,#fff 0 20%,transparent 20% 27%,#fff 27% 47%,transparent 47% 54%,#fff 54% 74%,transparent 74% 81%,#fff 81%);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.ph-icons .bat{width:20px;height:10px;border:1.5px solid #fff;border-radius:3px;position:relative}
+.ph-icons .bat::after{content:"";position:absolute;inset:1.5px;right:5px;background:#fff;border-radius:1px}
+.ph-screen{position:absolute;inset:10px;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:#F2ECE4;transition:transform .9s cubic-bezier(.65,0,.25,1)}
+.ph-group{background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.6),transparent 60%),#F3EADF}
+.ph-kah{transform:translateX(104%);background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.7),transparent 60%),#E7F1FB}
+.phone.to-kah .ph-group{transform:translateX(-104%)}
+.phone.to-kah .ph-kah{transform:none}
+.ph-head{position:relative;display:flex;align-items:center;gap:10px;padding:40px 14px 12px;background:linear-gradient(135deg,#C2410C,#9A3412);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.ph-kah .ph-head{background:linear-gradient(135deg,#185FA5,#0C447C)}
+.ph-av{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.22);font-weight:800;font-size:14px}
+.ph-av.kah{background:#fff;color:var(--title);font-size:11px;letter-spacing:.02em}
+.ph-hd{min-width:0}
+.ph-hd b{display:block;font-size:15px;line-height:1.2}
+.ph-hd small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;opacity:.8}
+.ph-badge{margin-left:auto;min-width:22px;height:22px;padding:0 6px;display:grid;place-items:center;border-radius:11px;background:#fff;color:#C2410C;font-size:12px;font-weight:800;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.ph-badge.on{transform:scale(1)}
+.ph-badge.bump{animation:bump .35s ease-out}
+@keyframes bump{50%{transform:scale(1.35)}}
+.ph-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:12px 10px 14px;overflow:hidden}
+.bub{position:relative;align-self:flex-start;max-width:86%;margin:0;padding:7px 10px 5px;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1);font-size:13.5px;line-height:1.45;color:var(--text)}
+.bub .n{display:block;font-size:11.5px;font-weight:800;color:var(--c)}
+.bub time{display:block;margin-top:1px;text-align:right;font-size:10px;color:#8A96A3}
+.bub.me{align-self:flex-end;background:#D9F6C8;border-radius:14px 14px 4px 14px}
+.bub.kah{background:#fff;border:1.5px solid rgba(24,95,165,.25)}
+.typing{display:none;align-self:flex-start;align-items:center;gap:4px;margin:0;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.85);font-size:11.5px;color:var(--muted)}
+.typing.show{display:inline-flex;animation:bubIn .35s ease-out}
+.typing i{width:5px;height:5px;border-radius:50%;background:#9AA6B2;animation:dot 1s infinite}
+.typing i:nth-of-type(2){animation-delay:.15s}.typing i:nth-of-type(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+/* 有 JS 时，消息先藏起来，播放时一条一条弹进来 */
+.phone.js .bub{display:none}
+.phone.js .bub.show{display:block;animation:bubIn .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bubIn{0%{opacity:0;transform:translateY(14px) scale(.9)}100%{opacity:1;transform:none}}
+/* 消息飞出手机，散在四周（电脑才有）；KAH 回复后被「冻住」、淡掉 */
+.tr-fly{position:absolute;left:50%;top:46%;width:0;height:0;z-index:1}
+.fly{position:absolute;left:-125px;top:-34px;width:250px;padding:9px 12px 10px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid #F6D3BC;box-shadow:0 14px 30px rgba(194,65,12,.18);font-size:15px;font-weight:700;line-height:1.45;color:#9A3412;
+  opacity:0;transform:translate(0,0) scale(.3);transition:transform 1.1s cubic-bezier(.2,.9,.25,1),opacity .6s,filter 1.4s,background-color 1.4s,color 1.4s,border-color 1.4s}
+.fly .n{display:block;font-size:12px;font-weight:800;color:var(--c)}
+.fly time{display:none}
+.fly.out{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);animation:flyBob 4s ease-in-out infinite;animation-delay:var(--bd)}
+@keyframes flyBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.trouble.cool .fly{opacity:0;filter:blur(5px);background:rgba(230,242,252,.9);border-color:#BFDDF5;color:#5B88B5;transform:translate(calc(var(--x) * 1.15),calc(var(--y) + 30px)) rotate(0deg) scale(.85);transition-duration:2.2s,1.8s,1.8s,1s,1s,1s}
+.ph-replay{border:0;background:none;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--primary);cursor:pointer;opacity:.75}
+.ph-replay:hover{opacity:1}
+
+/* 下面一句话：KAH 回复后，字慢慢变成凉的渐层，按钮闪一下光 */
+.tr-calm{display:flex;flex-direction:column;align-items:center;max-width:560px;text-align:center}
+.calm-big{margin:0 0 12px;font-size:clamp(30px,7.4vw,46px);font-weight:800;line-height:1.25;color:var(--title);background:linear-gradient(90deg,var(--title),var(--title));-webkit-background-clip:text;background-clip:text;transition:color 1.4s}
+.trouble.cool .calm-big{color:transparent;background-image:linear-gradient(100deg,#0C447C 10%,#0B6CC4 45%,#38BDF8 70%,#0C447C 95%);background-size:220% 100%;animation:calmShine 6s ease-in-out infinite}
+@keyframes calmShine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.calm-sub{margin:0 0 24px;font-size:17px;line-height:1.7;color:var(--text)}
+.calm-btn{position:relative;overflow:hidden;width:100%}
+.calm-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg)}
+.trouble.cool .calm-btn::after{animation:btnShine 3.2s ease-in-out .6s infinite}
+@keyframes btnShine{0%{left:-60%}45%,100%{left:130%}}
+.calm-note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+@media(min-width:760px){.calm-btn{width:auto;padding-left:34px;padding-right:34px}}
 @media(min-width:900px){
-  .orbit{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:34px 26px;margin-top:56px;
-    grid-template-areas:"w1 core w2" "w3 core w4" "w5 core w6"}
-  .msg{width:100%;max-width:320px}
-  .w1{margin-left:24px}.w2{margin-right:24px}.w5{margin-left:34px}.w6{margin-right:34px}
-  .core{margin:0;padding:40px 10px}
-  .rings i{left:-230px;top:-230px;width:460px;height:460px}
-  .say{font-size:17px}
+  .tr-stage{margin-top:54px;gap:44px}
+  .phone{width:310px;height:590px}
 }
-/* 滑到时，消息一条一条「叮」地弹进来（轻轻震一下，像手机震动），最后才是 KAH 的回复 */
-.rv{opacity:0;transition:opacity .6s ease}
-.rv.in{opacity:1}
-.msg.rv.in{animation:buzz .5s ease-out var(--d,0s) both}
-@keyframes buzz{0%{opacity:0;transform:translateY(8px) rotate(var(--r,0deg))}40%{opacity:1;transform:translate(-2px,0) rotate(var(--r,0deg))}55%{transform:translate(2px,0) rotate(var(--r,0deg))}70%{transform:translate(-1px,0) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transition:none}.msg.rv.in{animation:none}.rings{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .phone,.phone.buzz,.fly.out,.tr-embers i,.typing i,.calm-btn::after,.trouble.cool .calm-big,.trouble.hot .tr-title em{animation:none}
+  .tr-snow,.tr-embers{display:none}
+}
+/* ---------- 冷气出状况 end ---------- */
 
 /* ---------- 冷气类型：按钮（模型）→ 点进去看真实照片 ---------- */
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
@@ -494,6 +572,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 
   <!-- 客户标志（来自公司宣传册），从右往左滑 -->
   <div class="clients" aria-label="客户" data-aria-zh="合作客户" data-aria-en="Clients">
+    <p class="clients-cap"><span class="z">这些工厂，都吹过 KAH 的冷风</span><span class="e">These factories have all felt KAH's cool air</span></p>
     <div class="marquee">
       <div class="track" id="track">
         <img src="images/clients/perodua.jpg" alt="Perodua" loading="lazy" decoding="async"><img src="images/clients/micron.jpg" alt="Micron" loading="lazy" decoding="async"><img src="images/clients/ceramtec.jpg" alt="CeramTec" loading="lazy" decoding="async"><img src="images/clients/kokuyo.jpg" alt="Kokuyo" loading="lazy" decoding="async"><img src="images/clients/hai-o.jpg" alt="HAI-O" loading="lazy" decoding="async"><img src="images/clients/ichikoh.jpg" alt="Ichikoh, a Valeo company" loading="lazy" decoding="async"><img src="images/clients/tencate.jpg" alt="TenCate Geosynthetics" loading="lazy" decoding="async"><img src="images/clients/kenanga.jpg" alt="Kenanga" loading="lazy" decoding="async"><img src="images/clients/iwatsu.jpg" alt="Iwatsu Malaysia" loading="lazy" decoding="async"><img src="images/clients/baerlocher.jpg" alt="Baerlocher" loading="lazy" decoding="async"><img src="images/clients/swm.jpg" alt="SWM Environment" loading="lazy" decoding="async"><img src="images/clients/janoschka.jpg" alt="Janoschka" loading="lazy" decoding="async"><img src="images/clients/metalmach.jpg" alt="Metalmach" loading="lazy" decoding="async"><img src="images/clients/life-biopharma.jpg" alt="Life Biopharma" loading="lazy" decoding="async"><img src="images/clients/c-pak.jpg" alt="C-Pak" loading="lazy" decoding="async"><img src="images/clients/goodmaid.jpg" alt="Goodmaid" loading="lazy" decoding="async"><img src="images/clients/klana.jpg" alt="Klana Heights" loading="lazy" decoding="async"><img src="images/clients/klinik-tan.jpg" alt="Klinik Tan" loading="lazy" decoding="async"><img src="images/clients/mh.jpg" alt="MH" loading="lazy" decoding="async"><img src="images/clients/ymc.jpg" alt="YMC Forging" loading="lazy" decoding="async"><img src="images/clients/future-tech.jpg" alt="Future Tech" loading="lazy" decoding="async"><img src="images/clients/sanyu.jpg" alt="Sanyu Jushi" loading="lazy" decoding="async"><img src="images/clients/hangxiao.jpg" alt="Hangxiao Steel Structure" loading="lazy" decoding="async"><img src="images/clients/ka.jpg" alt="KA, a Cenviro company" loading="lazy" decoding="async"><img src="images/clients/rw.jpg" alt="RW" loading="lazy" decoding="async"><img src="images/clients/thc.jpg" alt="THC" loading="lazy" decoding="async"><img src="images/clients/matrix.jpg" alt="Matrix" loading="lazy" decoding="async"><img src="images/clients/hi-style.jpg" alt="Hi Style" loading="lazy" decoding="async"><img src="images/clients/honsenz.jpg" alt="Honsenz" loading="lazy" decoding="async"><img src="images/clients/pentagon.jpg" alt="Pentagon" loading="lazy" decoding="async"><img src="images/clients/asc.jpg" alt="Allied Specialty Compounds" loading="lazy" decoding="async">
@@ -502,32 +581,52 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   </div>
 </section>
 
-<!-- ② 冷气出状况：四周是一条条带情绪的手机消息（老板、主管、员工、QC、财务都在催），
-     正中间是 KAH 冷静的回复「这一天，可以不用这样过」。问题都是用户确认亲眼见过的；不写数字 -->
+<!-- ② 冷气出状况：一部手机演一段故事（滑到才开始播）。
+     厂务群一直在催：手机一震一震、时间一直往后跳、未读数字往上加、消息飞出手机围在四周、背景越来越热、热气往上冒
+     → 画面滑到和 KAH 的对话 → KAH 冷静回复：四周的消息被「冻住」散掉、雪花飘下、背景凉下来。
+     下面一句话 + 按钮。问题都是用户确认亲眼见过的；不写数字承诺、不承诺到场时间 -->
 <section class="sec trouble" id="trouble">
+  <div class="tr-hot" aria-hidden="true"></div>
+  <div class="tr-cool" aria-hidden="true"></div>
+  <div class="tr-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="tr-snow" aria-hidden="true"><i>✻</i><i>❄</i><i>✻</i><i>❅</i><i>✻</i><i>❄</i><i>✻</i><i>❅</i><i>✻</i><i>❄</i><i>✻</i><i>❅</i><i>✻</i><i>❄</i></div>
   <div class="wrap">
-    <h2 class="tr-title"><span class="z">厂里的冷气，<br>又出状况了？</span><span class="e">Factory aircond<br>acting up again?</span></h2>
-    <div class="orbit">
-      <div class="msg w1" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>09:12</time></p>
-        <p class="say"><span class="z">冷气又坏？？整条线都停了！</span><span class="e">Aircond's down AGAIN?? The whole line has stopped!</span></p></div></div>
-      <div class="msg w2" style="--av:#B45309"><span class="av"><span class="z">主</span><span class="e">S</span></span><div><p class="who"><b><span class="z">生产主管</span><span class="e">Supervisor</span></b><time>10:05</time></p>
-        <p class="say"><span class="z">师傅到底几点到？订单赶不完了！</span><span class="e">When is the technician coming? We can't make the orders!</span></p></div></div>
-      <div class="msg w3" style="--av:#9A3412"><span class="av"><span class="z">工</span><span class="e">W</span></span><div><p class="who"><b><span class="z">员工</span><span class="e">Worker</span></b><time>13:40</time></p>
-        <p class="say"><span class="z">热到头都晕了，真的做不下去……</span><span class="e">It's so hot I'm dizzy. I really can't keep going…</span></p></div></div>
-      <div class="core">
-        <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
-        <p class="core-from"><i></i>KAH Air-cond</p>
-        <p class="core-big"><span class="z">这一天，<br>可以不用这样过。</span><span class="e">It doesn't have to<br>go like this.</span></p>
-        <p class="core-sub"><span class="z">在下一次停工之前，让师傅先来看一看。</span><span class="e">Before the next breakdown, let us take a look.</span></p>
-        <a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a>
-        <small class="core-note"><span class="z">免费检查，没有隐藏费用</span><span class="e">Free check, no hidden charges</span></small>
+    <h2 class="tr-title"><span class="z">厂里的冷气，<br>又<em>出状况</em>了？</span><span class="e">Factory aircond<br><em>acting up</em> again?</span></h2>
+    <div class="tr-stage" id="tr-stage">
+      <div class="ph-wrap">
+        <div class="tr-fly" id="tr-fly" aria-hidden="true"></div>
+        <div class="phone" id="phone">
+          <span class="ph-notch" aria-hidden="true"></span>
+          <div class="ph-status" aria-hidden="true"><span id="ph-clock">09:00</span><span class="ph-icons"><i class="sig"></i><i class="bat"></i></span></div>
+          <div class="ph-screen ph-group">
+            <div class="ph-head"><span class="ph-av"><span class="z">厂</span><span class="e">F</span></span><div class="ph-hd"><b><span class="z">厂务群</span><span class="e">Factory group</span></b><small><span class="z">老板、生产主管、QC、财务、你</span><span class="e">Boss, Supervisor, QC, Finance, You</span></small></div><span class="ph-badge" id="ph-badge" aria-hidden="true"></span></div>
+            <div class="ph-body">
+              <p class="bub" style="--c:#C2410C"><span class="n"><span class="z">老板</span><span class="e">Boss</span></span><span class="z">冷气又坏？？整条线都停了！😡</span><span class="e">Aircond's down AGAIN?? The whole line has stopped! 😡</span><time>09:12</time></p>
+              <p class="bub" style="--c:#B45309"><span class="n"><span class="z">生产主管</span><span class="e">Supervisor</span></span><span class="z">师傅到底几点到？订单赶不完了！</span><span class="e">When is the technician coming? We can't make the orders!</span><time>10:05</time></p>
+              <p class="bub" style="--c:#7C3AED"><span class="n"><span class="z">员工</span><span class="e">Worker</span></span><span class="z">热到头都晕了，真的做不下去…… 🥵</span><span class="e">So hot I'm dizzy. I really can't keep going… 🥵</span><time>13:40</time></p>
+              <p class="bub" style="--c:#B91C1C"><span class="n">QC</span><span class="z">这批又不合格，机器烫到不行。</span><span class="e">This batch failed again. The machines are boiling.</span><time>14:18</time></p>
+              <p class="bub" style="--c:#A16207"><span class="n"><span class="z">财务</span><span class="e">Finance</span></span><span class="z">电费怎么又涨了？！谁来解释一下</span><span class="e">Why is the power bill up AGAIN?! Someone explain</span><time><span class="z">月底</span><span class="e">Month-end</span></time></p>
+              <p class="bub" style="--c:#C2410C"><span class="n"><span class="z">老板</span><span class="e">Boss</span></span><span class="z">上次保养是什么时候？？没人记得？</span><span class="e">When was it last serviced?? Nobody remembers?</span><time>17:30</time></p>
+              <p class="typing" aria-hidden="true"><span class="z">老板正在输入</span><span class="e">Boss is typing</span><i></i><i></i><i></i></p>
+            </div>
+          </div>
+          <div class="ph-screen ph-kah">
+            <div class="ph-head"><span class="ph-av kah">KAH</span><div class="ph-hd"><b><span class="z">KAH 冷气</span><span class="e">KAH Air-cond</span></b><small><span class="z">在线</span><span class="e">online</span></small></div></div>
+            <div class="ph-body">
+              <p class="bub me"><span class="z">厂里冷气出状况了，可以来看看吗？</span><span class="e">Our factory aircond is acting up. Can you come and take a look?</span><time>17:32 ✓✓</time></p>
+              <p class="typing" aria-hidden="true"><span class="z">KAH 正在输入</span><span class="e">KAH is typing</span><i></i><i></i><i></i></p>
+              <p class="bub kah"><span class="z">收到 👍 别担心，我们安排师傅上门，先看清楚问题再说。</span><span class="e">Got it 👍 Don't worry. We'll send someone over to see what's wrong first.</span><time>17:33</time></p>
+            </div>
+          </div>
+        </div>
+        <button class="ph-replay" id="ph-replay" type="button" hidden><span class="z">↻ 再看一次</span><span class="e">↻ Watch again</span></button>
       </div>
-      <div class="msg w4" style="--av:#B91C1C"><span class="av">QC</span><div><p class="who"><b>QC</b><time>14:18</time></p>
-        <p class="say"><span class="z">这批又不合格，机器烫到不行。</span><span class="e">This batch failed again. The machines are boiling.</span></p></div></div>
-      <div class="msg w5" style="--av:#A16207"><span class="av"><span class="z">财</span><span class="e">F</span></span><div><p class="who"><b><span class="z">财务</span><span class="e">Finance</span></b><time><span class="z">月底</span><span class="e">Month-end</span></time></p>
-        <p class="say"><span class="z">电费怎么又涨了？！谁来解释一下</span><span class="e">Why is the power bill up AGAIN?! Someone explain</span></p></div></div>
-      <div class="msg w6" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>17:30</time></p>
-        <p class="say"><span class="z">上次保养是什么时候？没人记得？</span><span class="e">When was it last serviced? Nobody remembers?</span></p></div></div>
+      <div class="tr-calm">
+        <p class="calm-big"><span class="z">这一天，<br>可以不用这样过。</span><span class="e">It doesn't have to<br>go like this.</span></p>
+        <p class="calm-sub"><span class="z">一条 WhatsApp，师傅上门先看清楚，你再决定要不要做。</span><span class="e">One WhatsApp. We come and take a proper look, then you decide.</span></p>
+        <a class="btn btn-wa calm-btn" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a>
+        <small class="calm-note"><span class="z">免费检查，没有隐藏费用</span><span class="e">Free check, no hidden charges</span></small>
+      </div>
     </div>
   </div>
 </section>
@@ -1107,12 +1206,77 @@ document.head.appendChild(ld);
 splitTitle();
 fillNumbers();
 fillYears();
-/* 冷气出状况：滑到时，四周的烦恼一个一个浮现，中间那句最后出来 */
-if ('IntersectionObserver' in window && !reduced) {
-  const rvs = $$('.msg, .core');
-  rvs.forEach((el, i) => { el.classList.add('rv'); if (el.classList.contains('core')) el.style.transitionDelay = '0.9s'; else el.style.setProperty('--d', (i % 3) * 0.3 + 's'); });
-  const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  rvs.forEach((el) => ro.observe(el));
+/* ===================== 冷气出状况：手机故事 ===================== */
+{
+  const sec = $('#trouble'), phone = $('#phone'), stage = $('#tr-stage'), fly = $('#tr-fly');
+  const clock = $('#ph-clock'), badge = $('#ph-badge'), replay = $('#ph-replay');
+  const gBubs = $$('.ph-group .bub'), gType = $('.ph-group .typing');
+  const kBubs = $$('.ph-kah .bub'), kType = $('.ph-kah .typing');
+  const CLOCK = ['09:12', '10:05', '13:40', '14:18', '17:05', '17:30'];
+  // 飞出去的位置：左右交错，上下散开（相对手机中心，乘上手机的宽高）
+  const SLOT = [[-1, -0.34, -4], [1, -0.24, 3], [-1, -0.02, 3], [1, 0.1, -3], [-1, 0.3, -2], [1, 0.38, 4]];
+  const wide = window.matchMedia('(min-width: 900px)');
+  let timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const buzz = () => { phone.classList.remove('buzz'); void phone.offsetWidth; phone.classList.add('buzz'); };
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    phone.classList.remove('to-kah', 'buzz'); sec.classList.remove('hot', 'cool'); sec.style.setProperty('--heat', '0');
+    [...gBubs, ...kBubs].forEach((b) => b.classList.remove('show')); gType.classList.remove('show'); kType.classList.remove('show');
+    fly.textContent = ''; badge.textContent = ''; badge.classList.remove('on'); clock.textContent = '09:00'; replay.hidden = true;
+  }
+  function flyOut(b, i) {
+    if (!wide.matches) return;
+    const f = document.createElement('div');
+    f.className = 'fly';
+    f.style.setProperty('--c', b.style.getPropertyValue('--c'));
+    f.innerHTML = b.innerHTML;
+    const [side, y, r] = SLOT[i], pw = phone.offsetWidth, ph = phone.offsetHeight;
+    f.style.setProperty('--x', side * (pw / 2 + 175) + 'px');
+    f.style.setProperty('--y', y * ph + 'px');
+    f.style.setProperty('--r', r + 'deg');
+    f.style.setProperty('--bd', -i * 0.7 + 's');
+    fly.appendChild(f);
+    requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('out')));
+  }
+  function play() {
+    reset();
+    sec.classList.add('hot');
+    let t = 500;
+    gBubs.forEach((b, i) => {
+      at(t, () => {
+        b.classList.add('show'); buzz();
+        clock.textContent = CLOCK[i];
+        badge.textContent = String(i + 1); badge.classList.add('on'); badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+        sec.style.setProperty('--heat', ((i + 1) / gBubs.length).toFixed(2));
+        flyOut(b, i);
+      });
+      t += 1100;
+    });
+    at(t, () => gType.classList.add('show')); t += 1500;
+    at(t, () => { gType.classList.remove('show'); phone.classList.add('to-kah'); clock.textContent = '17:32'; }); t += 1000;
+    at(t, () => kBubs[0].classList.add('show')); t += 800;
+    at(t, () => kType.classList.add('show')); t += 1400;
+    at(t, () => { kType.classList.remove('show'); kBubs[1].classList.add('show'); clock.textContent = '17:33'; sec.classList.remove('hot'); sec.classList.add('cool'); sec.style.setProperty('--heat', '0'); }); t += 2200;
+    at(t, () => { replay.hidden = false; });
+  }
+  if (reduced || !('IntersectionObserver' in window)) {
+    sec.style.setProperty('--heat', '0');
+  } else {
+    phone.classList.add('js');
+    let played = false;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !played) { played = true; play(); io.disconnect(); } }), { threshold: 0.45 });
+    io.observe(phone);
+    replay.addEventListener('click', play);
+    // 电脑：手机跟着鼠标轻轻转一点角度
+    stage.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = phone.getBoundingClientRect();
+      const dx = clamp((e.clientX - (r.left + r.width / 2)) / 400, -1, 1), dy = clamp((e.clientY - (r.top + r.height / 2)) / 400, -1, 1);
+      phone.style.setProperty('--ry', (dx * 9).toFixed(2) + 'deg'); phone.style.setProperty('--rx', (-dy * 7).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', () => { phone.style.setProperty('--ry', '0deg'); phone.style.setProperty('--rx', '0deg'); });
+  }
 }
 $('#year').textContent = new Date().getFullYear();
 applyLang(lang(), false);
