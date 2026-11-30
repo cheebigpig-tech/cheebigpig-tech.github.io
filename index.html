@@ -252,6 +252,27 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 /* 上面的问句压小、用暖色，像一句开场白；整区唯一的大字留给中间「这一天，可以不用这样过」 */
 .tr-title{margin:0;text-align:center;color:#9A3412;font-size:clamp(20px,4.6vw,28px);font-weight:700;line-height:1.4;letter-spacing:.02em;opacity:.85}
 @media(min-width:760px){.tr-title br{display:none}}
+/* 差别：一行一个对比。左边常见做法（暖色，滑到时被一条线慢慢划掉、变淡），右边 KAH 的做法随后浮上来 */
+.diff{background:#F6FAFE}
+.df-list{list-style:none;margin:34px 0 0;padding:0}
+.df{display:grid;gap:6px;padding:24px 0;border-top:1px solid var(--line)}
+.df:last-child{border-bottom:1px solid var(--line)}
+.df-tag{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--primary)}
+.df-them{margin:0;font-size:15px;line-height:1.6;color:#93A0AD}
+.df-them s{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 58%/100% 1.5px no-repeat}
+.df-head{margin:0;font-size:21px;font-weight:800;line-height:1.4;color:var(--title)}
+.df-why{margin:4px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}
+.diff.anim .df-them{color:#B45309;transition:color 1s ease .5s}
+.diff.anim .df-them s{background-size:0% 1.5px;transition:background-size 1s cubic-bezier(.4,0,.2,1) .2s}
+.diff.anim .df-us{opacity:0;transform:translateY(10px);transition:opacity .9s ease 1.1s,transform 1s cubic-bezier(.2,.7,.2,1) 1.1s}
+.diff.anim .df.in .df-them{color:#93A0AD}
+.diff.anim .df.in .df-them s{background-size:100% 1.5px}
+.diff.anim .df.in .df-us{opacity:1;transform:none}
+@media(min-width:900px){
+  .diff .sec-title br{display:none}
+  .df{grid-template-columns:150px minmax(0,.9fr) minmax(0,1.4fr);align-items:baseline;column-gap:32px;padding:28px 0}
+  .df-head{font-size:23px}
+}
 .orbit{position:relative;display:grid;gap:14px;margin-top:34px;
   grid-template-areas:"w1" "w2" "w3" "core" "w4" "w5" "w6"}
 .w1{grid-area:w1}.w2{grid-area:w2}.w3{grid-area:w3}.w4{grid-area:w4}.w5{grid-area:w5}.w6{grid-area:w6}
@@ -580,6 +601,40 @@ html[lang=en] .eyebrow{text-transform:uppercase}
       <div class="msg w6" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>17:30</time></p>
         <p class="say"><span class="z">上次保养是什么时候？没人记得？</span><span class="e">When was it last serviced? Nobody remembers?</span></p></div></div>
     </div>
+  </div>
+</section>
+
+<!-- ②½ 差别：左边是常见做法（滑到时被一条线划掉、变淡），右边是 KAH 的做法。内容都是用户亲口说的，没有加数字 -->
+<section class="sec diff" id="diff">
+  <div class="wrap">
+    <p class="eyebrow"><span class="z">KAH 的做法</span><span class="e">The KAH way</span></p>
+    <h2 class="sec-title"><span class="z">同样是冷气师傅，<br>差别在看不见的地方</span><span class="e">Same trade, different hands.<br>The difference is in what you don't see.</span></h2>
+    <ol class="df-list">
+      <li class="df">
+        <p class="df-tag"><span class="z">洗冷气的药水</span><span class="e">Cleaning chemical</span></p>
+        <p class="df-them"><s><span class="z">常见：用 soda 药水</span><span class="e">Common: soda chemical</span></s></p>
+        <div class="df-us"><p class="df-head"><span class="z">我们用 Alkaline 药水</span><span class="e">We use alkaline chemical</span></p>
+          <p class="df-why"><span class="z">不伤铝片和铜管，洗得更干净，吹出来的风没有异味，冷气也更耐用。</span><span class="e">Gentle on the aluminium fins and copper pipes, cleans deeper, no odour in the air, and the unit lasts longer.</span></p></div>
+      </li>
+      <li class="df">
+        <p class="df-tag"><span class="z">师傅的经验</span><span class="e">Experience</span></p>
+        <p class="df-them"><s><span class="z">常见：只在本地学、本地做</span><span class="e">Common: trained and worked only locally</span></s></p>
+        <div class="df-us"><p class="df-head"><span class="z">我们在新加坡做过</span><span class="e">We've worked in Singapore</span></p>
+          <p class="df-why"><span class="z">把在新加坡累积的经验，带回森美兰的厂房。</span><span class="e">We bring what we learned there back to plants in Negeri Sembilan.</span></p></div>
+      </li>
+      <li class="df">
+        <p class="df-tag"><span class="z">做完之后</span><span class="e">After the job</span></p>
+        <p class="df-them"><s><span class="z">常见：做完就走</span><span class="e">Common: job done, gone</span></s></p>
+        <div class="df-us"><p class="df-head"><span class="z">每一种冷气都有保修</span><span class="e">Every type of unit comes with a warranty</span></p>
+          <p class="df-why"><span class="z">装的、修的，我们都负责到底。</span><span class="e">Whether we installed it or repaired it, we stand behind it.</span></p></div>
+      </li>
+      <li class="df">
+        <p class="df-tag"><span class="z">上一次做了什么</span><span class="e">What was done last time</span></p>
+        <p class="df-them"><s><span class="z">常见：「上次什么时候保养？」没人记得</span><span class="e">Common: "When was it last serviced?" Nobody remembers</span></s></p>
+        <div class="df-us"><p class="df-head"><span class="z">每一次，我们都记下来</span><span class="e">We write down every single job</span></p>
+          <p class="df-why"><span class="z">装冷气、修冷气，每一次都有记录。下次来，一看就知道这台冷气的来龙去脉。</span><span class="e">Installs and repairs alike, every visit is recorded. Next time, we know the unit's whole story at a glance.</span></p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -1193,12 +1248,18 @@ if ('IntersectionObserver' in window && !reduced) {
 }
 /* 滑到时淡入：标题先出来，下面的小字晚一点点 */
 if ('IntersectionObserver' in window && !reduced) {
-  const titles = $$('.tr-title, #types .sec-title, #contact .sec-title');
-  const texts = $$('.clients-cap, #types .sec-desc, .ct-lead, #types .eyebrow, #contact .eyebrow');
+  const titles = $$('.tr-title, #diff .sec-title, #types .sec-title, #contact .sec-title');
+  const texts = $$('.clients-cap, #types .sec-desc, .ct-lead, #diff .eyebrow, #types .eyebrow, #contact .eyebrow');
   titles.forEach((el) => el.classList.add('rise'));
   texts.forEach((el) => { el.classList.add('rise'); if (!el.classList.contains('eyebrow')) el.style.setProperty('--rd', '.15s'); });
   const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   [...titles, ...texts].forEach((el) => dio.observe(el));
+}
+/* 差别：滑到那一行，左边被划掉，右边浮上来（减少动态时直接显示划好的样子） */
+if ('IntersectionObserver' in window && !reduced) {
+  $('#diff').classList.add('anim');
+  const dfo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dfo.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
+  $$('.df').forEach((el) => dfo.observe(el));
 }
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.2).toFixed(2) + 's'));
