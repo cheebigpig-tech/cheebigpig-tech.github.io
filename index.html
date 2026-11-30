@@ -180,6 +180,17 @@ html[lang=en] .hero-title{font-size:36px;letter-spacing:-.01em}
 /* 点冷气本身（位置来自 Blender 算出的机身范围） */
 .ac-hit{position:absolute;left:43.2%;top:31.3%;width:32.3%;height:20.9%;border:0;border-radius:12px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ac-hit:focus-visible{outline-offset:2px}
+/* 提示：冷气自己开了之后，下面浮出一个小标签，冷气外框轻轻亮几下；客户点过一次就收起来 */
+.ac-hit::after{content:"";position:absolute;inset:-3px;border-radius:14px;border:2px solid rgba(127,224,255,0);pointer-events:none;transition:border-color .3s}
+@media(hover:hover){.ac-hit:hover::after{border-color:rgba(127,224,255,.55)}}
+.ac-hit.nudge::after{animation:acNudge 2.4s ease-out 3}
+@keyframes acNudge{0%{border-color:rgba(127,224,255,.75);transform:scale(.99)}100%{border-color:rgba(127,224,255,0);transform:scale(1.05)}}
+.ac-tip{position:absolute;left:59.4%;top:55%;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:99px;background:rgba(255,255,255,.94);box-shadow:0 6px 18px rgba(12,68,124,.16);font-size:13px;font-weight:700;line-height:1.2;color:var(--title);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,6px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.ac-tip::before{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;background:inherit;border-radius:2px;transform:translateX(-50%) rotate(45deg)}
+.ac-tip.show{opacity:1;transform:translate(-50%,0)}
+.ac-tip svg{position:relative;width:15px;height:15px;flex:none;fill:none;stroke:var(--primary);stroke-width:2.4;stroke-linecap:round}
+@media(max-width:759px){.ac-tip{font-size:12px;padding:5px 10px 5px 8px}}
+@media(prefers-reduced-motion:reduce){.ac-hit.nudge::after{animation:none;border-color:rgba(127,224,255,.55)}.ac-tip{transition:none}}
 /* 冷气屏幕：网页叠上去的数字，用 matrix3d 贴合屏幕的斜度 */
 .books{opacity:0;transition:opacity .4s}
 .books.ready{opacity:1}
@@ -530,6 +541,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
         <div class="books" id="books" aria-hidden="true"><i class="bk-w"></i><i class="bk-c" id="books-cool"></i></div>
         <div class="ac-disp" id="ac-disp" aria-hidden="true"><span class="dg" id="disp-num">32</span><span class="led"></span></div>
         <button class="ac-hit" id="ac" type="button" aria-pressed="false" data-aria-zh="冷气：点一下开关" data-aria-en="Aircond: tap to switch on or off"></button>
+        <p class="ac-tip" id="ac-tip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span class="z">点一下冷气，开 / 关</span><span class="e">Tap the aircond to switch it</span></p>
       </div>
     </div>
   </div>
@@ -911,7 +923,6 @@ let targets = [], coldShape = { rx: 1, ry: 1, cy: 0 };
 let heroVisible = false, rafId = 0, lastNow = 0;
 let autoStarted = false, autoTimer = 0, autoRun = false;
 let hintDone = store.get('kah_hint_done') === '1', hintTimer = 0;
-let toggles = 0, eggShown = false;
 const ptr = { x: 0, y: 0, t: -1e9 };
 let bias = 0;
 
@@ -1076,13 +1087,16 @@ function userToggle() {
   clearTimeout(autoTimer); autoStarted = true; autoRun = false;
   setPower(!power);
   hideHintForever();
-  toggles += 1;
-  if (toggles === 4 && !eggShown) { eggShown = true; setTimeout(openEgg, reduced ? 0 : 450); }
 }
 ac.addEventListener('click', userToggle);
-function scheduleHint() {}
-function hideHintForever() {}
-function startAuto() { if (autoStarted || document.hidden) return; autoStarted = true; autoTimer = setTimeout(() => { autoRun = true; setPower(true); }, 2200); }
+/* 提示：冷气自己开了 1.6 秒后浮出；客户点过冷气就收起来（每次打开网页都会再出现） */
+const acTip = $('#ac-tip'); let tipGone = false;
+function scheduleHint() {
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => { if (tipGone) return; acTip.classList.add('show'); ac.classList.add('nudge'); }, reduced ? 0 : 1600);
+}
+function hideHintForever() { tipGone = true; clearTimeout(hintTimer); acTip.classList.remove('show'); ac.classList.remove('nudge'); }
+function startAuto() { if (autoStarted || document.hidden) return; autoStarted = true; autoTimer = setTimeout(() => { autoRun = true; setPower(true); scheduleHint(); }, 2200); }
 /* 每次打开都从头播：离开超过 20 秒（切到别的分页、或网页被收到背后）再回来，
    而且人还在首页那一屏，就整页重新开始：冷气关着、书还没倒 */
 let awayAt = 0, heroSeen = false;
