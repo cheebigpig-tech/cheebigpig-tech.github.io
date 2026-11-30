@@ -274,6 +274,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .trouble::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.5s ease;
   background:radial-gradient(ellipse 60% 55% at 50% 58%,#EAF4FD 0%,#F2F8FE 50%,#E6F1FB 100%)}
 .trouble.calm::after{opacity:1}
+/* 变凉的那层只铺在中间，上下边慢慢淡掉，跟首页和设备区接得自然，不会出现一条线 */
+.trouble::after{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 200px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 200px),transparent 100%)}
 .trouble>.wrap{position:relative;z-index:1}
 .trouble .msg{position:relative;transition:opacity .6s ease,border-color .9s ease var(--sd,0s),box-shadow .9s ease var(--sd,0s),background-color .9s ease var(--sd,0s)}
 .msg .say{transition:color .9s ease var(--sd,0s)}
@@ -420,19 +422,12 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .ct-val a:hover{border-bottom-color:#fff}
 .contact .btn-wa{width:100%}
 @media(min-width:760px){.contact .btn-wa{width:auto}}
-.foot{margin-top:56px;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.6)}
-.foot span{white-space:nowrap}
-/* 页尾：地区跑马灯 + 大字 KAH（摸一下字母会变凉） */
-.bigmark{position:relative;margin-top:10px;-webkit-user-select:none;user-select:none}
-.area-mq{overflow:hidden;padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.area-track{display:flex;width:max-content;animation:areaRun 46s linear infinite;font-size:clamp(14px,1.5vw,17px);font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.55);will-change:transform}
-.area-track>span{display:flex;align-items:center;white-space:nowrap}
-.area-track>span::after{content:"❄";margin:0 26px;font-size:.8em;color:#7FE0FF;opacity:.8}
-@keyframes areaRun{to{transform:translateX(-50%)}}
+/* 页尾：大字 KAH（摸一下字母会变凉） */
+.bigmark{position:relative;margin-top:56px;-webkit-user-select:none;user-select:none}
 .kah-big{display:flex;justify-content:center;margin:0 0 -.24em;font-size:clamp(130px,31vw,400px);font-weight:900;line-height:.9;letter-spacing:-.03em;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 92%);mask-image:linear-gradient(180deg,#000 35%,transparent 92%)}
 .kah-big span{color:rgba(255,255,255,.09);cursor:default;transition:color 1.4s ease,text-shadow 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .kah-big span:hover,.kah-big span.cool{color:rgba(150,225,255,.32);text-shadow:0 0 50px rgba(127,224,255,.5);transform:translateY(-.04em);transition-duration:.6s}
-@media(prefers-reduced-motion:reduce){.area-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.area-track>span.dup{display:none}.kah-big span{transition:none}}
+@media(prefers-reduced-motion:reduce){.kah-big span{transition:none}}
 
 /* ---------- 电脑：右下角 WhatsApp；手机：底部 WhatsApp ---------- */
 .fab{position:fixed;z-index:44;right:22px;bottom:22px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(31,168,85,.35);transition:transform .2s}
@@ -620,15 +615,9 @@ html[lang=en] .eyebrow{text-transform:uppercase}
         </ul>
       </div>
     </div>
-    <footer class="foot">
-      © <span id="year"></span> KAH Air-cond &amp; Refrigerator Service · Seremban, Negeri Sembilan
-    </footer>
   </div>
-  <!-- 页尾彩蛋：跑过的地区（和首页说明文字一样的 5 个地方）+ 大字 KAH，摸一下字母会变凉 -->
+  <!-- 页尾彩蛋：大字 KAH，摸一下字母会变凉 -->
   <div class="bigmark">
-    <div class="area-mq" aria-hidden="true"><div class="area-track" id="area-track">
-      <span><span class="z">芙蓉</span><span class="e">Seremban</span></span><span><span class="z">汝来</span><span class="e">Nilai</span></span><span><span class="z">波德申</span><span class="e">Port Dickson</span></span><span><span class="z">淡边</span><span class="e">Tampin</span></span><span><span class="z">瓜拉庇劳</span><span class="e">Kuala Pilah</span></span>
-    </div></div>
     <p class="kah-big" id="kah-big" aria-hidden="true"><span>K</span><span>A</span><span>H</span></p>
   </div>
 </section>
@@ -1212,11 +1201,8 @@ if ('IntersectionObserver' in window && !reduced) {
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.2).toFixed(2) + 's'));
 if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add('calm');
-$('#year').textContent = new Date().getFullYear();
-/* 页尾：地区跑马灯多接几份，才能无缝循环；手机上点一下大字也会变凉 */
+/* 页尾：手机上点一下大字 KAH 也会变凉 */
 (() => {
-  const t = $('#area-track'), items = [...t.children];
-  for (let k = 0; k < 3; k++) items.forEach((s) => { const d = s.cloneNode(true); d.classList.add('dup'); t.appendChild(d); });
   $$('#kah-big span').forEach((s) => s.addEventListener('click', () => {
     s.classList.add('cool'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('cool'), 2600);
   }));
