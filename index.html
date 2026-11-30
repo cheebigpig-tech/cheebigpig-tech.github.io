@@ -404,61 +404,11 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .contact .eyebrow::after{background:#7FE0FF}
 .contact .sec-title{color:#fff}
 .contact :focus-visible{outline-color:rgba(255,255,255,.75)}
-.ct-grid{display:grid;gap:26px;margin-top:26px;grid-template-areas:"head" "remote" "list"}
-.ct-head{grid-area:head}.rm-wrap{grid-area:remote}.ct-list{grid-area:list}
-@media(min-width:900px){
-  .contact{padding-top:200px}
-  .ct-grid{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:10px 80px;align-items:start;grid-template-areas:"head remote" "list remote"}
-  .rm-wrap{padding-right:40px}
-}
-.ct-lead{margin:16px 0 8px;font-size:19px;line-height:1.6;color:rgba(255,255,255,.88)}
+.ct-grid{display:grid;gap:30px;margin-top:26px}
+@media(min-width:900px){.contact{padding-top:200px}.ct-grid{max-width:620px}}
+.ct-lead{margin:16px 0 28px;font-size:19px;line-height:1.6;color:rgba(255,255,255,.88)}
 @media(min-width:900px){.ct-lead{font-size:21px}}
-/* ---------- 冷气遥控器 ---------- */
-.rm-wrap{display:flex;justify-content:center;perspective:900px}
-.remote{position:relative;width:216px;padding:30px 22px 26px;border-radius:48px 48px 64px 64px;
-  background:linear-gradient(165deg,#FFFFFF 0%,#F1F4F7 55%,#DDE4EB 100%);color:#0C2D4A;
-  box-shadow:inset 0 2px 0 #fff,inset -8px -14px 24px rgba(12,40,70,.08),0 34px 60px rgba(0,8,20,.45),0 0 0 1px rgba(255,255,255,.4);
-  transform:rotate(-7deg) translateY(40px);opacity:0;transition:transform 1s cubic-bezier(.2,.9,.25,1.1),opacity .7s ease}
-.remote.on{transform:rotate(-7deg);opacity:1;animation:rmFloat 6s ease-in-out 1s infinite}
-@keyframes rmFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
-/* 顶部红外线小灯 + 按电源时发出去的信号波 */
-.rm-ir{position:absolute;left:50%;top:12px;width:26px;height:9px;margin-left:-13px;border-radius:9px 9px 4px 4px;background:linear-gradient(#3B4654,#1C232C)}
-.rm-ir i{position:absolute;left:50%;bottom:6px;width:40px;height:40px;margin-left:-20px;border:2px solid rgba(127,224,255,.0);border-radius:50%;clip-path:inset(0 0 50% 0);opacity:0}
-.remote.beam .rm-ir{background:linear-gradient(#FF6B6B,#B91C1C);box-shadow:0 0 10px rgba(255,80,80,.8)}
-.remote.beam .rm-ir i{animation:irWave .9s ease-out infinite}
-.remote.beam .rm-ir i:nth-child(2){animation-delay:.3s}.remote.beam .rm-ir i:nth-child(3){animation-delay:.6s}
-@keyframes irWave{0%{opacity:1;transform:scale(.3);border-color:rgba(127,224,255,.9)}100%{opacity:0;transform:scale(2.2) translateY(-14px);border-color:rgba(127,224,255,0)}}
-/* 液晶屏：亮起来时有背光，中间那行字慢慢跑 */
-.rm-lcd{margin-top:8px;padding:10px 12px 9px;border-radius:14px;background:linear-gradient(180deg,#8FA9B5,#7E97A3);box-shadow:inset 0 2px 6px rgba(0,0,0,.35);font-family:ui-monospace,Consolas,Menlo,monospace;color:rgba(12,40,60,.25);transition:background .8s,color .8s,box-shadow .8s}
-.remote.on .rm-lcd{background:linear-gradient(180deg,#CDEFFC,#A9DCF2);color:#0C3555;box-shadow:inset 0 2px 6px rgba(0,0,0,.18),0 0 18px rgba(127,214,255,.5)}
-.rm-row{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;letter-spacing:.06em}
-.rm-msg{margin:6px 0 4px;overflow:hidden;white-space:nowrap;font-family:var(--font);font-size:15px;font-weight:800;text-align:center}
-.rm-msg span{display:inline-block}
-.remote.on .rm-msg span{animation:lcdBlink 2.4s steps(1) 1.2s infinite}
-@keyframes lcdBlink{0%,85%{opacity:1}86%,100%{opacity:.25}}
-.rm-num{font-size:17px;font-weight:800;letter-spacing:.04em;text-align:center}
-/* 电源键 = WhatsApp：一圈圈发光，提示去按 */
-.rm-power{position:relative;display:grid;place-items:center;width:84px;height:84px;margin:22px auto 8px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#4ADE80,#1FA855 55%,#178A45);color:#fff;text-decoration:none;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.18),0 10px 20px rgba(31,168,85,.45);transition:transform .15s,box-shadow .15s}
-.rm-power .i{width:36px;height:36px;stroke-width:1.7}
-.rm-power::before,.rm-power::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(74,222,128,.7);opacity:0}
-.remote.on .rm-power::before{animation:pwrRing 2.2s ease-out 1.4s infinite}
-.remote.on .rm-power::after{animation:pwrRing 2.2s ease-out 2.5s infinite}
-@keyframes pwrRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
-.rm-power:hover{transform:scale(1.05)}
-.rm-power:active{transform:scale(.94);box-shadow:inset 0 3px 8px rgba(0,0,0,.3),0 4px 10px rgba(31,168,85,.4)}
-.rm-hint{margin:0 0 18px;text-align:center;font-size:12px;font-weight:700;color:#5D7388}
-/* 小按键：电话、Email、地图 */
-.rm-keys{display:flex;justify-content:space-between;gap:8px}
-.rm-key{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:#3E5568}
-.rm-key .i{box-sizing:content-box;width:20px;height:20px;padding:11px;border-radius:50%;background:linear-gradient(160deg,#FFFFFF,#E3E9EF);box-shadow:inset 0 1px 0 #fff,0 3px 6px rgba(12,40,70,.18);transition:transform .15s,box-shadow .15s}
-.rm-key small{font-size:11px;font-weight:700}
-.rm-key:hover .i{transform:translateY(-2px);color:var(--primary)}
-.rm-key:active .i{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(12,40,70,.2)}
-.rm-brand{display:block;margin-top:20px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.3em;color:#B8C4CF;text-shadow:0 1px 0 #fff}
-.contact .remote :focus-visible{outline-color:var(--primary)}
-@media(prefers-reduced-motion:reduce){.remote{opacity:1;transform:rotate(-7deg);transition:none}.remote.on,.remote.on .rm-msg span,.remote.on .rm-power::before,.remote.on .rm-power::after,.remote.beam .rm-ir i{animation:none}}
+.ct-go{margin-bottom:40px}
 .ct-list{list-style:none;margin:0 0 26px;padding:0;opacity:.85}
 .ct-list li{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .ct-list li:first-child{padding-top:0}
@@ -467,6 +417,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .ct-val{font-size:16.5px;font-weight:600;overflow-wrap:anywhere}
 .ct-val a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
 .ct-val a:hover{border-bottom-color:#fff}
+.contact .btn-wa{width:100%}
+@media(min-width:760px){.contact .btn-wa{width:auto}}
 .foot{margin-top:56px;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.6)}
 .foot span{white-space:nowrap}
 
@@ -642,36 +594,18 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   <div class="ct-bg" aria-hidden="true"><img src="images/founder.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt=""></div>
   <div class="wrap">
     <div class="ct-grid">
-      <div class="ct-head">
+      <div>
         <p class="eyebrow"><span class="z">下一步</span><span class="e">Next step</span></p>
         <h2 class="sec-title"><span class="z">从一条 WhatsApp 开始</span><span class="e">It starts with one WhatsApp</span></h2>
         <p class="ct-lead"><span class="z">说说厂里的情况，剩下的，交给我们。</span><span class="e">Tell us what's happening at your plant. Leave the rest to us.</span></p>
-      </div>
-      <!-- 冷气遥控器：电源键 = WhatsApp；小按键 = 电话、Email、地图，都真的能按 -->
-      <div class="rm-wrap">
-        <div class="remote" id="remote">
-          <span class="rm-ir" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div class="rm-lcd" aria-hidden="true">
-            <div class="rm-row"><span>❄ COOL</span><span>AUTO</span></div>
-            <div class="rm-msg"><span class="z">请师傅上门看看</span><span class="e">Come and check</span></div>
-            <div class="rm-num"><span data-num="whatsapp"></span></div>
-          </div>
-          <a class="rm-power" data-wa="visit" data-aria-zh="用 WhatsApp 请师傅上门看看" data-aria-en="WhatsApp us to come and check"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></a>
-          <p class="rm-hint"><span class="z">按一下，发 WhatsApp</span><span class="e">Press to WhatsApp us</span></p>
-          <div class="rm-keys">
-            <a class="rm-key" data-call data-aria-zh="打电话" data-aria-en="Call"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><small><span class="z">电话</span><span class="e">Call</span></small></a>
-            <a class="rm-key" href="mailto:kah_aircond@hotmail.com" data-aria-zh="发 Email" data-aria-en="Email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><small>Email</small></a>
-            <a class="rm-key" href="https://www.google.com/maps/search/?api=1&amp;query=306%2C%20Jalan%20Tun%20Dr.%20Ismail%2C%2070200%20Seremban%2C%20Negeri%20Sembilan" target="_blank" rel="noopener" data-aria-zh="地图" data-aria-en="Map"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><small><span class="z">地图</span><span class="e">Map</span></small></a>
-          </div>
-          <span class="rm-brand" aria-hidden="true">KAH</span>
-        </div>
-      </div>
+        <a class="btn btn-wa ct-go" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">发第一条 WhatsApp</span><span class="e">Send the first WhatsApp</span></a>
         <ul class="ct-list">
           <li><span class="ct-ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><div class="ct-label"><span class="z">电话</span><span class="e">Phone</span></div><div class="ct-val"><a data-call data-num="call"></a></div></div></li>
           <li><span class="ct-ico"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span><div><div class="ct-label">WhatsApp</div><div class="ct-val"><a data-wa="general" data-num="whatsapp"></a></div></div></li>
           <li><span class="ct-ico"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><div><div class="ct-label">Email</div><div class="ct-val"><a href="mailto:kah_aircond@hotmail.com">kah_aircond@hotmail.com</a></div></div></li>
           <li><span class="ct-ico"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><div><div class="ct-label"><span class="z">地址</span><span class="e">Address</span></div><div class="ct-val"><a href="https://www.google.com/maps/search/?api=1&amp;query=306%2C%20Jalan%20Tun%20Dr.%20Ismail%2C%2070200%20Seremban%2C%20Negeri%20Sembilan" target="_blank" rel="noopener">306, Jalan Tun Dr. Ismail, 70200 Seremban, Negeri Sembilan</a></div></div></li>
         </ul>
+      </div>
     </div>
     <footer class="foot">
       © <span id="year"></span> KAH Air-cond &amp; Refrigerator Service · Seremban, Negeri Sembilan
@@ -1261,25 +1195,6 @@ if ('IntersectionObserver' in window && !reduced) {
 }
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.14).toFixed(2) + 's'));
-/* 遥控器：滑到时浮上来、液晶屏亮起；鼠标放到电源键上（或按下去）时，顶部发出信号波；平时每隔一阵自己发一次 */
-{
-  const rm = $('#remote'), pw = $('.rm-power');
-  const beam = (ms) => { rm.classList.add('beam'); clearTimeout(rm._b); if (ms) rm._b = setTimeout(() => rm.classList.remove('beam'), ms); };
-  pw.addEventListener('pointerenter', () => beam(0));
-  pw.addEventListener('pointerleave', () => rm.classList.remove('beam'));
-  pw.addEventListener('focus', () => beam(0)); pw.addEventListener('blur', () => rm.classList.remove('beam'));
-  pw.addEventListener('click', () => beam(1200));
-  if (reduced || !('IntersectionObserver' in window)) rm.classList.add('on');
-  else {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      rm.classList.add('on'); io.disconnect();
-      setTimeout(() => beam(1400), 1600);
-      setInterval(() => { if (!document.hidden) beam(1400); }, 7000);
-    }), { threshold: 0.35 });
-    io.observe(rm);
-  }
-}
 if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add('calm');
 $('#year').textContent = new Date().getFullYear();
 applyLang(lang(), false);
