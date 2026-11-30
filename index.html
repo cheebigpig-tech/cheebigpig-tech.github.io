@@ -895,7 +895,9 @@ function dropBooks() {
     if (f < BOOKS.frames - 1) requestAnimationFrame(tick);
   })(t0);
 }
-setTimeout(dropBooks, 9200);
+/* 从「真的看到首页」那一刻才开始计时（网页在背后先打开时不算），所以每次都看得到书倒下 */
+let booksArmed = false;
+function armBooks() { if (booksArmed || document.hidden) return; booksArmed = true; setTimeout(dropBooks, 9200); }
 
 // 以下坐标来自 Blender（占整张场景图的百分比）
 const QUAD = [[65.988, 36.998], [69.913, 36.493], [69.934, 38.551], [66.004, 39.022]];   // 屏幕：左上、右上、右下、左下
@@ -1080,14 +1082,31 @@ function userToggle() {
 ac.addEventListener('click', userToggle);
 function scheduleHint() {}
 function hideHintForever() {}
-function startAuto() { if (autoStarted) return; autoStarted = true; autoTimer = setTimeout(() => { autoRun = true; setPower(true); }, 2200); }
+function startAuto() { if (autoStarted || document.hidden) return; autoStarted = true; autoTimer = setTimeout(() => { autoRun = true; setPower(true); }, 2200); }
+/* 每次打开都从头播：离开超过 20 秒（切到别的分页、或网页被收到背后）再回来，
+   而且人还在首页那一屏，就整页重新开始：冷气关着、书还没倒 */
+let awayAt = 0, heroSeen = false;
+const goAway = () => { if (!awayAt) awayAt = Date.now(); };
+function comeBack() {
+  if (!awayAt) return;
+  const long = Date.now() - awayAt > 20000; awayAt = 0;
+  if (long && window.scrollY < window.innerHeight * 0.6) location.reload();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { goAway(); return; }
+  comeBack();
+  if (heroSeen) { startAuto(); armBooks(); }
+});
+window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 if ('IntersectionObserver' in window) {
   new IntersectionObserver((entries) => {
     const en = entries[entries.length - 1];
+    if (en.boundingClientRect.width === 0) { heroVisible = false; goAway(); return; } // 网页被藏起来了，不是滑走
+    comeBack();
     heroVisible = en.isIntersecting;
-    if (heroVisible) { ensureLoop(); if (en.intersectionRatio >= 0.2) startAuto(); }
+    if (heroVisible) { ensureLoop(); if (en.intersectionRatio >= 0.2) { heroSeen = true; startAuto(); armBooks(); } }
   }, { threshold: [0, 0.2, 0.5] }).observe(hero);
-} else { heroVisible = true; ensureLoop(); startAuto(); }
+} else { heroVisible = true; heroSeen = true; ensureLoop(); startAuto(); armBooks(); }
 
 function refresh() { measure(); render(false); }
 let resizeRaf = 0;
