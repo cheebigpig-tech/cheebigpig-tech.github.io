@@ -252,111 +252,23 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   linear-gradient(180deg,#FBF7F2 0,rgba(251,247,242,0) 240px),
   linear-gradient(0deg,#F6FAFE 0,rgba(246,250,254,0) 240px),
   radial-gradient(ellipse 55% 50% at 50% 58%,#EAF4FD 0%,#F7F9FC 42%,#FFE9D6 78%,#FFD9BF 100%)}
-/* ---------- ③ 你看不到的地方（6 点）：夹在问题区和设备区中间，回答「为什么这一天可以不用这样过」。
-   浅色、不做卡片：电脑左边标题钉住、右边 6 点两栏；手机一栏往下，图标在左、字在右，长句子比较好读 ---------- */
-.why-sec{position:relative;background:linear-gradient(180deg,#F6FAFE 0%,#FFFFFF 45%,#F6FAFE 100%)}
-.why-sec::before{content:"";position:absolute;left:50%;top:0;width:min(760px,100%);height:220px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(56,189,248,.10),rgba(56,189,248,0));pointer-events:none}
-.why-in{position:relative;display:grid;gap:26px}
-.why-head .sec-desc{max-width:26em}
-.vow-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
-.vow-list li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
-.vow-list li:last-child{border-bottom:1px solid var(--line)}
-.vow-ico{grid-row:span 2;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(12,68,124,.07);color:var(--cold)}
+/* ---------- ③ 你看不到的地方（6 点）：自己一区，但不另起大标题，像问题区那句「可以不用这样过」的下一口气。
+   用回原本的样子：一行细线小标题 + 6 点置中，手机 2 个一排、电脑 3 个一排；浅色、不做卡片 ---------- */
+.why-sec{position:relative;padding:36px 0 64px;background:linear-gradient(180deg,#F6FAFE 0%,#FFFFFF 50%,#F6FAFE 100%)}
+@media(min-width:900px){.why-sec{padding:48px 0 88px}}
+.vow{max-width:1000px;margin:0 auto}
+.vow-cap{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--primary);text-align:center}
+.vow-cap::before,.vow-cap::after{content:"";width:min(60px,10vw);height:1px;background:linear-gradient(90deg,rgba(24,95,165,0),rgba(24,95,165,.45))}
+.vow-cap::after{transform:scaleX(-1)}
+.vow-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+.vow-list li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 14px;text-align:center}
+.vow-list li:nth-child(even){border-left:1px solid #D5E3F0}
+.vow-ico{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #D5E3F0;box-shadow:0 4px 12px rgba(12,68,124,.07);color:var(--cold)}
 .vow-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.vow-list b{font-size:16px;font-weight:800;line-height:1.4;color:var(--title)}
-.vow-txt{font-size:14px;line-height:1.7;color:var(--muted)}
-.vow-txt b{font-size:inherit;color:var(--title)}
-@media(min-width:960px){
-  .why-in{grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);gap:56px;align-items:start}
-  .why-head{grid-column:1}
-  .xr-stage{grid-column:1}
-  .why-cap{grid-column:2;grid-row:1/span 2}
-  .vow-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
-  .vow-list li:nth-last-child(2){border-bottom:1px solid var(--line)}
-}
-/* 打开机盖：一台被拆开的冷气（SVG），往下滑盖子掀开，6 个看不到的地方一个一个被照亮。
-   没有 JS / 减少动态时，机器直接是打开的、6 点照原来的列表排 */
-.xr-stage{position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:800/360}
-.xr-svg{display:block;width:100%;height:100%;overflow:visible}
-.xr-cover{opacity:0}
-.xr-hint,.xr-prog{display:none}
-.xr-glow{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(125,211,252,.34),rgba(125,211,252,0));pointer-events:none;opacity:0;transition:left .7s cubic-bezier(.3,.7,.2,1),top .7s cubic-bezier(.3,.7,.2,1),opacity .5s}
-.hs{position:absolute;z-index:2;width:28px;height:28px;margin:-14px 0 0 -14px;padding:0;border-radius:50%;border:1.5px solid var(--cold);background:#fff;color:var(--cold);font:800 12px/1 inherit;font-family:inherit;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(12,68,124,.14);transition:background .3s,color .3s,transform .3s,opacity .4s}
-.hs:hover{transform:scale(1.1)}
-.hs.on{background:var(--cold);color:#fff;transform:scale(1.12)}
-.hs.on::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(11,108,196,.35);animation:hsRing 2.4s ease-out infinite}
-@keyframes hsRing{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
-.pp,.pb{transition:opacity .5s,filter .5s}
-.xr-stage.dim .pp{opacity:.42}
-.xr-stage.dim .pb{opacity:.8}
-.xr-stage[data-k="1"] .p1,.xr-stage[data-k="2"] .p2,.xr-stage[data-k="3"] .p3,.xr-stage[data-k="4"] .p4,.xr-stage[data-k="5"] .p5,.xr-stage[data-k="6"] .p6{opacity:1;filter:drop-shadow(0 0 6px rgba(56,189,248,.55))}
-/* 每一点的小动作：只在那一点亮着时才动 */
-.drop{opacity:0}
-.xr-stage[data-k="2"] .drop{animation:drip 1.6s ease-in infinite}
-.xr-stage[data-k="2"] .drop:nth-child(2){animation-delay:.4s}.xr-stage[data-k="2"] .drop:nth-child(3){animation-delay:.9s}
-.xr-stage[data-k="2"] .drop:nth-child(4){animation-delay:.2s}.xr-stage[data-k="2"] .drop:nth-child(5){animation-delay:1.2s}.xr-stage[data-k="2"] .drop:nth-child(6){animation-delay:.7s}
-@keyframes drip{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(118px)}}
-.np-shine{transform:translateX(-30px)}
-.xr-stage[data-k="1"] .np-shine{animation:npShine 2.6s ease-in-out infinite}
-@keyframes npShine{0%{transform:translateX(-30px)}55%,100%{transform:translateX(70px)}}
-.glint{opacity:0;transform-box:fill-box;transform-origin:center}
-.xr-stage[data-k="3"] .glint{animation:glint 2.2s ease-in-out infinite}.xr-stage[data-k="3"] .glint.g2{animation-delay:1.1s}
-@keyframes glint{0%,60%,100%{opacity:0;transform:scale(.3)}75%{opacity:1;transform:scale(1)}}
-.fan-roll{transform:translateY(0)}
-.xr-stage.open .fan-roll{animation:fanRoll .5s linear infinite}
-@keyframes fanRoll{to{transform:translateY(-9px)}}
-.led{opacity:.35}
-.xr-stage[data-k="4"] .led{animation:led 1s steps(2) infinite}.xr-stage[data-k="4"] .led.l2{animation-delay:.5s}
-@keyframes led{50%{opacity:1}}
-.dig{opacity:.55;transition:opacity .4s}
-.xr-stage[data-k="5"] .dig{opacity:1;animation:dig 1.8s ease-in-out infinite}
-@keyframes dig{50%{opacity:.6}}
-.tick{stroke-dasharray:14;stroke-dashoffset:0}
-.xr-stage[data-k="6"] .tick{animation:tick 2.4s ease-out infinite}.xr-stage[data-k="6"] .tick.t2{animation-delay:.25s}.xr-stage[data-k="6"] .tick.t3{animation-delay:.5s}
-@keyframes tick{0%{stroke-dashoffset:14}35%,100%{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.xr-stage *{animation:none!important}}
-
-/* 滑动模式：整区钉住，盖子跟着手指一点一点掀开 */
-.why-sec.xr{--xr-step:56vh;--xr-bot:0px;padding:0;height:calc(100vh - var(--nav-h) - var(--xr-bot) + 7 * var(--xr-step))}
-@supports(height:1svh){.why-sec.xr{--xr-step:56svh;height:calc(100svh - var(--nav-h) - var(--xr-bot) + 7 * var(--xr-step))}}
-@media(max-width:759px){.why-sec.xr{--xr-bot:68px;--xr-step:50vh}@supports(height:1svh){.why-sec.xr{--xr-step:50svh}}}
-.why-sec.xr .why-pin{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h) - var(--xr-bot));display:flex;align-items:center;overflow:hidden}
-@supports(height:1svh){.why-sec.xr .why-pin{height:calc(100svh - var(--nav-h) - var(--xr-bot))}}
-.why-sec.xr .why-in{width:100%;display:flex;flex-direction:column;gap:14px}
-.why-sec.xr .sec-title{font-size:clamp(22px,6.2vw,30px)}
-.why-sec.xr .why-head .sec-desc{font-size:13.5px;margin-top:4px}
-.why-sec.xr .xr-cover{opacity:1}
-.why-sec.xr .hs{opacity:var(--open,0);pointer-events:none}
-.why-sec.xr .xr-stage.open .hs{pointer-events:auto}
-.why-sec.xr .xr-glow{opacity:1}
-.why-sec.xr .xr-stage[data-k="0"] .xr-glow{opacity:0}
-.why-sec.xr .why-cap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.why-sec.xr .xr-hint,.why-sec.xr .vow-list{grid-area:1/1}
-.why-sec.xr .vow-list{grid-template-columns:minmax(0,1fr)!important}
-.why-sec.xr .vow-list li{grid-area:1/1;position:relative;border:0;padding:0 0 0 0;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;pointer-events:none}
-.why-sec.xr .vow-list li.on{opacity:1;transform:none;pointer-events:auto}
-.why-sec.xr .vow-list li::before{content:attr(data-n);position:absolute;right:0;top:-6px;font-size:44px;font-weight:800;line-height:1;color:rgba(11,108,196,.09);letter-spacing:-.02em}
-.why-sec.xr .vow-list b{font-size:17px}
-.why-sec.xr .xr-hint{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--muted);transition:opacity .4s}
-.why-sec.xr .xr-hint svg{width:18px;height:18px;fill:none;stroke:var(--cold);stroke-width:2;stroke-linecap:round;animation:hintBob 1.8s ease-in-out infinite}
-@keyframes hintBob{50%{transform:translateY(3px)}}
-.why-sec.xr .why-cap.go .xr-hint{opacity:0}
-.why-sec.xr .xr-prog{display:flex;gap:6px}
-.xr-prog button{flex:0 0 22px;height:4px;padding:0;border:0;border-radius:2px;background:var(--line);cursor:pointer;transition:background .3s,flex-basis .3s}
-.xr-prog button.on{background:var(--cold);flex-basis:34px}
-.xr-prog button.seen{background:#9CC3E6}
-@media(min-width:960px){
-  .why-sec.xr .why-in{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.45fr);grid-template-rows:auto auto;column-gap:48px;row-gap:28px;align-items:center}
-  .why-sec.xr .why-head{grid-column:1;grid-row:1;align-self:end}
-  .why-sec.xr .why-cap{grid-column:1;grid-row:2;align-self:start;min-height:190px}
-  .why-sec.xr .xr-stage{grid-column:2;grid-row:1/span 2}
-  .why-sec.xr .sec-title{font-size:clamp(28px,2.6vw,36px)}
-  .why-sec.xr .why-head .sec-desc{font-size:15px}
-  .why-sec.xr .vow-list b{font-size:20px}
-  .why-sec.xr .vow-txt{font-size:15.5px}
-  .why-sec.xr .vow-list li::before{font-size:64px;top:-18px}
-  .hs{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:13px}
-}
+.vow-list b{margin-top:4px;font-size:15.5px;font-weight:800;color:var(--title)}
+.vow-txt{font-size:13.5px;line-height:1.6;color:var(--muted);max-width:17em}
+.vow-txt b{margin:0;font-size:inherit;color:var(--title)}
+@media(min-width:760px){.vow-list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.vow-list li{padding:0 16px;border-left:0}.vow-list li:nth-child(even){border-left:0}.vow-list li:not(:nth-child(3n+1)){border-left:1px solid #D5E3F0}}
 /* 上面的问句压小、用暖色，像一句开场白；整区唯一的大字留给中间「这一天，可以不用这样过」 */
 .tr-title{margin:0;text-align:center;color:#9A3412;font-size:clamp(20px,4.6vw,28px);font-weight:700;line-height:1.4;letter-spacing:.02em;opacity:.85}
 @media(min-width:760px){.tr-title br{display:none}}
@@ -720,93 +632,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 
 <!-- ③ 你看不到的地方：接在问题区后面，回答「为什么这一天可以不用这样过」，再带到设备区。6 点都是用户亲口说的 -->
 <section class="sec why-sec" id="why">
-  <div class="why-pin">
-  <div class="wrap why-in">
-    <div class="why-head">
-      <p class="eyebrow"><span class="z">为什么可以不用这样过</span><span class="e">Why it doesn't have to</span></p>
-      <h2 class="sec-title"><span class="z">你看不到的地方，<br>我们也照样做好</span><span class="e">Even where you can't see,<br>we do it right</span></h2>
-      <p class="sec-desc"><span class="z">不管是哪一台冷气，这 6 件事我们每一次都照做。</span><span class="e">Whichever unit it is, we do these 6 things every single time.</span></p>
-    </div>
-    <!-- 拆开的冷气：p1 铭牌、p2 冷凝管铝片、p3 铜管接头、p4 电路板和马达、p5 显示屏、p6 保养贴纸。按钮位置 = SVG 坐标 / 800×360 -->
-    <div class="xr-stage" data-k="0">
-      <svg class="xr-svg" viewBox="0 0 800 360" aria-hidden="true">
-        <defs>
-          <pattern id="xr-fin" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="#E6EDF4"/><path d="M3 0V10" stroke="#BCCAD8" stroke-width="1.2"/></pattern>
-          <pattern id="xr-blade" width="10" height="9" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="#DCE4EC"/><path d="M0 2H10" stroke="#A3B3C3" stroke-width="2"/></pattern>
-          <linearGradient id="xr-cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBAE7E"/><stop offset="1" stop-color="#B8652E"/></linearGradient>
-          <linearGradient id="xr-cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDF2F7"/></linearGradient>
-          <linearGradient id="xr-sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          <clipPath id="xr-fanclip"><rect x="120" y="206" width="516" height="38" rx="19"/></clipPath>
-          <clipPath id="xr-npclip"><rect x="46" y="70" width="52" height="62" rx="5"/></clipPath>
-        </defs>
-        <ellipse cx="400" cy="306" rx="350" ry="12" fill="#0C447C" opacity=".06"/>
-        <g class="pb">
-          <rect x="20" y="40" width="760" height="250" rx="28" fill="#F2F6FA" stroke="#CBD8E5" stroke-width="2"/>
-          <rect x="36" y="56" width="728" height="218" rx="18" fill="#E8EEF4"/>
-          <rect x="112" y="250" width="530" height="16" rx="8" fill="#DCE5EE" stroke="#C6D3E0"/>
-          <rect x="120" y="206" width="516" height="38" rx="19" fill="#DCE4EC" stroke="#B9C8D6"/>
-          <g clip-path="url(#xr-fanclip)"><rect class="fan-roll" x="120" y="190" width="516" height="80" fill="url(#xr-blade)"/></g>
-        </g>
-        <g class="pp p2">
-          <rect x="120" y="68" width="550" height="128" rx="5" fill="url(#xr-fin)" stroke="#BCCAD8"/>
-          <path d="M120 86H670M120 110H670M120 134H670M120 158H670M120 182H670" stroke="#C98A5B" stroke-width="2" opacity=".35"/>
-          <path d="M670 86a12 12 0 0 1 0 24M670 134a12 12 0 0 1 0 24M120 110a12 12 0 0 0 0 24M120 158a12 12 0 0 0 0 24" stroke="url(#xr-cu)" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <g fill="#7DD3FC"><circle class="drop" cx="170" cy="74" r="3"/><circle class="drop" cx="262" cy="74" r="2.5"/><circle class="drop" cx="356" cy="74" r="3"/><circle class="drop" cx="448" cy="74" r="2.5"/><circle class="drop" cx="540" cy="74" r="3"/><circle class="drop" cx="626" cy="74" r="2.5"/></g>
-        </g>
-        <g class="pp p4">
-          <path d="M710 228C700 238 690 236 682 228" stroke="#64748B" stroke-width="2" fill="none"/>
-          <rect x="644" y="206" width="38" height="38" rx="8" fill="#B3C0CC"/><circle cx="663" cy="225" r="9" fill="#8B9AAA"/><circle cx="663" cy="225" r="3" fill="#E2E8F0"/>
-          <rect x="696" y="68" width="58" height="160" rx="6" fill="#E4F2E9" stroke="#A9CDB6"/>
-          <path d="M716 96V112H740V140M712 150H744M728 150V184" stroke="#93C5A4" stroke-width="2" fill="none"/>
-          <rect x="705" y="80" width="22" height="14" rx="2" fill="#5B6B7A"/><rect x="731" y="80" width="15" height="24" rx="2" fill="#7A8794"/>
-          <circle cx="715" cy="126" r="7" fill="#3B82C4"/><circle cx="740" cy="160" r="5.5" fill="#94A3B8"/><rect x="704" y="166" width="20" height="10" rx="2" fill="#5B6B7A"/>
-          <circle class="led" cx="710" cy="204" r="3.2" fill="#22C55E"/><circle class="led l2" cx="722" cy="204" r="3.2" fill="#F59E0B"/>
-        </g>
-        <g class="pp p5">
-          <rect x="696" y="236" width="58" height="32" rx="6" fill="#123150"/>
-          <text class="dig" x="725" y="258" font-size="15" font-weight="800" fill="#67E8F9" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">24h</text>
-        </g>
-        <g class="pp p1">
-          <rect x="46" y="70" width="52" height="62" rx="5" fill="#DDE4EB" stroke="#AFBCC9"/>
-          <text x="72" y="91" font-size="13" font-weight="800" fill="#0C447C" text-anchor="middle">KAH</text>
-          <text x="72" y="108" font-size="8.5" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="1">SINCE</text>
-          <text x="72" y="123" font-size="12.5" font-weight="800" fill="#0C447C" text-anchor="middle">2001</text>
-          <g clip-path="url(#xr-npclip)"><rect class="np-shine" x="46" y="66" width="22" height="70" fill="url(#xr-sh)"/></g>
-        </g>
-        <g class="pp p6">
-          <rect x="46" y="146" width="52" height="66" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
-          <path d="M46 150a4 4 0 0 1 4-4h44a4 4 0 0 1 4 4v8H46z" fill="#0B6CC4"/>
-          <text x="72" y="155.5" font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing=".8">SERVICE</text>
-          <path d="M52 172H76M52 186H76M52 200H76" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
-          <g stroke="#22C55E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="tick" d="M81 172l3 3 7-7"/><path class="tick t2" d="M81 186l3 3 7-7"/><path class="tick t3" d="M81 200l3 3 7-7"/></g>
-        </g>
-        <g class="pp p3">
-          <path d="M64 290V316M88 290V316" stroke="#E2E8F0" stroke-width="15" stroke-linecap="round"/>
-          <path d="M64 290V316M88 290V316" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-          <path d="M57 316h14l3 6-3 6H57l-3-6zM81 316h14l3 6-3 6H81l-3-6z" fill="#D9AE52" stroke="#A97F27" stroke-width="1.2"/>
-          <path d="M64 330V352M88 330V352" stroke="url(#xr-cu)" stroke-width="7" stroke-linecap="round"/>
-          <path class="glint" d="M76 309l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>
-          <path class="glint g2" d="M100 322l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#FDE68A"/>
-        </g>
-        <g class="xr-cover">
-          <rect x="14" y="34" width="772" height="262" rx="32" fill="url(#xr-cv)" stroke="#CBD8E5" stroke-width="2"/>
-          <path d="M40 60H760" stroke="#fff" stroke-width="3" opacity=".9"/>
-          <rect x="60" y="248" width="680" height="16" rx="8" fill="#DCE4EC"/>
-          <path d="M72 256H728" stroke="#B9C6D3" stroke-width="2"/>
-          <text x="400" y="160" font-size="26" font-weight="800" letter-spacing="8" fill="#C4D3E2" text-anchor="middle">KAH</text>
-          <circle cx="742" cy="88" r="4.5" fill="#38BDF8"/>
-        </g>
-      </svg>
-      <span class="xr-glow" aria-hidden="true"></span>
-      <button class="hs" type="button" data-i="0" data-x="72" data-y="40" data-gx="72" data-gy="101" data-aria-zh="从 2001 年做到今天" data-aria-en="Since 2001">1</button>
-      <button class="hs" type="button" data-i="1" data-x="395" data-y="40" data-gx="395" data-gy="132" data-aria-zh="Alkaline 药水" data-aria-en="Alkaline chemical">2</button>
-      <button class="hs" type="button" data-i="2" data-x="110" data-y="322" data-gx="76" data-gy="322" data-aria-zh="新加坡 CIDB" data-aria-en="Singapore CIDB">3</button>
-      <button class="hs" type="button" data-i="3" data-x="725" data-y="40" data-gx="722" data-gy="150" data-aria-zh="连零件都保修" data-aria-en="Parts under warranty too">4</button>
-      <button class="hs" type="button" data-i="4" data-x="780" data-y="252" data-gx="725" data-gy="252" data-aria-zh="24 小时内回到现场" data-aria-en="Back on site within 24 hours">5</button>
-      <button class="hs" type="button" data-i="5" data-x="20" data-y="180" data-gx="72" data-gy="180" data-aria-zh="每一次都有记录" data-aria-en="Every job on record">6</button>
-    </div>
-    <div class="why-cap">
-    <p class="xr-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6"/></svg><span class="z">往下滑，把机盖打开看看</span><span class="e">Scroll down to open it up</span></p>
+  <div class="wrap vow">
+    <h2 class="vow-cap"><span class="z">你看不到的地方，我们也照样做好</span><span class="e">Even where you can't see, we do it right</span></h2>
     <ul class="vow-list">
           <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b><span class="z">从 2001 年做到今天</span><span class="e">Since 2001</span></b><span class="vow-txt"><span class="z">想找做得久、不会突然不见的？先看他做了几年。冷气会旧，我们不会走。从 2001 年做到今天，<b data-years>25</b> 年。</span><span class="e">Want someone who'll still be around? Start with how long they've been at it. Airconds get old; we don't go anywhere. From 2001 to today: <b data-years>25</b> years.</span></span></li>
           <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 10.5a6 6 0 0 1-12 0C6 9.5 12 3 12 3z"/></svg></span><b><span class="z">Alkaline 药水</span><span class="e">Alkaline chemical</span></b><span class="vow-txt"><span class="z">怕越洗越伤？先看他用什么药水。我们用 Alkaline：洗得更干净，风没有异味、空气更新鲜；不伤铝片和铜管，冷气也更耐用。</span><span class="e">Worried each wash does harm? Check what they wash it with. We use alkaline: a cleaner wash, no odour, fresher air; safe for fins and copper pipes, so your aircond lasts longer.</span></span></li>
@@ -815,9 +642,6 @@ html[lang=en] .eyebrow{text-transform:uppercase}
           <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.7h3.7"/><path d="M12 8.5V12l2.5 1.6"/></svg></span><b><span class="z">24 小时内回到现场</span><span class="e">Back on site within 24 hours</span></b><span class="vow-txt"><span class="z">怕做好了又出状况，找不到人？先问多久会回来。别等，24 小时内我们回来。</span><span class="e">Worried no one shows up when something breaks after the job? Ask how fast they come back. Don't wait. We're back within 24 hours.</span></span></li>
           <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 3v18M12 8h3M12 12h3"/></svg></span><b><span class="z">每一次都有记录</span><span class="e">Every job on record</span></b><span class="vow-txt"><span class="z">想知道上次做了什么？先看有没有记录。你不用记，我们记，问一声就有。</span><span class="e">Want to know what was done last time? Check for records. You don't have to remember; we do. Just ask.</span></span></li>
     </ul>
-    <div class="xr-prog"></div>
-    </div>
-  </div>
   </div>
 </section>
 
@@ -1460,65 +1284,15 @@ if ('IntersectionObserver' in window && !reduced) {
 }
 /* 滑到时淡入：标题先出来，下面的小字晚一点点 */
 if ('IntersectionObserver' in window && !reduced) {
-  const titles = $$('.tr-title, #types .sec-title, #contact .sec-title, #why .sec-title');
-  const texts = $$('.clients-cap, #types .sec-desc, .ct-lead, #types .eyebrow, #contact .eyebrow, #why .eyebrow, #why .sec-desc');
+  const titles = $$('.tr-title, #types .sec-title, #contact .sec-title');
+  const texts = $$('.clients-cap, #types .sec-desc, .ct-lead, #types .eyebrow, #contact .eyebrow, .vow-cap');
   titles.forEach((el) => el.classList.add('rise'));
   texts.forEach((el) => { el.classList.add('rise'); if (!el.classList.contains('eyebrow')) el.style.setProperty('--rd', '.15s'); });
   const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   [...titles, ...texts].forEach((el) => dio.observe(el));
 }
-/* 「你看不到的地方」打开机盖：整区钉住，往下滑盖子一点一点掀开，接着 6 个地方一个一个被照亮。
-   进度 u：0→0.7 掀盖子，之后每 1 格换一点（共 6 点），最后留 0.3 格再放开 */
-const whyXr = (() => {
-  const sec = $('#why'), stage = $('.xr-stage'); if (!sec || !stage) return false;
-  const pin = $('.why-pin', sec), cover = $('.xr-cover', stage), glow = $('.xr-glow', stage), cap = $('.why-cap', sec);
-  const hs = $$('.hs', stage), lis = $$('.vow-list li', sec), prog = $('.xr-prog', sec);
-  const OPEN = 0.7, U = 7;
-  lis.forEach((li, i) => { li.dataset.n = '0' + (i + 1); });
-  hs.forEach((b) => { b.style.left = (b.dataset.x / 8) + '%'; b.style.top = (b.dataset.y / 3.6) + '%'; });
-  const bars = lis.map((li, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', String(i + 1)); prog.appendChild(b); return b; });
-  let k = -1, on = false, ticking = false;
-  const navH = () => $('.nav').offsetHeight || 64;
-  function setK(n) {
-    if (n === k) return; k = n;
-    stage.dataset.k = n; stage.classList.toggle('dim', n > 0); cap.classList.toggle('go', n > 0);
-    lis.forEach((li, i) => li.classList.toggle('on', i === n - 1));
-    hs.forEach((b, i) => b.classList.toggle('on', i === n - 1));
-    bars.forEach((b, i) => { b.classList.toggle('on', i === n - 1); b.classList.toggle('seen', i < n - 1); });
-    const a = hs[n - 1]; if (a) { glow.style.left = (a.dataset.gx / 8) + '%'; glow.style.top = (a.dataset.gy / 3.6) + '%'; }
-  }
-  function update() {
-    ticking = false; if (!on) return;
-    const r = sec.getBoundingClientRect(), span = r.height - pin.offsetHeight;
-    const u = Math.min(Math.max((navH() - r.top) / span, 0), 1) * U;
-    const o = Math.min(u / OPEN, 1);
-    cover.style.transform = 'translateY(' + (-o * 90).toFixed(1) + 'px)'; cover.style.opacity = (1 - o).toFixed(3);
-    stage.style.setProperty('--open', o.toFixed(3)); stage.classList.toggle('open', o > 0.6);
-    setK(u < OPEN ? 0 : Math.min(6, 1 + Math.floor(u - OPEN)));
-  }
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  function go(i) {
-    if (!on) { lis[i].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    const r = sec.getBoundingClientRect(), span = r.height - pin.offsetHeight;
-    window.scrollTo({ top: window.scrollY + r.top - navH() + ((OPEN + i + 0.5) / U) * span, behavior: 'smooth' });
-  }
-  hs.forEach((b, i) => b.addEventListener('click', () => go(i)));
-  bars.forEach((b, i) => b.addEventListener('click', () => go(i)));
-  function mode() {
-    const want = !reduced && window.innerHeight >= 500;
-    if (want === on) return; on = want;
-    sec.classList.toggle('xr', on);
-    if (!on) { cover.style.cssText = ''; stage.classList.add('open'); setK(0); stage.classList.remove('dim'); }
-    else req();
-  }
-  mode();
-  if (!on) stage.classList.add('open');
-  window.addEventListener('scroll', req, { passive: true });
-  window.addEventListener('resize', () => { mode(); req(); });
-  return on;
-})();
-/* 「你看不到的地方」6 点（没有打开机盖效果时）：滑到时一个接一个浮上来 */
-if ('IntersectionObserver' in window && !reduced && !whyXr) {
+/* 「你看不到的地方」6 点：滑到时一个接一个浮上来 */
+if ('IntersectionObserver' in window && !reduced) {
   const vs = $$('.vow-list li');
   vs.forEach((li, i) => { li.classList.add('rise'); li.style.setProperty('--rd', (i * 0.15).toFixed(2) + 's'); });
   const vo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); vo.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
