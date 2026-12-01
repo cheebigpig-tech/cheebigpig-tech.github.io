@@ -1144,7 +1144,7 @@ function userToggle() {
 }
 ac.addEventListener('click', userToggle);
 /* 提示：一个「手指点一下」的圆点在冷气上示范。进站 0.5 秒点一下 → 冷气开；
-   等房间降到 24°C 后 2 秒再示范一次：点一下关、1.4 秒后点一下开。客户自己点过冷气就停止示范（每次打开网页都会重来） */
+   等房间降到 24°C 后 5 秒示范一次：点一下关、1.4 秒后点一下开；之后每隔 5 秒重复一次，直到客户自己点过冷气才停（每次打开网页都会重来） */
 let tipGone = false;
 const ghost = $('#ghost-tap');
 function ghostTap(then) {
@@ -1158,9 +1158,9 @@ function scheduleHint() {
     if (tipGone) return;
     ghostTap(() => {
       if (tipGone) return; setPower(false);
-      hintTimer = setTimeout(() => { if (!tipGone) ghostTap(() => { if (!tipGone) setPower(true); }); }, 1400);
+      hintTimer = setTimeout(() => { if (!tipGone) ghostTap(() => { if (!tipGone) { setPower(true); scheduleHint(); } }); }, 1400); // 重新开 → 5 秒后再示范下一轮
     });
-  }, 2000);
+  }, 5000);
 }
 function hideHintForever() { tipGone = true; clearTimeout(hintTimer); ghost.classList.remove('go'); }
 function startAuto() {
