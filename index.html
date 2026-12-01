@@ -382,6 +382,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .type .go{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #A9C8E6;color:var(--primary);transition:background-color .3s,color .3s,border-color .3s}
 .type .go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .arc .type:not(.on) .go{opacity:0}
+.arc .type.on{cursor:default}
 .arc .type.on .go svg{animation:goNudge 1.8s ease-in-out infinite}
 .type.on:hover .go,.type.on:focus-visible .go{background:var(--primary);border-color:var(--primary);color:#fff}
 @keyframes goNudge{0%,100%{transform:none}50%{transform:translateX(3px)}}
@@ -823,9 +824,10 @@ function renderTypes() {
     b.type = 'button';
     b.className = 'card type';
     b.innerHTML = `<span class="type-img"><img src="${t.img}" width="800" height="640" loading="lazy" decoding="async" alt=""></span>
-      <span class="type-body"><span class="tn">${L(t.name)}</span>${n ? `<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>` : ''}
+      <span class="type-body"><span class="tn">${L(t.name)}</span>
       </span>`;
-    b.addEventListener('click', () => { if (arcDragged) return; if (i === arcActive) openSheet(i, b); else arcGo(i); });
+    /* 卡片不能打开：点旁边的卡片只会转到中间，中间那张点了不会弹出详情 */
+    b.addEventListener('click', () => { if (arcDragged) return; if (i !== arcActive) arcGo(i); });
     grid.appendChild(b);
   });
   dots.textContent = '';
