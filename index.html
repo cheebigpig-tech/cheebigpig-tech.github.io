@@ -464,12 +464,10 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 /* 页尾：大字 KAH（摸一下字母会变凉） */
 .bigmark{position:relative;margin-top:56px;-webkit-user-select:none;user-select:none}
 .kah-big{display:flex;justify-content:center;margin:0 0 -.24em;font-size:clamp(130px,31vw,400px);font-weight:900;line-height:.9;letter-spacing:-.03em;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 92%);mask-image:linear-gradient(180deg,#000 35%,transparent 92%)}
-/* 跟上一版一样淡淡的大字，只是颜色换成 logo 的：上面青蓝、下面金黄 */
-.kah-big span{position:relative;color:transparent;background:linear-gradient(180deg,#2BB4CC 10%,#4B8FB0 45%,#E2C24E 85%);-webkit-background-clip:text;background-clip:text;opacity:.16;cursor:default;transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.kah-big span:hover,.kah-big span.cool{opacity:.34;transition-duration:.9s}
+/* 第 3 版：淡淡的白色大字，碰到字母会变冷蓝、微微浮起 */
+.kah-big span{color:rgba(255,255,255,.09);cursor:default;transition:color 1.4s ease,text-shadow 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.kah-big span:hover,.kah-big span.cool{color:rgba(150,225,255,.32);text-shadow:0 0 50px rgba(127,224,255,.5);transform:translateY(-.04em);transition-duration:.6s}
 @media(prefers-reduced-motion:reduce){.kah-big span{transition:none}}
-/* 冷气粒子：字母上面盖一层画布；鼠标停在字母上，每 0.7 秒在字母里随机一处冒出一小撮淡淡的霜 */
-.frost-fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 
 /* ---------- 电脑：右下角 WhatsApp；手机：底部 WhatsApp ---------- */
 .fab{position:fixed;z-index:44;right:22px;bottom:22px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(31,168,85,.35);transition:transform .2s}
@@ -1301,102 +1299,11 @@ if ('IntersectionObserver' in window && !reduced) {
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.2).toFixed(2) + 's'));
 if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add('calm');
-/* 页尾大字 KAH 的冷气粒子：鼠标停在某个字母上，每 0.7 秒在那个字母的笔画里随机一处冒出一小撮淡淡的霜，慢慢飘开消失；
-   手机上点一下字母冒一小撮。只在有粒子时才跑动画，平时完全不耗电 */
+/* 页尾：手机上点一下大字 KAH 也会变凉（第 3 版：只有大字，碰到字母变凉，没有粒子） */
 (() => {
-  const big = $('#kah-big'), mark = $('.bigmark'); if (!big || !mark) return;
-  const spans = $$('span', big);
-  spans.forEach((s) => s.addEventListener('click', () => {
+  $$('#kah-big span').forEach((s) => s.addEventListener('click', () => {
     s.classList.add('cool'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('cool'), 2600);
   }));
-  if (reduced) return;
-  const cv = document.createElement('canvas'); cv.className = 'frost-fx'; cv.setAttribute('aria-hidden', 'true');
-  mark.appendChild(cv);
-  const g = cv.getContext('2d');
-  let W = 0, H = 0, dpr = 1;
-  const size = () => { const r = mark.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  size(); window.addEventListener('resize', size);
-  const P = []; let raf = 0, last = 0;
-  // 两种粒子：flake 六角小冰晶、dot 淡淡的霜点
-  const add = (x, y, vx, vy, kind) => {
-    if (P.length > 120) P.shift();
-    const k = kind || 'dot';
-    P.push({ x, y, k,
-      vx: vx + rand(-0.2, 0.2), vy: vy + rand(-0.2, 0.1),
-      r: k === 'flake' ? rand(3, 5) : k === 'dot' ? rand(0.8, 2) : rand(3, 6),
-      a: 0, life: 0, max: k === 'spark' ? rand(0.5, 0.9) : rand(1.6, 3.2),
-      rot: rand(0, Math.PI), vr: rand(-2, 2), tw: rand(0, 6.28), hue: rand(185, 200) });
-  };
-  const flake = (p, al) => {
-    g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
-    g.strokeStyle = `hsla(${p.hue},100%,92%,${al})`; g.lineWidth = 1.1; g.lineCap = 'round';
-    g.shadowColor = 'rgba(127,224,255,.9)'; g.shadowBlur = 6;
-    g.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a), r = p.r;
-      g.moveTo(0, 0); g.lineTo(c * r, s * r);
-      const bx = c * r * 0.55, by = s * r * 0.55, b = r * 0.32;
-      g.moveTo(bx, by); g.lineTo(bx + Math.cos(a + 0.7) * b, by + Math.sin(a + 0.7) * b);
-      g.moveTo(bx, by); g.lineTo(bx + Math.cos(a - 0.7) * b, by + Math.sin(a - 0.7) * b);
-    }
-    g.stroke(); g.restore();
-  };
-  const tick = (now) => {
-    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    g.clearRect(0, 0, W, H);
-    g.globalCompositeOperation = 'lighter';
-    for (let i = P.length - 1; i >= 0; i--) {
-      const p = P[i];
-      p.life += dt; if (p.life >= p.max) { P.splice(i, 1); continue; }
-      p.vx *= 0.98; p.vy = p.vy * 0.98 + 0.008; // 慢慢飘开、轻轻往下
-      p.vx += Math.sin((now / 900) + p.tw) * 0.006; // 一点点风
-      p.x += p.vx; p.y += p.vy; p.rot += p.vr * dt * 0.4;
-      const t = p.life / p.max, fade = t < 0.25 ? t / 0.25 : 1 - Math.pow((t - 0.25) / 0.75, 1.4);
-      const al = Math.max(0, fade) * 0.5; // 淡淡的，不闪
-      if (p.k === 'flake') flake(p, al);
-      else if (p.k === 'dot') {
-        const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
-        gr.addColorStop(0, `hsla(${p.hue},100%,95%,${al})`); gr.addColorStop(1, `hsla(${p.hue},100%,70%,0)`);
-        g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.r * 3.2, 0, 6.283); g.fill();
-      } else {
-        const s = p.r * (1 - t * 0.6);
-        g.strokeStyle = `rgba(235,252,255,${al})`; g.lineWidth = 1.2;
-        g.beginPath(); g.moveTo(p.x - s, p.y); g.lineTo(p.x + s, p.y); g.moveTo(p.x, p.y - s); g.lineTo(p.x, p.y + s); g.stroke();
-      }
-    }
-    g.globalCompositeOperation = 'source-over';
-    raf = P.length ? requestAnimationFrame(tick) : 0; if (!raf) last = 0;
-  };
-  const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  // 在字母笔画里随机挑一个点：用一张小画布画出同样的字，只取有笔画的位置
-  const spot = (s) => {
-    const b = s.getBoundingClientRect(), m = mark.getBoundingClientRect();
-    if (!s._mask || s._mw !== Math.round(b.width) || s._mh !== Math.round(b.height)) {
-      const c = document.createElement('canvas'), w = Math.round(b.width), h = Math.round(b.height);
-      c.width = w; c.height = h; const x = c.getContext('2d'), cs = getComputedStyle(s);
-      x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText(s.textContent, w / 2, h / 2);
-      const d = x.getImageData(0, 0, w, h).data, pts = [];
-      for (let yy = 2; yy < h; yy += 4) for (let xx = 2; xx < w; xx += 4) if (d[(yy * w + xx) * 4 + 3] > 200) pts.push([xx, yy]);
-      s._mask = pts; s._mw = w; s._mh = h;
-    }
-    const p = s._mask.length ? s._mask[Math.floor(Math.random() * s._mask.length)] : [b.width / 2, b.height / 2];
-    return [b.left - m.left + p[0], b.top - m.top + p[1]];
-  };
-  // 一小撮淡淡的霜：几颗霜点、偶尔一片小冰晶，慢慢飘开
-  const puff = (s) => {
-    const [x, y] = spot(s), n = 4 + Math.floor(Math.random() * 3);
-    for (let i = 0; i < n; i++) add(x + rand(-8, 8), y + rand(-8, 8), rand(-0.25, 0.25), rand(-0.35, 0.1), i === 0 && Math.random() < 0.5 ? 'flake' : 'dot');
-    run();
-  };
-  spans.forEach((s) => {
-    s.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      clearInterval(s._pi); puff(s); s._pi = setInterval(() => puff(s), 700);
-    });
-    s.addEventListener('pointerleave', () => clearInterval(s._pi));
-    s.addEventListener('click', () => puff(s)); // 手机上点一下：冒一小撮
-  });
 })();
 applyLang(lang(), false);
 if (reduced) { autoStarted = true; setPower(true); scheduleHint(); }
