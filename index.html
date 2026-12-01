@@ -1328,6 +1328,20 @@ if ('IntersectionObserver' in window && !reduced) {
   const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   [...titles, ...texts].forEach((el) => dio.observe(el));
 }
+/* 选单：点了以后，那一区的内容放在画面（选单下面）的正中间，不会贴在最上面、下面空一大块；内容太高就从选单下 16px 开始 */
+const NAV_BLOCK = { trouble: ['#trouble > .wrap'], why: ['.vow'], types: ['#types > .wrap'], contact: ['#contact .eyebrow', '.ct-grid'] };
+$$('.nav-links a[href^="#"], a.brand[href="#home"]').forEach((a) => a.addEventListener('click', (ev) => {
+  const id = a.getAttribute('href').slice(1), sel = NAV_BLOCK[id];
+  if (!sel) return;
+  const first = $(sel[0]), last = $(sel[1] || sel[0]);
+  if (!first || !last) return;
+  ev.preventDefault();
+  const navH = $('header.nav').getBoundingClientRect().height;
+  const top = first.getBoundingClientRect().top, h = last.getBoundingClientRect().bottom - top;
+  const room = innerHeight - navH, gap = Math.max(16, (room - h) / 2);
+  scrollTo({ top: scrollY + top - navH - gap, behavior: reduced ? 'auto' : 'smooth' });
+  history.replaceState(null, '', '#' + id);
+}));
 /* 问题区标题：手机点一下「又出状况了」，再抖一次 */
 $$('.tr-title .l2').forEach((s) => s.addEventListener('click', () => { s.classList.remove('again'); void s.offsetWidth; s.classList.add('again'); }));
 /* 「你看不到的地方」6 点：滑到时一个接一个浮上来 */
