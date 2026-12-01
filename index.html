@@ -187,6 +187,11 @@ html[lang=en] .hero-title{font-size:36px;letter-spacing:-.01em}
 .ghost-tap::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.95);opacity:0}
 .ghost-tap.go{animation:gTap 1.2s ease-out}
 .ghost-tap.go::after{animation:gRing 1.2s ease-out}
+/* 点两下（相隔 0.5 秒），每一下都有一圈小波纹 */
+.ghost-tap.go2{animation:gTap2 1.7s ease-out}
+.ghost-tap.go2::after{animation:gRing2 1.7s ease-out}
+@keyframes gTap2{0%{opacity:0;transform:scale(1.35)}14%{opacity:1;transform:scale(1)}20%{transform:scale(.82)}28%{transform:scale(1)}44%{transform:scale(1)}50%{transform:scale(.82)}58%{transform:scale(1)}82%{opacity:1}100%{opacity:0}}
+@keyframes gRing2{0%,18%{opacity:0;transform:scale(.5)}22%{opacity:.9;transform:scale(.6)}42%{opacity:0;transform:scale(1.7)}48%{opacity:0;transform:scale(.5)}52%{opacity:.9;transform:scale(.6)}78%{opacity:0;transform:scale(1.9)}100%{opacity:0}}
 @keyframes gTap{0%{opacity:0;transform:scale(1.35)}22%{opacity:1;transform:scale(1)}34%{transform:scale(.82)}50%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
 @keyframes gRing{0%,30%{opacity:0;transform:scale(.5)}36%{opacity:.9}100%{opacity:0;transform:scale(1.9)}}
 /* 冷气屏幕：网页叠上去的数字，用 matrix3d 贴合屏幕的斜度 */
@@ -1150,31 +1155,25 @@ function userToggle() {
   hideHintForever();
 }
 ac.addEventListener('click', userToggle);
-/* 提示：一个「手指点一下」的圆点在冷气上示范。进站 0.5 秒点一下 → 冷气开；
-   等房间降到 24°C 后 10 秒示范一次：点一下关、2.4 秒后点一下开；之后每隔 10 秒重复一次，直到客户自己点过冷气才停（每次打开网页都会重来） */
-let tipGone = false;
+/* 提示：只做提醒，不替客户开关冷气。一个「手指点两下」的圆点（两下相隔 0.5 秒）在冷气上：
+   首页一出现在屏幕上就马上点两下，之后每 10 秒再提醒一次；滑走就暂停，回到首页又马上提醒。
+   客户自己点过冷气就不再提醒（每次打开网页都会重来） */
+let tipGone = false, remindTimer = 0;
 const ghost = $('#ghost-tap');
-function ghostTap(then) {
-  ghost.classList.remove('go'); void ghost.offsetWidth; ghost.classList.add('go');
-  setTimeout(then, 400); // 圆点「按下去」那一刻冷气才动
+function remindNow() {
+  clearTimeout(remindTimer); remindTimer = 0;
+  if (tipGone || reduced) return;
+  ghost.classList.remove('go2'); void ghost.offsetWidth; ghost.classList.add('go2');
+  remindTimer = setTimeout(remindNow, 10000);
 }
-function scheduleHint() {
-  clearTimeout(hintTimer);
-  if (reduced) return;
-  hintTimer = setTimeout(() => {
-    if (tipGone) return;
-    ghostTap(() => {
-      if (tipGone) return; setPower(false);
-      hintTimer = setTimeout(() => { if (!tipGone) ghostTap(() => { if (!tipGone) { setPower(true); scheduleHint(); } }); }, 2400); // 关掉停 2.4 秒再开 → 10 秒后再示范下一轮
-    });
-  }, 10000);
-}
-function hideHintForever() { tipGone = true; clearTimeout(hintTimer); ghost.classList.remove('go'); }
+function remindPause() { clearTimeout(remindTimer); remindTimer = 0; }
+function scheduleHint() {}
+function hideHintForever() { tipGone = true; remindPause(); clearTimeout(hintTimer); ghost.classList.remove('go2'); }
 function startAuto() {
   if (autoStarted || document.hidden) return; autoStarted = true;
   autoTimer = setTimeout(() => {
-    const on = () => { autoRun = true; setPower(true); }; // 降到 24°C 时（第 1102 行）才排第二次示范
-    if (reduced) on(); else ghostTap(on);
+    const on = () => { autoRun = true; setPower(true); }; // 冷气自己开；提醒圆点另外跑（remindNow）
+    on();
   }, 500);
 }
 /* 每次打开都从头播：离开超过 20 秒（切到别的分页、或网页被收到背后）再回来，
@@ -1198,6 +1197,7 @@ if ('IntersectionObserver' in window) {
     if (en.boundingClientRect.width === 0) { heroVisible = false; goAway(); return; } // 网页被藏起来了，不是滑走
     comeBack();
     heroVisible = en.isIntersecting;
+    if (!heroVisible) remindPause(); else if (en.intersectionRatio >= 0.2 && !remindTimer) remindNow();
     if (heroVisible) { ensureLoop(); if (en.intersectionRatio >= 0.2) { heroSeen = true; startAuto(); armBooks(); } }
   }, { threshold: [0, 0.2, 0.5] }).observe(hero);
 } else { heroVisible = true; heroSeen = true; ensureLoop(); startAuto(); armBooks(); }
