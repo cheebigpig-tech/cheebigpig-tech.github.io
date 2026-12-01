@@ -466,10 +466,9 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .kah-big span{position:relative;color:transparent;background:linear-gradient(180deg,#2BB4CC 10%,#4B8FB0 45%,#E2C24E 85%);-webkit-background-clip:text;background-clip:text;opacity:.16;cursor:default;transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .kah-big span:hover,.kah-big span.cool{opacity:.5;filter:drop-shadow(0 0 30px rgba(127,224,255,.45));transform:translateY(-.04em);transition-duration:.6s}
 @media(prefers-reduced-motion:reduce){.kah-big span{transition:none}}
-/* 冷的粒子：鼠标碰到字母（手机点一下），那个字母吹出一小阵雪花 */
-.flake{position:absolute;z-index:2;top:0;left:0;color:#BFEFFF;font-size:var(--fs,14px);line-height:1;pointer-events:none;opacity:0;text-shadow:0 0 8px rgba(127,224,255,.7);animation:flake var(--dur,3.2s) ease-in forwards}
-@keyframes flake{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.9}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,140px)) rotate(var(--rot,120deg))}}
-@media(prefers-reduced-motion:reduce){.flake{display:none}}
+/* 冷气粒子：字母上面盖一层画布，鼠标经过时吹出冰晶、霜点、闪光；字母里跟着鼠标亮起一团冰白的光 */
+.frost-fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.kah-big span:hover{background-image:radial-gradient(circle at var(--gx,50%) var(--gy,40%),rgba(230,252,255,.95) 0,rgba(180,240,255,.5) 12%,rgba(180,240,255,0) 30%),linear-gradient(180deg,#2BB4CC 10%,#4B8FB0 45%,#E2C24E 85%);opacity:.62}
 
 /* ---------- 电脑：右下角 WhatsApp；手机：底部 WhatsApp ---------- */
 .fab{position:fixed;z-index:44;right:22px;bottom:22px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(31,168,85,.35);transition:transform .2s}
@@ -1298,29 +1297,91 @@ if ('IntersectionObserver' in window && !reduced) {
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.2).toFixed(2) + 's'));
 if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add('calm');
-/* 页尾：手机上点一下大字 KAH 也会变凉 */
+/* 页尾大字 KAH 的冷气粒子：鼠标在字母上移动，指尖一路吹出冰晶、霜点和亮光，带着鼠标的方向飘散、慢慢落下、一闪一闪地消失；
+   字母本身跟着鼠标出现一团冰白的光。手机上点一下，从点的位置爆出一大团。只在有粒子时才跑动画，平时完全不耗电 */
 (() => {
-  $$('#kah-big span').forEach((s) => s.addEventListener('click', () => {
+  const big = $('#kah-big'), mark = $('.bigmark'); if (!big || !mark) return;
+  const spans = $$('span', big);
+  spans.forEach((s) => s.addEventListener('click', () => {
     s.classList.add('cool'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('cool'), 2600);
   }));
-  /* 雪花：摸一下字母，那个字母吹出 6 片 */
-  const mark = $('.bigmark'); if (!mark || reduced) return;
-  const flake = (x, y, n) => {
-    for (let i = 0; i < n; i++) {
-      const f = document.createElement('i'); f.className = 'flake'; f.textContent = '❄';
-      f.style.left = (x + rand(-30, 30)) + 'px'; f.style.top = (y + rand(-10, 10)) + 'px';
-      f.style.setProperty('--fs', rand(10, 18).toFixed(0) + 'px');
-      f.style.setProperty('--dx', rand(-40, 40).toFixed(0) + 'px');
-      f.style.setProperty('--dy', rand(90, 170).toFixed(0) + 'px');
-      f.style.setProperty('--rot', rand(-160, 160).toFixed(0) + 'deg');
-      f.style.setProperty('--dur', rand(2.4, 3.6).toFixed(2) + 's');
-      f.style.animationDelay = (i * 0.12).toFixed(2) + 's';
-      f.addEventListener('animationend', () => f.remove());
-      mark.appendChild(f);
-    }
+  if (reduced) return;
+  const cv = document.createElement('canvas'); cv.className = 'frost-fx'; cv.setAttribute('aria-hidden', 'true');
+  mark.appendChild(cv);
+  const g = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const size = () => { const r = mark.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); window.addEventListener('resize', size);
+  const P = []; let raf = 0, last = 0, px = 0, py = 0, pvx = 0, pvy = 0;
+  // 三种粒子：flake 六角冰晶、dot 发光霜点、spark 十字闪光
+  const add = (x, y, vx, vy, kind) => {
+    if (P.length > 420) P.shift();
+    const k = kind || (Math.random() < 0.34 ? 'flake' : Math.random() < 0.8 ? 'dot' : 'spark');
+    P.push({ x, y, k,
+      vx: vx + rand(-0.9, 0.9), vy: vy + rand(-1.1, 0.4),
+      r: k === 'flake' ? rand(3.5, 8) : k === 'dot' ? rand(0.8, 2.4) : rand(3, 6),
+      a: 0, life: 0, max: k === 'spark' ? rand(0.5, 0.9) : rand(1.6, 3.2),
+      rot: rand(0, Math.PI), vr: rand(-2, 2), tw: rand(0, 6.28), hue: rand(185, 200) });
   };
-  const burst = (s) => { const m = mark.getBoundingClientRect(), r = s.getBoundingClientRect(); flake(r.left - m.left + r.width / 2, r.top - m.top + r.height * 0.3, 6); };
-  $$('#kah-big span').forEach((s) => { s.addEventListener('mouseenter', () => burst(s)); s.addEventListener('click', () => burst(s)); });
+  const flake = (p, al) => {
+    g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+    g.strokeStyle = `hsla(${p.hue},100%,92%,${al})`; g.lineWidth = 1.1; g.lineCap = 'round';
+    g.shadowColor = 'rgba(127,224,255,.9)'; g.shadowBlur = 6;
+    g.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a), r = p.r;
+      g.moveTo(0, 0); g.lineTo(c * r, s * r);
+      const bx = c * r * 0.55, by = s * r * 0.55, b = r * 0.32;
+      g.moveTo(bx, by); g.lineTo(bx + Math.cos(a + 0.7) * b, by + Math.sin(a + 0.7) * b);
+      g.moveTo(bx, by); g.lineTo(bx + Math.cos(a - 0.7) * b, by + Math.sin(a - 0.7) * b);
+    }
+    g.stroke(); g.restore();
+  };
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    g.clearRect(0, 0, W, H);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i];
+      p.life += dt; if (p.life >= p.max) { P.splice(i, 1); continue; }
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.035; // 慢慢往下飘
+      p.vx += Math.sin((now / 700) + p.tw) * 0.012; // 一点点风
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr * dt;
+      const t = p.life / p.max, fade = t < 0.12 ? t / 0.12 : 1 - Math.pow((t - 0.12) / 0.88, 1.6);
+      const al = Math.max(0, fade) * (0.75 + 0.25 * Math.sin(now / 90 + p.tw));
+      if (p.k === 'flake') flake(p, al);
+      else if (p.k === 'dot') {
+        const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+        gr.addColorStop(0, `hsla(${p.hue},100%,95%,${al})`); gr.addColorStop(1, `hsla(${p.hue},100%,70%,0)`);
+        g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.r * 3.2, 0, 6.283); g.fill();
+      } else {
+        const s = p.r * (1 - t * 0.6);
+        g.strokeStyle = `rgba(235,252,255,${al})`; g.lineWidth = 1.2;
+        g.beginPath(); g.moveTo(p.x - s, p.y); g.lineTo(p.x + s, p.y); g.moveTo(p.x, p.y - s); g.lineTo(p.x, p.y + s); g.stroke();
+      }
+    }
+    g.globalCompositeOperation = 'source-over';
+    raf = P.length ? requestAnimationFrame(tick) : 0; if (!raf) last = 0;
+  };
+  const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const local = (e) => { const r = mark.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  // 鼠标移动：一路吹出粒子，速度越快吹得越多；字母里跟着鼠标出现冰白的光
+  big.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const [x, y] = local(e);
+    pvx = (x - px) * 0.12; pvy = (y - py) * 0.12;
+    const n = Math.min(6, 1 + Math.floor(Math.hypot(x - px, y - py) / 8));
+    for (let i = 0; i < n; i++) add(x + rand(-6, 6), y + rand(-6, 6), pvx, pvy);
+    px = x; py = y; run();
+    const s = e.target.closest('span'); if (s) { const b = s.getBoundingClientRect(); s.style.setProperty('--gx', ((e.clientX - b.left) / b.width * 100).toFixed(1) + '%'); s.style.setProperty('--gy', ((e.clientY - b.top) / b.height * 100).toFixed(1) + '%'); }
+  });
+  big.addEventListener('pointerenter', (e) => { const [x, y] = local(e); px = x; py = y; for (let i = 0; i < 18; i++) add(x, y, rand(-1.5, 1.5), rand(-2, 0.5)); run(); });
+  // 点一下（手机）：从点的位置爆开一大团
+  big.addEventListener('pointerdown', (e) => {
+    const [x, y] = local(e);
+    for (let i = 0; i < 46; i++) { const a = rand(0, 6.283), v = rand(0.8, 3.6); add(x, y, Math.cos(a) * v, Math.sin(a) * v - 0.8); }
+    run();
+  });
 })();
 applyLang(lang(), false);
 if (reduced) { autoStarted = true; setPower(true); scheduleHint(); }
