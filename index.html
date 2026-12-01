@@ -95,7 +95,7 @@ img{max-width:100%}
 /* ---------- 首页 ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hot-bg)}
 /* 首页底部慢慢淡成一个中间色，下一区从同一个颜色开始，看不出分界 */
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(251,247,242,0),#FBF7F2)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(251,247,242,0),rgba(251,247,242,.55) 55%,#FBF7F2)}
 .fx{position:absolute;inset:0;z-index:0;--rx:1px;--ry:1px;--cx:50%;--cy:20%}
 .fx>div{position:absolute;inset:0}
 .bg-hot{background:
@@ -249,7 +249,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 
 /* ---------- 冷气出状况：四周热（一条条在催的消息），中间凉（KAH 的回复） ---------- */
 .trouble{position:relative;overflow:hidden;background:
-  linear-gradient(180deg,#FBF7F2 0,rgba(251,247,242,0) 240px),
+  linear-gradient(180deg,#FBF7F2 0,rgba(251,247,242,.6) 140px,rgba(251,247,242,0) 380px),
   linear-gradient(0deg,#F6FAFE 0,rgba(246,250,254,0) 240px),
   radial-gradient(ellipse 55% 50% at 50% 58%,#EAF4FD 0%,#F7F9FC 42%,#FFE9D6 78%,#FFD9BF 100%)}
 /* ---------- ③ 你看不到的地方（6 点）：自己一区，但不另起大标题，像问题区那句「可以不用这样过」的下一口气。
