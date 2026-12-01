@@ -271,6 +271,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:760px){.vow-list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.vow-list li{padding:0 16px;border-left:0}.vow-list li:nth-child(even){border-left:0}.vow-list li:not(:nth-child(3n+1)){border-left:1px solid #D5E3F0}}
 /* 上面的问句压小、用暖色，像一句开场白；整区唯一的大字留给中间「这一天，可以不用这样过」 */
 .tr-title{margin:0;text-align:center;color:#9A3412;font-size:clamp(20px,4.6vw,28px);font-weight:700;line-height:1.4;letter-spacing:.02em;opacity:.85}
+.tr-sub{margin:6px 0 0;text-align:center;color:#B45309;font-size:clamp(15px,3.6vw,17px);font-weight:500;letter-spacing:.04em;opacity:.8}
 @media(min-width:760px){.tr-title br{display:none}}
 
 .orbit{position:relative;display:grid;gap:14px;margin-top:34px;
@@ -597,6 +598,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 <section class="sec trouble" id="trouble">
   <div class="wrap">
     <h2 class="tr-title"><span class="z">厂里的冷气，<br>又出状况了？</span><span class="e">Factory aircond<br>acting up again?</span></h2>
+    <p class="tr-sub"><span class="z">机器停一天，损失一天。</span><span class="e">Every day the line stops is a day lost.</span></p>
     <!-- 每条烦恼下面藏着 KAH 的回答（用户亲口说的 4 个不同：Alkaline 药水、新加坡 CIDB、保修、每次都记录），鼠标移上去 / 点一下才浮出来 -->
     <div class="orbit">
       <div class="msg w1" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>09:12</time></p>
@@ -667,7 +669,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
       <div>
         <p class="eyebrow"><span class="z">下一步</span><span class="e">Next step</span></p>
         <h2 class="sec-title"><span class="z">从一条 WhatsApp 开始</span><span class="e">It starts with one WhatsApp</span></h2>
-        <p class="ct-lead"><span class="z">说说厂里的情况，剩下的，交给我们。</span><span class="e">Tell us what's happening at your plant. Leave the rest to us.</span></p>
+        <p class="ct-lead"><span class="z">你管生产，冷的事交给我们。</span><span class="e">You run the line. Leave the cooling to us.</span></p>
         <a class="btn btn-wa ct-go" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">发第一条 WhatsApp</span><span class="e">Send the first WhatsApp</span></a>
         <ul class="ct-list">
           <li><span class="ct-ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><div class="ct-label"><span class="z">电话</span><span class="e">Phone</span></div><div class="ct-val"><a data-call data-num="call"></a></div></div></li>
@@ -1283,7 +1285,7 @@ if ('IntersectionObserver' in window && !reduced) {
 /* 滑到时淡入：标题先出来，下面的小字晚一点点 */
 if ('IntersectionObserver' in window && !reduced) {
   const titles = $$('.tr-title, #types .sec-title, #contact .sec-title');
-  const texts = $$('.clients-cap, #types .sec-desc, .ct-lead, #types .eyebrow, #contact .eyebrow, .vow-cap');
+  const texts = $$('.clients-cap, .tr-sub, #types .sec-desc, .ct-lead, #types .eyebrow, #contact .eyebrow, .vow-cap');
   titles.forEach((el) => el.classList.add('rise'));
   texts.forEach((el) => { el.classList.add('rise'); if (!el.classList.contains('eyebrow')) el.style.setProperty('--rd', '.15s'); });
   const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
