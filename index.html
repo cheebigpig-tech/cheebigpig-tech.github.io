@@ -456,9 +456,15 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .bigmark{position:relative;margin-top:56px;-webkit-user-select:none;user-select:none}
 .kah-big{display:flex;justify-content:center;margin:0 0 -.24em;font-size:clamp(130px,31vw,400px);font-weight:900;line-height:.9;letter-spacing:-.03em;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 92%);mask-image:linear-gradient(180deg,#000 35%,transparent 92%)}
 /* 跟上一版一样淡淡的大字，只是颜色换成 logo 的：上面青蓝、下面金黄 */
-.kah-big span{color:transparent;background:linear-gradient(180deg,#2BB4CC 10%,#4B8FB0 45%,#E2C24E 85%);-webkit-background-clip:text;background-clip:text;opacity:.16;cursor:default;transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.kah-big span{position:relative;color:transparent;background:repeating-linear-gradient(180deg,rgba(12,68,124,0) 0 .085em,#0C447C .085em .112em),linear-gradient(180deg,#2BB4CC 10%,#4B8FB0 45%,#E2C24E 85%);-webkit-background-clip:text;background-clip:text;opacity:.16;cursor:default;transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .kah-big span:hover,.kah-big span.cool{opacity:.5;filter:drop-shadow(0 0 30px rgba(127,224,255,.45));transform:translateY(-.04em);transition-duration:.6s}
 @media(prefers-reduced-motion:reduce){.kah-big span{transition:none}}
+/* 冷气元素：字母切成一条条出风口叶片（上面那层横纹）；字母上方一条细细的冷气出风口，偶尔飘下一片小雪花；摸一下字母，那个字母吹出一小阵雪花 */
+.bigmark .vent{position:absolute;left:50%;top:-18px;width:min(46%,420px);height:10px;transform:translateX(-50%);border-radius:6px 6px 3px 3px;border:1px solid rgba(255,255,255,.18);border-top-color:rgba(255,255,255,.28);background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.02));pointer-events:none}
+.bigmark .vent::after{content:"";position:absolute;left:10%;right:10%;bottom:2px;height:2px;border-radius:2px;background:rgba(127,224,255,.35);box-shadow:0 0 10px rgba(127,224,255,.5)}
+.flake{position:absolute;z-index:2;top:0;left:0;color:#BFEFFF;font-size:var(--fs,14px);line-height:1;pointer-events:none;opacity:0;text-shadow:0 0 8px rgba(127,224,255,.7);animation:flake var(--dur,3.2s) ease-in forwards}
+@keyframes flake{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.9}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,140px)) rotate(var(--rot,120deg))}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
 
 /* ---------- 电脑：右下角 WhatsApp；手机：底部 WhatsApp ---------- */
 .fab{position:fixed;z-index:44;right:22px;bottom:22px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(31,168,85,.35);transition:transform .2s}
@@ -668,6 +674,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   </div>
   <!-- 页尾彩蛋：大字 KAH，摸一下字母会变凉 -->
   <div class="bigmark">
+    <span class="vent" aria-hidden="true"></span>
     <p class="kah-big" id="kah-big" aria-hidden="true"><span>K</span><span>A</span><span>H</span></p>
   </div>
 </section>
@@ -1297,6 +1304,27 @@ if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add(
   $$('#kah-big span').forEach((s) => s.addEventListener('click', () => {
     s.classList.add('cool'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('cool'), 2600);
   }));
+  /* 雪花：从出风口偶尔飘下一片；摸一下字母，那个字母吹出 6 片 */
+  const mark = $('.bigmark'); if (!mark || reduced) return;
+  const flake = (x, y, n) => {
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement('i'); f.className = 'flake'; f.textContent = '❄';
+      f.style.left = (x + rand(-30, 30)) + 'px'; f.style.top = (y + rand(-10, 10)) + 'px';
+      f.style.setProperty('--fs', rand(10, 18).toFixed(0) + 'px');
+      f.style.setProperty('--dx', rand(-40, 40).toFixed(0) + 'px');
+      f.style.setProperty('--dy', rand(90, 170).toFixed(0) + 'px');
+      f.style.setProperty('--rot', rand(-160, 160).toFixed(0) + 'deg');
+      f.style.setProperty('--dur', rand(2.4, 3.6).toFixed(2) + 's');
+      f.style.animationDelay = (i * 0.12).toFixed(2) + 's';
+      f.addEventListener('animationend', () => f.remove());
+      mark.appendChild(f);
+    }
+  };
+  const burst = (s) => { const m = mark.getBoundingClientRect(), r = s.getBoundingClientRect(); flake(r.left - m.left + r.width / 2, r.top - m.top + r.height * 0.3, 6); };
+  $$('#kah-big span').forEach((s) => { s.addEventListener('mouseenter', () => burst(s)); s.addEventListener('click', () => burst(s)); });
+  let seen = false;
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(mark);
+  setInterval(() => { if (seen && !document.hidden) { const v = $('.vent', mark).getBoundingClientRect(), m = mark.getBoundingClientRect(); flake(v.left - m.left + rand(0, v.width), v.bottom - m.top, 1); } }, 4000);
 })();
 applyLang(lang(), false);
 if (reduced) { autoStarted = true; setPower(true); scheduleHint(); }
