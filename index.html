@@ -454,6 +454,9 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 /* 上一区的浅蓝慢慢沉成深蓝，不是一刀切 */
 .contact::before{content:"";position:absolute;left:0;right:0;top:0;height:220px;z-index:1;pointer-events:none;background:linear-gradient(180deg,#E4EFF9 0%,rgba(150,185,220,.75) 30%,rgba(12,68,124,0) 100%)}
 .ct-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+/* 点选单「联系我们」：跳过上面那段渐变，直接停在标题，电话、WhatsApp、Email、地址一屏看完 */
+.contact{scroll-margin-top:-130px}
+@media(min-width:900px){.contact{scroll-margin-top:-160px}}
 /* 设备区 → 联系区：用一段很长、两头放慢的渐变从浅蓝过到深蓝，创始人照片也从上面慢慢浮出来，不会有一条线 */
 .contact{background:linear-gradient(180deg,#E4EFF9 0,#DEEAF6 30px,#CBDDEF 70px,#A9C5E2 110px,#7DA5CF 150px,#4E80B6 190px,#2A5F97 230px,#164C84 270px,var(--title) 310px)}
 .contact::before{display:none}
