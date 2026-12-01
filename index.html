@@ -464,11 +464,10 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .kah-big{display:flex;justify-content:center;margin:0 0 -.24em;font-size:clamp(130px,31vw,400px);font-weight:900;line-height:.9;letter-spacing:-.03em;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 92%);mask-image:linear-gradient(180deg,#000 35%,transparent 92%)}
 /* 跟上一版一样淡淡的大字，只是颜色换成 logo 的：上面青蓝、下面金黄 */
 .kah-big span{position:relative;color:transparent;background:linear-gradient(180deg,#2BB4CC 10%,#4B8FB0 45%,#E2C24E 85%);-webkit-background-clip:text;background-clip:text;opacity:.16;cursor:default;transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.kah-big span:hover,.kah-big span.cool{opacity:.5;filter:drop-shadow(0 0 30px rgba(127,224,255,.45));transform:translateY(-.04em);transition-duration:.6s}
+.kah-big span:hover,.kah-big span.cool{opacity:.34;transition-duration:.9s}
 @media(prefers-reduced-motion:reduce){.kah-big span{transition:none}}
-/* 冷气粒子：字母上面盖一层画布，鼠标经过时吹出冰晶、霜点、闪光；字母里跟着鼠标亮起一团冰白的光 */
+/* 冷气粒子：字母上面盖一层画布；鼠标停在字母上，每 0.7 秒在字母里随机一处冒出一小撮淡淡的霜 */
 .frost-fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.kah-big span:hover{background-image:radial-gradient(circle at var(--gx,50%) var(--gy,40%),rgba(230,252,255,.95) 0,rgba(180,240,255,.5) 12%,rgba(180,240,255,0) 30%),linear-gradient(180deg,#2BB4CC 10%,#4B8FB0 45%,#E2C24E 85%);opacity:.62}
 
 /* ---------- 电脑：右下角 WhatsApp；手机：底部 WhatsApp ---------- */
 .fab{position:fixed;z-index:44;right:22px;bottom:22px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(31,168,85,.35);transition:transform .2s}
@@ -1297,8 +1296,8 @@ if ('IntersectionObserver' in window && !reduced) {
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.2).toFixed(2) + 's'));
 if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add('calm');
-/* 页尾大字 KAH 的冷气粒子：鼠标在字母上移动，指尖一路吹出冰晶、霜点和亮光，带着鼠标的方向飘散、慢慢落下、一闪一闪地消失；
-   字母本身跟着鼠标出现一团冰白的光。手机上点一下，从点的位置爆出一大团。只在有粒子时才跑动画，平时完全不耗电 */
+/* 页尾大字 KAH 的冷气粒子：鼠标停在某个字母上，每 0.7 秒在那个字母的笔画里随机一处冒出一小撮淡淡的霜，慢慢飘开消失；
+   手机上点一下字母冒一小撮。只在有粒子时才跑动画，平时完全不耗电 */
 (() => {
   const big = $('#kah-big'), mark = $('.bigmark'); if (!big || !mark) return;
   const spans = $$('span', big);
@@ -1312,14 +1311,14 @@ if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add(
   let W = 0, H = 0, dpr = 1;
   const size = () => { const r = mark.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); window.addEventListener('resize', size);
-  const P = []; let raf = 0, last = 0, px = 0, py = 0, pvx = 0, pvy = 0;
-  // 三种粒子：flake 六角冰晶、dot 发光霜点、spark 十字闪光
+  const P = []; let raf = 0, last = 0;
+  // 两种粒子：flake 六角小冰晶、dot 淡淡的霜点
   const add = (x, y, vx, vy, kind) => {
-    if (P.length > 420) P.shift();
-    const k = kind || (Math.random() < 0.34 ? 'flake' : Math.random() < 0.8 ? 'dot' : 'spark');
+    if (P.length > 120) P.shift();
+    const k = kind || 'dot';
     P.push({ x, y, k,
-      vx: vx + rand(-0.9, 0.9), vy: vy + rand(-1.1, 0.4),
-      r: k === 'flake' ? rand(3.5, 8) : k === 'dot' ? rand(0.8, 2.4) : rand(3, 6),
+      vx: vx + rand(-0.2, 0.2), vy: vy + rand(-0.2, 0.1),
+      r: k === 'flake' ? rand(3, 5) : k === 'dot' ? rand(0.8, 2) : rand(3, 6),
       a: 0, life: 0, max: k === 'spark' ? rand(0.5, 0.9) : rand(1.6, 3.2),
       rot: rand(0, Math.PI), vr: rand(-2, 2), tw: rand(0, 6.28), hue: rand(185, 200) });
   };
@@ -1344,11 +1343,11 @@ if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add(
     for (let i = P.length - 1; i >= 0; i--) {
       const p = P[i];
       p.life += dt; if (p.life >= p.max) { P.splice(i, 1); continue; }
-      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.035; // 慢慢往下飘
-      p.vx += Math.sin((now / 700) + p.tw) * 0.012; // 一点点风
-      p.x += p.vx; p.y += p.vy; p.rot += p.vr * dt;
-      const t = p.life / p.max, fade = t < 0.12 ? t / 0.12 : 1 - Math.pow((t - 0.12) / 0.88, 1.6);
-      const al = Math.max(0, fade) * (0.75 + 0.25 * Math.sin(now / 90 + p.tw));
+      p.vx *= 0.98; p.vy = p.vy * 0.98 + 0.008; // 慢慢飘开、轻轻往下
+      p.vx += Math.sin((now / 900) + p.tw) * 0.006; // 一点点风
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr * dt * 0.4;
+      const t = p.life / p.max, fade = t < 0.25 ? t / 0.25 : 1 - Math.pow((t - 0.25) / 0.75, 1.4);
+      const al = Math.max(0, fade) * 0.5; // 淡淡的，不闪
       if (p.k === 'flake') flake(p, al);
       else if (p.k === 'dot') {
         const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
@@ -1364,23 +1363,34 @@ if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add(
     raf = P.length ? requestAnimationFrame(tick) : 0; if (!raf) last = 0;
   };
   const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  const local = (e) => { const r = mark.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  // 鼠标移动：一路吹出粒子，速度越快吹得越多；字母里跟着鼠标出现冰白的光
-  big.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    const [x, y] = local(e);
-    pvx = (x - px) * 0.12; pvy = (y - py) * 0.12;
-    const n = Math.min(6, 1 + Math.floor(Math.hypot(x - px, y - py) / 8));
-    for (let i = 0; i < n; i++) add(x + rand(-6, 6), y + rand(-6, 6), pvx, pvy);
-    px = x; py = y; run();
-    const s = e.target.closest('span'); if (s) { const b = s.getBoundingClientRect(); s.style.setProperty('--gx', ((e.clientX - b.left) / b.width * 100).toFixed(1) + '%'); s.style.setProperty('--gy', ((e.clientY - b.top) / b.height * 100).toFixed(1) + '%'); }
-  });
-  big.addEventListener('pointerenter', (e) => { const [x, y] = local(e); px = x; py = y; for (let i = 0; i < 18; i++) add(x, y, rand(-1.5, 1.5), rand(-2, 0.5)); run(); });
-  // 点一下（手机）：从点的位置爆开一大团
-  big.addEventListener('pointerdown', (e) => {
-    const [x, y] = local(e);
-    for (let i = 0; i < 46; i++) { const a = rand(0, 6.283), v = rand(0.8, 3.6); add(x, y, Math.cos(a) * v, Math.sin(a) * v - 0.8); }
+  // 在字母笔画里随机挑一个点：用一张小画布画出同样的字，只取有笔画的位置
+  const spot = (s) => {
+    const b = s.getBoundingClientRect(), m = mark.getBoundingClientRect();
+    if (!s._mask || s._mw !== Math.round(b.width) || s._mh !== Math.round(b.height)) {
+      const c = document.createElement('canvas'), w = Math.round(b.width), h = Math.round(b.height);
+      c.width = w; c.height = h; const x = c.getContext('2d'), cs = getComputedStyle(s);
+      x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText(s.textContent, w / 2, h / 2);
+      const d = x.getImageData(0, 0, w, h).data, pts = [];
+      for (let yy = 2; yy < h; yy += 4) for (let xx = 2; xx < w; xx += 4) if (d[(yy * w + xx) * 4 + 3] > 200) pts.push([xx, yy]);
+      s._mask = pts; s._mw = w; s._mh = h;
+    }
+    const p = s._mask.length ? s._mask[Math.floor(Math.random() * s._mask.length)] : [b.width / 2, b.height / 2];
+    return [b.left - m.left + p[0], b.top - m.top + p[1]];
+  };
+  // 一小撮淡淡的霜：几颗霜点、偶尔一片小冰晶，慢慢飘开
+  const puff = (s) => {
+    const [x, y] = spot(s), n = 4 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < n; i++) add(x + rand(-8, 8), y + rand(-8, 8), rand(-0.25, 0.25), rand(-0.35, 0.1), i === 0 && Math.random() < 0.5 ? 'flake' : 'dot');
     run();
+  };
+  spans.forEach((s) => {
+    s.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearInterval(s._pi); puff(s); s._pi = setInterval(() => puff(s), 700);
+    });
+    s.addEventListener('pointerleave', () => clearInterval(s._pi));
+    s.addEventListener('click', () => puff(s)); // 手机上点一下：冒一小撮
   });
 })();
 applyLang(lang(), false);
