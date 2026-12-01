@@ -462,7 +462,21 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .ct-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 150px,rgba(0,0,0,.35) 260px,#000 420px);mask-image:linear-gradient(180deg,transparent 0,transparent 150px,rgba(0,0,0,.35) 260px,#000 420px)}
 .ct-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.55}
 .ct-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,68,124,.82) 0%,rgba(12,68,124,.9) 45%,var(--title) 100%)}
-@media(min-width:900px){.ct-bg img{object-position:75% 20%}.ct-bg::after{background:linear-gradient(to bottom,transparent 55%,var(--title) 100%),linear-gradient(90deg,var(--title) 0%,rgba(12,68,124,.92) 40%,rgba(12,68,124,.55) 75%,rgba(12,68,124,.7) 100%)}}
+/* 手机：联系资料和大字 KAH 中间留出一段空间，照片只出现在那里，衣服上的 KAH 不被字挡住；上下淡进深蓝 */
+@media(max-width:899px){
+  .contact .bigmark{margin-top:230px}
+  .ct-bg{top:auto;bottom:0;height:520px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 68%,transparent 100%)}
+  .ct-bg img{object-position:50% 50%;opacity:.75}
+  .ct-bg::after{background:linear-gradient(180deg,rgba(12,68,124,.55),rgba(12,68,124,.4) 50%,rgba(12,68,124,.7))}
+}
+/* 电脑：照片只放在右边空白处（字在左、照片在右），衣服上的 KAH 不再被联系资料挡住；往左慢慢淡进深蓝 */
+@media(min-width:900px){
+  .ct-bg{left:auto;right:0;width:min(56%,820px);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 150px,rgba(0,0,0,.35) 260px,#000 420px),linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 22%,#000 45%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,transparent 0,transparent 150px,rgba(0,0,0,.35) 260px,#000 420px),linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 22%,#000 45%);mask-composite:intersect}
+  .ct-bg img{object-position:50% 30%;opacity:.7}
+  .ct-bg::after{background:linear-gradient(to bottom,transparent 50%,var(--title) 100%),linear-gradient(90deg,rgba(12,68,124,.55),rgba(12,68,124,.35))}
+}
 .contact .eyebrow{color:#9CC8F0}
 .contact .eyebrow::before{background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.08));border-color:rgba(255,255,255,.45);box-shadow:inset 0 -2.5px 0 rgba(255,255,255,.18)}
 .contact .eyebrow::after{background:#7FE0FF}
