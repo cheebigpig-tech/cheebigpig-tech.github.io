@@ -276,6 +276,13 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:760px){.vow-list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.vow-list li{padding:0 16px;border-left:0}.vow-list li:nth-child(even){border-left:0}.vow-list li:not(:nth-child(3n+1)){border-left:1px solid #D5E3F0}}
 /* 上面的问句压小、用暖色，像一句开场白；整区唯一的大字留给中间「这一天，可以不用这样过」 */
 .tr-title{margin:0;text-align:center;color:#9A3412;font-size:clamp(26px,6vw,38px);font-weight:900;line-height:1.3;letter-spacing:.03em}
+/* 标题冲击：小字「厂里的冷气」+ 大字「又出状况了」（热色渐层字）。滑到时像机器故障一样猛抖一下、热光扫过一次；鼠标移上去 / 点一下再抖一次 */
+.tr-title .l1{display:block;font-size:.6em;font-weight:700;letter-spacing:.14em;opacity:.72}
+.tr-title .l2{display:inline-block;font-size:1.35em;line-height:1.15;letter-spacing:.04em;background:linear-gradient(90deg,#B45309 0%,#EA580C 30%,#DC2626 55%,#EA580C 75%,#B45309 100%);background-size:220% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(234,88,12,.18))}
+.tr-title.in .l2{animation:trJolt .55s cubic-bezier(.36,.07,.19,.97) 1s both,trHeat 1.8s ease-out 1s both}
+.tr-title.in:hover .l2,.tr-title.in .l2.again{animation:trJolt .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes trJolt{10%,90%{transform:translate(-1px,0) rotate(-.4deg)}20%,80%{transform:translate(3px,-1px) rotate(.6deg)}30%,50%,70%{transform:translate(-6px,1px) rotate(-.9deg)}40%,60%{transform:translate(6px,-1px) rotate(.9deg)}}
+@keyframes trHeat{0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(234,88,12,0))}30%{filter:drop-shadow(0 0 16px rgba(234,88,12,.6))}100%{background-position:0 0;filter:drop-shadow(0 2px 6px rgba(234,88,12,.18))}}
 @media(min-width:760px){.tr-title br{display:none}}
 
 .orbit{position:relative;display:grid;gap:14px;margin-top:34px;
@@ -601,7 +608,7 @@ html[lang=en] .eyebrow{text-transform:uppercase}
      正中间是 KAH 冷静的回复「这一天，可以不用这样过」。问题都是用户确认亲眼见过的；不写数字 -->
 <section class="sec trouble" id="trouble">
   <div class="wrap">
-    <h2 class="tr-title"><span class="z">冷气停一天，<br>工厂亏一天。</span><span class="e">One day without aircond,<br>one day lost.</span></h2>
+    <h2 class="tr-title"><span class="z"><span class="l1">厂里的冷气</span><span class="l2">又出状况了</span></span><span class="e"><span class="l1">Factory aircond</span><span class="l2">acting up again</span></span></h2>
     <!-- 每条烦恼下面藏着 KAH 的回答（用户亲口说的 4 个不同：Alkaline 药水、新加坡 CIDB、保修、每次都记录），鼠标移上去 / 点一下才浮出来 -->
     <div class="orbit">
       <div class="msg w1" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>09:12</time></p>
@@ -1294,6 +1301,8 @@ if ('IntersectionObserver' in window && !reduced) {
   const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   [...titles, ...texts].forEach((el) => dio.observe(el));
 }
+/* 问题区标题：手机点一下「又出状况了」，再抖一次 */
+$$('.tr-title .l2').forEach((s) => s.addEventListener('click', () => { s.classList.remove('again'); void s.offsetWidth; s.classList.add('again'); }));
 /* 「你看不到的地方」6 点：滑到时一个接一个浮上来 */
 if ('IntersectionObserver' in window && !reduced) {
   const vs = $$('.vow-list li');
