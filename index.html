@@ -14,13 +14,13 @@ const CONFIG = {
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KAH 冷气 · 森美兰工厂冷气安装、维修与保养</title>
-<meta name="description" content="KAH Air-cond &amp; Refrigerator Service：2001 年起在森美兰为工厂做冷气、冷水机、冷却塔的安装、维修与定期保养。Factory aircond, chiller &amp; cooling tower installation, repair and maintenance in Seremban since 2001.">
+<meta name="description" content="KAH Air-cond &amp; Refrigerator Service：自 2001 年起在森美兰承接工厂冷气、冷水机及冷却塔的安装、维修与定期保养。Factory aircond, chiller &amp; cooling tower installation, repair and maintenance in Seremban since 2001.">
 <meta name="theme-color" content="#F6FAFE">
 <!-- 分享预览：在 WhatsApp / Facebook 分享网址时显示的标题、说明和图片（换域名时要改 og:url / og:image / canonical） -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KAH Air-cond &amp; Refrigerator Service">
 <meta property="og:title" content="KAH 冷气 · 森美兰工厂冷气安装、维修与保养">
-<meta property="og:description" content="2001 年起，工厂冷气、冷水机、冷却塔的安装、维修与定期保养。任何冷气免费检查，没有隐藏费用。WhatsApp 012-6352284">
+<meta property="og:description" content="自 2001 年起承接工厂冷气、冷水机及冷却塔的安装、维修与定期保养。任何冷气都可以免费检查，没有隐藏费用。WhatsApp 012-6352284">
 <meta property="og:locale" content="zh_MY">
 <meta property="og:url" content="https://cheebigpig-tech.github.io/">
 <meta property="og:image" content="https://cheebigpig-tech.github.io/images/og.jpg">
@@ -95,7 +95,7 @@ img{max-width:100%}
 /* ---------- 首页 ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hot-bg)}
 /* 首页底部慢慢淡成一个中间色，下一区从同一个颜色开始，看不出分界 */
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(251,247,242,0),#FBF7F2)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(251,247,242,0),rgba(251,247,242,.55) 55%,#FBF7F2)}
 .fx{position:absolute;inset:0;z-index:0;--rx:1px;--ry:1px;--cx:50%;--cy:20%}
 .fx>div{position:absolute;inset:0}
 .bg-hot{background:
@@ -180,6 +180,20 @@ html[lang=en] .hero-title{font-size:36px;letter-spacing:-.01em}
 /* 点冷气本身（位置来自 Blender 算出的机身范围） */
 .ac-hit{position:absolute;left:43.2%;top:31.3%;width:32.3%;height:20.9%;border:0;border-radius:12px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ac-hit:focus-visible{outline-offset:2px}
+/* 提示：不用文字、不发光。像手机教学那样，一个「手指点一下」的圆点出现在冷气上，冷气跟着开；
+   等房间凉下来再示范一次「点一下关、再点一下开」，客户自然知道冷气可以点。客户自己点过就不再示范 */
+.ghost-tap{position:absolute;left:58.5%;top:42%;width:48px;height:48px;margin:-24px 0 0 -24px;pointer-events:none;opacity:0}
+.ghost-tap::before{content:"";position:absolute;inset:12px;border-radius:50%;background:rgba(12,68,124,.32);border:2px solid rgba(255,255,255,.95);box-shadow:0 3px 12px rgba(12,68,124,.3)}
+.ghost-tap::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.95);opacity:0}
+.ghost-tap.go{animation:gTap 1.2s ease-out}
+.ghost-tap.go::after{animation:gRing 1.2s ease-out}
+/* 点两下（相隔 0.5 秒），每一下都有一圈小波纹 */
+.ghost-tap.go2{animation:gTap2 1.7s ease-out}
+.ghost-tap.go2::after{animation:gRing2 1.7s ease-out}
+@keyframes gTap2{0%{opacity:0;transform:scale(1.35)}14%{opacity:1;transform:scale(1)}20%{transform:scale(.82)}28%{transform:scale(1)}44%{transform:scale(1)}50%{transform:scale(.82)}58%{transform:scale(1)}82%{opacity:1}100%{opacity:0}}
+@keyframes gRing2{0%,18%{opacity:0;transform:scale(.5)}22%{opacity:.9;transform:scale(.6)}42%{opacity:0;transform:scale(1.7)}48%{opacity:0;transform:scale(.5)}52%{opacity:.9;transform:scale(.6)}78%{opacity:0;transform:scale(1.9)}100%{opacity:0}}
+@keyframes gTap{0%{opacity:0;transform:scale(1.35)}22%{opacity:1;transform:scale(1)}34%{transform:scale(.82)}50%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+@keyframes gRing{0%,30%{opacity:0;transform:scale(.5)}36%{opacity:.9}100%{opacity:0;transform:scale(1.9)}}
 /* 冷气屏幕：网页叠上去的数字，用 matrix3d 贴合屏幕的斜度 */
 .books{opacity:0;transition:opacity .4s}
 .books.ready{opacity:1}
@@ -235,10 +249,49 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 
 /* ---------- 冷气出状况：四周热（一条条在催的消息），中间凉（KAH 的回复） ---------- */
 .trouble{position:relative;overflow:hidden;background:
-  linear-gradient(180deg,#FBF7F2 0,rgba(251,247,242,0) 240px),
+  linear-gradient(180deg,#FBF7F2 0,rgba(251,247,242,.6) 140px,rgba(251,247,242,0) 380px),
   linear-gradient(0deg,#F6FAFE 0,rgba(246,250,254,0) 240px),
   radial-gradient(ellipse 55% 50% at 50% 58%,#EAF4FD 0%,#F7F9FC 42%,#FFE9D6 78%,#FFD9BF 100%)}
-.tr-title{margin:0;text-align:center;color:var(--title);font-size:clamp(32px,8vw,56px);font-weight:800;line-height:1.2;letter-spacing:-.01em}
+/* ---------- ③ 你看不到的地方（6 点）：自己一区，但不另起大标题，像问题区那句「可以不用这样过」的下一口气。
+   用回原本的样子：一行细线小标题 + 6 点置中，手机 2 个一排、电脑 3 个一排；浅色、不做卡片 ---------- */
+.why-sec{position:relative;padding:56px 0 80px;background:linear-gradient(180deg,#F6FAFE 0%,#FFFFFF 50%,#F6FAFE 100%)}
+@media(min-width:900px){.why-sec{padding:80px 0 120px}}
+.vow{max-width:1000px;margin:0 auto}
+.vow-cap{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--primary);text-align:center}
+.vow-cap::before,.vow-cap::after{content:"";width:min(60px,10vw);height:1px;background:linear-gradient(90deg,rgba(24,95,165,0),rgba(24,95,165,.45))}
+.vow-cap::after{transform:scaleX(-1)}
+.vow-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+.vow-list li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 14px;text-align:center}
+.vow-list li:nth-child(even){border-left:1px solid #D5E3F0}
+.vow-ico{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #D5E3F0;box-shadow:0 4px 12px rgba(12,68,124,.07);color:var(--cold)}
+.vow-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vow-list b{margin-top:4px;font-size:15.5px;font-weight:800;color:var(--title)}
+.vow-txt{font-size:13.5px;line-height:1.7;color:var(--muted);max-width:21em}
+.vow-txt b{margin:0;font-size:inherit;color:var(--title)}
+/* 留白加大，不挤：上下两排拉开、每点内部字距松一点 */
+.vow-list{margin-top:34px;row-gap:44px}
+.vow-list li{gap:9px;padding:0 16px}
+/* 手机：一栏，一句一行不会被挤断；每点之间一条淡线 */
+@media(max-width:759px){.vow-list{grid-template-columns:minmax(0,1fr);row-gap:0}.vow-list li,.vow-list li:nth-child(even){border-left:0;padding:30px 8px}.vow-list li+li{border-top:1px solid #DCE8F3}.vow-list li:first-child{padding-top:4px}}
+.vow-list b{margin-top:6px}
+.vow-txt{line-height:1.9}
+@media(min-width:760px){.vow-list{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;row-gap:64px}.vow-list li{padding:0 28px;border-left:0}.vow-list li:nth-child(even){border-left:0}.vow-list li:not(:nth-child(3n+1)){border-left:1px solid #D5E3F0}}
+/* 上面的问句压小、用暖色，像一句开场白；整区唯一的大字留给中间「这一天，可以不用这样过」 */
+.tr-title{margin:0;text-align:center;color:#9A3412;font-size:clamp(26px,6vw,38px);font-weight:900;line-height:1.3;letter-spacing:.03em}
+/* 标题冲击：小字「厂里的冷气」+ 大字「又出状况了」（热色渐层字）。滑到时像机器故障一样猛抖一下、热光扫过一次；鼠标移上去 / 点一下再抖一次 */
+.tr-title .l1{display:block;font-size:.6em;font-weight:700;letter-spacing:.14em;opacity:.72}
+.tr-title .l2{display:inline-block;font-size:1.35em;line-height:1.15;letter-spacing:.04em;background:linear-gradient(90deg,#B45309 0%,#EA580C 30%,#DC2626 55%,#EA580C 75%,#B45309 100%);background-size:220% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(234,88,12,.18))}
+.tr-title.in .l2{animation:trJolt .55s cubic-bezier(.36,.07,.19,.97) 1s both,trHeat 1.8s ease-out 1s both}
+.tr-title.in:hover .l2,.tr-title.in .l2.again{animation:trJolt .55s cubic-bezier(.36,.07,.19,.97)}
+/* 中间「这一天，可以不用这样过」出来后（.trouble.calm）：标题退到后面——缩小、变淡、退色，问题「冷静下来」；整区只留中间那句当唯一重点 */
+.tr-title .l1,.tr-title .l2w{transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.4,0,.2,1),filter 1.2s ease}
+.tr-title .l2w{display:inline-block;transform-origin:50% 0}
+.trouble.calm .tr-title .l1{opacity:.3}
+.trouble.calm .tr-title .l2w{opacity:.38;transform:scale(.72);filter:saturate(.15)}
+@keyframes trJolt{10%,90%{transform:translate(-1px,0) rotate(-.4deg)}20%,80%{transform:translate(3px,-1px) rotate(.6deg)}30%,50%,70%{transform:translate(-6px,1px) rotate(-.9deg)}40%,60%{transform:translate(6px,-1px) rotate(.9deg)}}
+@keyframes trHeat{0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(234,88,12,0))}30%{filter:drop-shadow(0 0 16px rgba(234,88,12,.6))}100%{background-position:0 0;filter:drop-shadow(0 2px 6px rgba(234,88,12,.18))}}
+@media(min-width:760px){.tr-title br{display:none}}
+
 .orbit{position:relative;display:grid;gap:14px;margin-top:34px;
   grid-template-areas:"w1" "w2" "w3" "core" "w4" "w5" "w6"}
 .w1{grid-area:w1}.w2{grid-area:w2}.w3{grid-area:w3}.w4{grid-area:w4}.w5{grid-area:w5}.w6{grid-area:w6}
@@ -263,6 +316,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .trouble::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.5s ease;
   background:radial-gradient(ellipse 60% 55% at 50% 58%,#EAF4FD 0%,#F2F8FE 50%,#E6F1FB 100%)}
 .trouble.calm::after{opacity:1}
+/* 变凉的那层只铺在中间，上下边慢慢淡掉，跟首页和设备区接得自然，不会出现一条线 */
+.trouble::after{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 200px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 200px),transparent 100%)}
 .trouble>.wrap{position:relative;z-index:1}
 .trouble .msg{position:relative;transition:opacity .6s ease,border-color .9s ease var(--sd,0s),box-shadow .9s ease var(--sd,0s),background-color .9s ease var(--sd,0s)}
 .msg .say{transition:color .9s ease var(--sd,0s)}
@@ -274,10 +329,12 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .trouble.calm .msg.rv.in{animation:settle .9s cubic-bezier(.3,.7,.3,1) var(--sd,0s) both}
 @keyframes settle{from{opacity:1;transform:rotate(var(--r,0deg))}to{opacity:.72;transform:rotate(0deg) scale(.97)}}
 /* 中间那句：一阵冷风从左扫到右，字由暖变凉；之后像呼吸一样，慢慢亮、慢慢暗 */
-.core-big{position:relative;margin:0 0 12px;font-size:clamp(30px,7.4vw,44px);font-weight:800;line-height:1.3;color:var(--cold)}
+.core-big{position:relative;margin:0 0 12px;font-size:clamp(32px,8vw,52px);font-weight:800;line-height:1.3;color:var(--cold)}
 /* 呼吸光：字后面一层淡蓝光，只调透明度（不用滤镜，省力不卡） */
 .core-big::before{content:"";position:absolute;left:-8%;right:-8%;top:-20%;bottom:-20%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(56,189,248,.28),rgba(56,189,248,0));opacity:0;pointer-events:none}
-.trouble.calm .core-big::before{animation:breathe 4.2s ease-in-out 1.4s infinite}
+.trouble.calm .core-big::before{animation:glowOnce 2.4s ease-out 1.4s forwards}
+/* 只亮一次就停在淡淡发光的样子（不重复）；这一区只有中间的圆圈波纹会一直慢慢扩散 */
+@keyframes glowOnce{0%{opacity:0}60%{opacity:1}100%{opacity:.55}}
 .core-big>span{background:linear-gradient(100deg,#0C447C 0%,#0B6CC4 40%,#38BDF8 50%,#EA580C 60%,#C2410C 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 .trouble.calm .core-big>span{animation:breeze 1.4s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes breeze{to{background-position:0 0}}
@@ -309,29 +366,31 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .rise.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
 
-/* ---------- 冷气类型：按钮（模型）→ 点进去看真实照片 ---------- */
+/* ---------- 冷气类型：展示我们做的各种冷气 ---------- */
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
 @media(min-width:760px){.types{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
 .type{display:flex;flex-direction:column;padding:0;overflow:hidden;font:inherit;text-align:left;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 .type:hover{transform:translateY(-3px);border-color:#B6CDE3;box-shadow:0 14px 30px rgba(12,68,124,.1)}
-.type-img{position:relative;width:100%;aspect-ratio:5/4;background:radial-gradient(80% 70% at 50% 40%,#FFFFFF 0%,#EAF3FB 100%)}
-.type-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .35s}
+.type-img{position:relative;width:100%;aspect-ratio:5/4;overflow:hidden;background:#E9EEF3}
+.type-tag{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.88);font-size:11px;font-weight:600;line-height:1.5;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.type-tag small{font-size:9.5px;font-weight:500}
+.type-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .type:hover .type-img img{transform:scale(1.05)}
 .type-body{width:100%;padding:12px 14px 14px}
-.type-body{display:block}
+.type-body{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .type .tn{display:block;font-size:16px;font-weight:800;line-height:1.35;color:var(--title)}
 .type .tu{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
 .type .more{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--primary)}
 .type .more.none{color:#8A97A5;font-weight:500}
 .type .more .i{width:15px;height:15px}
-/* 冷气类型：弧形焦点画廊。背景用浅色，中间一束柔和的光照着正中那台 */
+/* 冷气类型：弧形展示框。背景用浅色，中间一束柔和的光照着正中那台 */
 .types-sec{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-alt) 55%,#E4EFF9 100%)}
 .types-sec::before{content:"";position:absolute;z-index:-1;left:50%;top:38%;width:min(900px,140vw);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
 .arc{position:relative;margin-top:30px;height:400px;perspective:1300px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .arc::after{content:"";position:absolute;z-index:0;left:50%;bottom:6px;width:min(520px,80%);height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(12,68,124,.16),rgba(12,68,124,0));pointer-events:none}
 .arc .type{position:absolute;left:50%;top:0;width:var(--cw,260px);margin-left:calc(var(--cw,260px) / -2);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.22,.8,.24,1),opacity .45s,box-shadow .35s,border-color .35s;will-change:transform,opacity}
 .arc .type:hover{transform:none}
-.arc .type.on{border-color:#A9C8E6;box-shadow:0 24px 50px rgba(12,68,124,.18),0 0 0 4px rgba(24,95,165,.08)}
+.arc .type.on{cursor:default;border-color:#A9C8E6;box-shadow:0 24px 50px rgba(12,68,124,.18),0 0 0 4px rgba(24,95,165,.08)}
 .arc .type:not(.on) .more{visibility:hidden}
 .arc .type:not(.on):hover{border-color:#B6CDE3}
 .arc .type.on .type-img img{transform:scale(1.04)}
@@ -345,40 +404,6 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .arc-dot[aria-current=true]{width:24px;background:var(--primary)}
 .arc-tip{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.arc .type,.arc .type .type-img img{transition:none}}
-/* 相册：手机从底部弹出，电脑居中 */
-.sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
-.sheet-bg{position:absolute;inset:0;background:rgba(12,40,70,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}
-.sheet.show .sheet-bg{opacity:1}
-.sheet-card{position:relative;width:100%;max-height:88vh;overflow:auto;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -10px 40px rgba(12,40,70,.2);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.sheet.show .sheet-card{transform:none}
-@media(min-width:760px){
-  .sheet{align-items:center;padding:24px}
-  .sheet-card{max-width:820px;border-radius:22px;padding:28px;transform:translateY(24px) scale(.97);opacity:0;transition:transform .3s,opacity .3s}
-  .sheet.show .sheet-card{transform:none;opacity:1}
-}
-.sheet-head{display:flex;align-items:flex-start;gap:14px;padding-right:40px}
-.sheet-head img{width:84px;height:68px;object-fit:contain;flex:none;border-radius:12px;background:var(--bg-alt)}
-.sheet-head h2{font-size:22px;line-height:1.3;color:var(--title)}
-.sheet-head p{margin-top:2px;font-size:14px;color:var(--muted)}
-.sheet-x{position:absolute;right:14px;top:14px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
-.sheet-x .i{width:18px;height:18px;stroke-width:2.2}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
-@media(min-width:760px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
-.gallery figure{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:#E5ECF3}
-.gallery img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery figcaption{position:absolute;left:8px;bottom:8px;right:8px;padding:4px 9px;border-radius:999px;background:rgba(10,20,40,.62);color:#fff;font-size:12px;line-height:1.35;width:max-content;max-width:calc(100% - 16px)}
-.gallery .empty{display:grid;place-items:center;align-content:center;gap:6px;border:2px dashed #BED2E6;background:#F7FAFD;color:#8A97A5;font-size:13px;text-align:center}
-.gallery .empty .i{width:26px;height:26px;stroke-width:1.5}
-.gallery figure[role=button]{cursor:zoom-in}
-.gallery figure[role=button] img{transition:transform .3s}
-.gallery figure[role=button]:hover img{transform:scale(1.04)}
-/* 照片放大 */
-.zoom{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(8,16,30,.92);cursor:zoom-out}
-.zoom img{max-width:100%;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-.zoom p{color:#fff;font-size:15px;text-align:center}
-.zoom .sheet-x{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
-.sheet .btn{width:100%}
-@media(min-width:760px){.sheet .btn{width:auto}}
 
 /* ---------- 联系我们 ---------- */
 .contact{position:relative;overflow:hidden;isolation:isolate;padding:170px 0 0;background:var(--title);color:#fff}
@@ -386,9 +411,27 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 /* 上一区的浅蓝慢慢沉成深蓝，不是一刀切 */
 .contact::before{content:"";position:absolute;left:0;right:0;top:0;height:220px;z-index:1;pointer-events:none;background:linear-gradient(180deg,#E4EFF9 0%,rgba(150,185,220,.75) 30%,rgba(12,68,124,0) 100%)}
 .ct-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+/* 设备区 → 联系区：用一段很长、两头放慢的渐变从浅蓝过到深蓝，创始人照片也从上面慢慢浮出来，不会有一条线 */
+.contact{background:linear-gradient(180deg,#E4EFF9 0,#DEEAF6 30px,#CBDDEF 70px,#A9C5E2 110px,#7DA5CF 150px,#4E80B6 190px,#2A5F97 230px,#164C84 270px,var(--title) 310px)}
+.contact::before{display:none}
+.ct-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 150px,rgba(0,0,0,.35) 260px,#000 420px);mask-image:linear-gradient(180deg,transparent 0,transparent 150px,rgba(0,0,0,.35) 260px,#000 420px)}
 .ct-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.55}
 .ct-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,68,124,.82) 0%,rgba(12,68,124,.9) 45%,var(--title) 100%)}
-@media(min-width:900px){.ct-bg img{object-position:75% 20%}.ct-bg::after{background:linear-gradient(to bottom,transparent 55%,var(--title) 100%),linear-gradient(90deg,var(--title) 0%,rgba(12,68,124,.92) 40%,rgba(12,68,124,.55) 75%,rgba(12,68,124,.7) 100%)}}
+/* 手机：联系资料和大字 KAH 中间留出一段空间，照片只出现在那里，衣服上的 KAH 不被字挡住；上下淡进深蓝 */
+@media(max-width:899px){
+  .contact .bigmark{margin-top:230px}
+  .ct-bg{top:auto;bottom:0;height:520px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 68%,transparent 100%)}
+  .ct-bg img{object-position:50% 50%;opacity:.75}
+  .ct-bg::after{background:linear-gradient(180deg,rgba(12,68,124,.55),rgba(12,68,124,.4) 50%,rgba(12,68,124,.7))}
+}
+/* 电脑：照片只放在右边空白处（字在左、照片在右），衣服上的 KAH 不再被联系资料挡住；往左慢慢淡进深蓝 */
+@media(min-width:900px){
+  .ct-bg{left:auto;right:0;width:min(56%,820px);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 150px,rgba(0,0,0,.35) 260px,#000 420px),linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 22%,#000 45%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,transparent 0,transparent 150px,rgba(0,0,0,.35) 260px,#000 420px),linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 22%,#000 45%);mask-composite:intersect}
+  .ct-bg img{object-position:50% 30%;opacity:.7}
+  .ct-bg::after{background:linear-gradient(to bottom,transparent 50%,var(--title) 100%),linear-gradient(90deg,rgba(12,68,124,.55),rgba(12,68,124,.35))}
+}
 .contact .eyebrow{color:#9CC8F0}
 .contact .eyebrow::before{background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.08));border-color:rgba(255,255,255,.45);box-shadow:inset 0 -2.5px 0 rgba(255,255,255,.18)}
 .contact .eyebrow::after{background:#7FE0FF}
@@ -409,8 +452,13 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 .ct-val a:hover{border-bottom-color:#fff}
 .contact .btn-wa{width:100%}
 @media(min-width:760px){.contact .btn-wa{width:auto}}
-.foot{margin-top:56px;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.6)}
-.foot span{white-space:nowrap}
+/* 页尾：大字 KAH（摸一下字母会变凉） */
+.bigmark{position:relative;margin-top:56px;-webkit-user-select:none;user-select:none}
+.kah-big{display:flex;justify-content:center;margin:-.3em 0 -.24em;padding-top:.3em;font-size:clamp(130px,31vw,400px);font-weight:900;line-height:.9;letter-spacing:-.03em;-webkit-mask-image:linear-gradient(180deg,#000 51%,transparent 94%);mask-image:linear-gradient(180deg,#000 51%,transparent 94%)}
+/* 第 3 版：淡淡的白色大字，碰到字母会变冷蓝、微微浮起 */
+.kah-big span{color:rgba(255,255,255,.09);cursor:default;transition:color 1.4s ease,text-shadow 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.kah-big span:hover,.kah-big span.cool{color:rgba(150,225,255,.32);text-shadow:0 0 50px rgba(127,224,255,.5);transform:translateY(-.04em);transition-duration:.6s}
+@media(prefers-reduced-motion:reduce){.kah-big span{transition:none}}
 
 /* ---------- 电脑：右下角 WhatsApp；手机：底部 WhatsApp ---------- */
 .fab{position:fixed;z-index:44;right:22px;bottom:22px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(31,168,85,.35);transition:transform .2s}
@@ -455,10 +503,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/><path d="M10 3.5l2 2 2-2M10 20.5l2-2 2 2M18.35 6.05l-.72 2.7 2.7.72M20.33 14.53l-2.7.72.72 2.7M5.65 6.05l.72 2.7-2.7.72M3.67 14.53l2.7.72-.72 2.7"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
-  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5l1.6-5h14.8l1.6 5c0 1.4-1.2 2.4-2.6 2.4s-2.6-1-2.6-2.4c0 1.4-1.2 2.4-2.6 2.4S10 10.9 10 9.5c0 1.4-1.2 2.4-2.6 2.4S5 10.9 3 9.5z"/><path d="M9.5 20v-5h5v5"/></symbol>
   <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V6l8-3v18z"/><path d="M7 17h2M12 17h2M17 17h1"/></symbol>
@@ -497,16 +543,16 @@ html[lang=en] .eyebrow{text-transform:uppercase}
       <p class="badge" id="badge">
         <span class="badge-ico" aria-hidden="true"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i snow"><use href="#i-acwind"/></svg></span>
         <span class="badge-txt">
-          <span class="sr"><span class="z">森美兰四季都是夏天，厂房再热，也凉得下来。</span><span class="e">It's summer all year in Negeri Sembilan. However hot the plant, we'll cool it down.</span></span>
+          <span class="sr"><span class="z">森美兰四季都是夏天，厂房再热，也能凉下来。</span><span class="e">It's summer all year in Negeri Sembilan. However hot the plant, we'll cool it down.</span></span>
           <span class="bt bt-hot" aria-hidden="true"><span class="z">森美兰，四季都是夏天</span><span class="e">Summer all year in Negeri Sembilan</span></span>
-          <span class="bt bt-cool" aria-hidden="true"><span class="z">厂房再热，也凉得下来</span><span class="e">However hot the plant, we'll cool it</span></span>
+          <span class="bt bt-cool" aria-hidden="true"><span class="z">厂房再热，也能凉下来</span><span class="e">However hot the plant, we'll cool it</span></span>
         </span>
       </p>
       <h1 class="hero-title">
-        <span class="l1"><span class="z">工厂的冷气</span><span class="e">Your factory's aircond</span></span>
-        <span class="l2"><span class="z split">一刻都不能停</span><span class="e split">can't afford to stop</span></span>
+        <span class="l1"><span class="z">让每个角落</span><span class="e">Keep every corner</span></span>
+        <span class="l2"><span class="z split">凉得刚刚好</span><span class="e split">perfectly cool</span></span>
       </h1>
-      <p class="hero-lead"><span class="z">KAH 在森美兰做冷气，做了 <b data-years>25</b> 年。芙蓉、汝来、波德申，再远到淡边、瓜拉庇劳，厂房在哪里，师傅就到哪里。</span><span class="e">KAH has been doing aircond in Negeri Sembilan for <b data-years>25</b> years. Seremban, Nilai, Port Dickson, all the way out to Tampin and Kuala Pilah: wherever your plant is, we'll be there.</span></p>
+      <p class="hero-lead"><span class="z">KAH 在森美兰做冷气已经 <b data-years>25</b> 年。芙蓉、汝来、波德申，远至淡边、瓜拉庇劳，你的工厂在哪里，我们的师傅就到哪里。</span><span class="e">KAH has been doing aircond in Negeri Sembilan for <b data-years>25</b> years. Seremban, Nilai, Port Dickson, all the way out to Tampin and Kuala Pilah: wherever your plant is, we'll be there.</span></p>
       <div class="hero-cta"><a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a></div>
     </div>
 
@@ -518,7 +564,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
         <!-- 小细节：架上的书（书脊印着 PHYhome），进站 10 秒后像骨牌一样倒下。Blender 刚体模拟渲染的逐帧图 -->
         <div class="books" id="books" aria-hidden="true"><i class="bk-w"></i><i class="bk-c" id="books-cool"></i></div>
         <div class="ac-disp" id="ac-disp" aria-hidden="true"><span class="dg" id="disp-num">32</span><span class="led"></span></div>
-        <button class="ac-hit" id="ac" type="button" aria-pressed="false" data-aria-zh="冷气：点一下开关" data-aria-en="Aircond: tap to switch on or off"></button>
+        <button class="ac-hit" id="ac" type="button" aria-pressed="false" data-aria-zh="冷气：点一下开或关" data-aria-en="Aircond: tap to switch on or off"></button>
+        <span class="ghost-tap" id="ghost-tap" aria-hidden="true"></span>
       </div>
     </div>
   </div>
@@ -538,38 +585,60 @@ html[lang=en] .eyebrow{text-transform:uppercase}
      正中间是 KAH 冷静的回复「这一天，可以不用这样过」。问题都是用户确认亲眼见过的；不写数字 -->
 <section class="sec trouble" id="trouble">
   <div class="wrap">
-    <h2 class="tr-title"><span class="z">厂里的冷气，<br>又出状况了？</span><span class="e">Factory aircond<br>acting up again?</span></h2>
+    <h2 class="tr-title"><span class="z"><span class="l1">厂里的冷气</span><span class="l2w"><span class="l2">又出状况了</span></span></span><span class="e"><span class="l1">Factory aircond</span><span class="l2w"><span class="l2">acting up again</span></span></span></h2>
+    <!-- 每条烦恼下面藏着 KAH 的回答（用户亲口说的 4 个不同：Alkaline 药水、新加坡 CIDB、保修、每次都记录），鼠标移上去 / 点一下才浮出来 -->
     <div class="orbit">
       <div class="msg w1" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>09:12</time></p>
-        <p class="say"><span class="z">冷气又坏？？整条线都停了！</span><span class="e">Aircond's down AGAIN?? The whole line has stopped!</span></p></div></div>
+        <p class="say"><span class="z">冷气又坏了？？整条生产线都停了！</span><span class="e">Aircond's down AGAIN?? The whole line has stopped!</span></p></div>
+      </div>
       <div class="msg w2" style="--av:#B45309"><span class="av"><span class="z">主</span><span class="e">S</span></span><div><p class="who"><b><span class="z">生产主管</span><span class="e">Supervisor</span></b><time>10:05</time></p>
-        <p class="say"><span class="z">师傅到底几点到？订单赶不完了！</span><span class="e">When is the technician coming? We can't make the orders!</span></p></div></div>
+        <p class="say"><span class="z">师傅到底几点到？订单赶不完了！</span><span class="e">When is the technician coming? We can't make the orders!</span></p></div>
+      </div>
       <div class="msg w3" style="--av:#9A3412"><span class="av"><span class="z">工</span><span class="e">W</span></span><div><p class="who"><b><span class="z">员工</span><span class="e">Worker</span></b><time>13:40</time></p>
-        <p class="say"><span class="z">热到头都晕了，真的做不下去……</span><span class="e">It's so hot I'm dizzy. I really can't keep going…</span></p></div></div>
+        <p class="say"><span class="z">热到头都晕了，真的做不下去……</span><span class="e">It's so hot I'm dizzy. I really can't keep going…</span></p></div>
+      </div>
       <div class="core">
         <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
         <p class="core-big"><span class="z">这一天<br>可以不用这样过</span><span class="e">It doesn't have to<br>go like this</span></p>
-        <p class="core-sub"><span class="z">在下一次停工之前，让师傅先来看一看。</span><span class="e">Before the next breakdown, let us take a look.</span></p>
+        <p class="core-sub"><span class="z">先看一看，修不修由你决定。</span><span class="e">We'll take a look first. Whether to fix it is up to you.</span></p>
         <a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a>
         <small class="core-note"><span class="z">免费检查，没有隐藏费用</span><span class="e">Free check, no hidden charges</span></small>
       </div>
       <div class="msg w4" style="--av:#B91C1C"><span class="av">QC</span><div><p class="who"><b>QC</b><time>14:18</time></p>
-        <p class="say"><span class="z">这批又不合格，机器烫到不行。</span><span class="e">This batch failed again. The machines are boiling.</span></p></div></div>
+        <p class="say"><span class="z">这批又不合格，机器烫到不行。</span><span class="e">This batch failed again. The machines are boiling.</span></p></div>
+      </div>
       <div class="msg w5" style="--av:#A16207"><span class="av"><span class="z">财</span><span class="e">F</span></span><div><p class="who"><b><span class="z">财务</span><span class="e">Finance</span></b><time><span class="z">月底</span><span class="e">Month-end</span></time></p>
-        <p class="say"><span class="z">电费怎么又涨了？！谁来解释一下</span><span class="e">Why is the power bill up AGAIN?! Someone explain</span></p></div></div>
+        <p class="say"><span class="z">电费怎么又涨了？！谁来解释一下？</span><span class="e">Why is the power bill up AGAIN?! Someone explain</span></p></div>
+      </div>
       <div class="msg w6" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>17:30</time></p>
-        <p class="say"><span class="z">上次保养是什么时候？没人记得？</span><span class="e">When was it last serviced? Nobody remembers?</span></p></div></div>
+        <p class="say"><span class="z">上次保养是什么时候？没人记得？</span><span class="e">When was it last serviced? Nobody remembers?</span></p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ③ 设备：只留工厂会用到的 4 种（Blender 模型）→ 点进去是真实工程照片 -->
+<!-- ③ 你看不到的地方：接在问题区后面，回答「为什么这一天可以不用这样过」，再带到设备区。6 点都是用户亲口说的 -->
+<section class="sec why-sec" id="why">
+  <div class="wrap vow">
+    <h2 class="vow-cap"><span class="z">你看不到的地方，我们也照样做好</span><span class="e">Even where you can't see, we do it right</span></h2>
+    <ul class="vow-list">
+          <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b><span class="z">从 2001 年做到今天</span><span class="e">Since 2001</span></b><span class="vow-txt"><span class="z">想找做得久、不会突然不见的？<br>先看他做了几年<br>冷气会旧，我们不会走<br>从 2001 年做到今天，已经 <b data-years>25</b> 年</span><span class="e">Want someone who'll still be around?<br>Start with how long they've been at it<br>Airconds get old; we don't go anywhere<br>From 2001 to today: <b data-years>25</b> years</span></span></li>
+          <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 10.5a6 6 0 0 1-12 0C6 9.5 12 3 12 3z"/></svg></span><b><span class="z">Alkaline 药水</span><span class="e">Alkaline chemical</span></b><span class="vow-txt"><span class="z">怕冷气越洗越伤？<br>先看他用什么药水<br>我们用 Alkaline：洗得更干净，吹出来的风没有异味、空气更新鲜；不伤铝片和铜管，冷气也更耐用</span><span class="e">Worried each wash does harm?<br>Check what they wash it with<br>We use alkaline: a cleaner wash, no odour, fresher air; safe for fins and copper pipes, so your aircond lasts longer</span></span></li>
+          <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 2 3.2-.3.9 3.1 2.6 1.9-1.2 3 1.2 3-2.6 1.9-.9 3.1-3.2-.3L12 21l-2.6-2-3.2.3-.9-3.1-2.6-1.9 1.2-3-1.2-3 2.6-1.9.9-3.1 3.2.3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span><b><span class="z">新加坡 CIDB</span><span class="e">Singapore CIDB</span></b><span class="vow-txt"><span class="z">想把厂交给信得过的人？<br>先看他的资历<br>我们拿的是新加坡 CIDB，功夫也是在那边磨出来的</span><span class="e">Want someone you can trust with your plant?<br>Start with where they come from<br>Our CIDB is from Singapore, and that's where we sharpened our skills</span></span></li>
+          <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b><span class="z">连零件都保修</span><span class="e">Parts under warranty too</span></b><span class="vow-txt"><span class="z">想装完、修完都不用再担心？<br>先问有没有保修<br>我们做的每一种冷气都有保修，连里面大大小小的零件也保；有问题，我们就回来</span><span class="e">Want peace of mind after the job?<br>Start by asking about the warranty<br>Every type we handle has one, down to the big and small parts inside<br>If something's wrong, we come back</span></span></li>
+          <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.7h3.7"/><path d="M12 8.5V12l2.5 1.6"/></svg></span><b><span class="z">24 小时内回到现场</span><span class="e">Back on site within 24 hours</span></b><span class="vow-txt"><span class="z">怕做好了又出状况，找不到人？<br>先问他多久能回来<br>不用等，24 小时内我们就回到现场</span><span class="e">Worried no one shows up when something breaks after the job?<br>Ask how fast they come back<br>Don't wait<br>We're back within 24 hours</span></span></li>
+          <li><span class="vow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 3v18M12 8h3M12 12h3"/></svg></span><b><span class="z">每一次都有记录</span><span class="e">Every job on record</span></b><span class="vow-txt"><span class="z">想知道上次做了什么？<br>先看有没有记录<br>你不用记，我们帮你记，问一声就知道</span><span class="e">Want to know what was done last time?<br>Check for records<br>You don't have to remember; we do<br>Just ask</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ④ 设备：展示框，介绍我们做的各种冷气 -->
 <section class="sec types-sec" id="types">
   <div class="wrap">
     <p class="eyebrow"><span class="z">设备</span><span class="e">Equipment</span></p>
     <h2 class="sec-title"><span class="z">厂里的每一台，我们都熟</span><span class="e">We know every unit in your plant</span></h2>
     <p class="sec-desc"><span class="z">办公室墙上的、天花板里的、机房里的、屋顶上的，大大小小，我们都做。</span><span class="e">On the office wall, above the ceiling, in the plant room, up on the roof. Big or small, we handle them all.</span></p>
-    <div class="arc" id="types-grid" role="group" data-aria-zh="冷气类型画廊" data-aria-en="Aircond types gallery"></div>
+    <div class="arc" id="types-grid" role="group" data-aria-zh="我们做的冷气类型" data-aria-en="Aircond types we work on"></div>
     <div class="arc-ctrl">
       <button class="arc-btn" id="arc-prev" type="button" data-aria-zh="上一种" data-aria-en="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="arc-dots" id="arc-dots"></div>
@@ -587,8 +656,8 @@ html[lang=en] .eyebrow{text-transform:uppercase}
       <div>
         <p class="eyebrow"><span class="z">下一步</span><span class="e">Next step</span></p>
         <h2 class="sec-title"><span class="z">从一条 WhatsApp 开始</span><span class="e">It starts with one WhatsApp</span></h2>
-        <p class="ct-lead"><span class="z">说说厂里的情况，剩下的，交给我们。</span><span class="e">Tell us what's happening at your plant. Leave the rest to us.</span></p>
-        <a class="btn btn-wa ct-go" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">发第一条 WhatsApp</span><span class="e">Send the first WhatsApp</span></a>
+        <p class="ct-lead"><span class="z">你管生产，冷气交给我们</span><span class="e">You run the line. Leave the cooling to us</span></p>
+        <a class="btn btn-wa ct-go" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">马上 WhatsApp 我们</span><span class="e">Send the first WhatsApp</span></a>
         <ul class="ct-list">
           <li><span class="ct-ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><div class="ct-label"><span class="z">电话</span><span class="e">Phone</span></div><div class="ct-val"><a data-call data-num="call"></a></div></div></li>
           <li><span class="ct-ico"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span><div><div class="ct-label">WhatsApp</div><div class="ct-val"><a data-wa="general" data-num="whatsapp"></a></div></div></li>
@@ -597,9 +666,10 @@ html[lang=en] .eyebrow{text-transform:uppercase}
         </ul>
       </div>
     </div>
-    <footer class="foot">
-      © <span id="year"></span> KAH Air-cond &amp; Refrigerator Service · Seremban, Negeri Sembilan
-    </footer>
+  </div>
+  <!-- 页尾彩蛋：大字 KAH，摸一下字母会变凉 -->
+  <div class="bigmark">
+    <p class="kah-big" id="kah-big" aria-hidden="true"><span>K</span><span>A</span><span>H</span></p>
   </div>
 </section>
 </main>
@@ -607,29 +677,12 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 <a class="fab" data-wa="general" data-aria-zh="WhatsApp 我们" data-aria-en="WhatsApp us"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></a>
 <div class="mbar"><a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a></div>
 
-<!-- 冷气类型的相册 -->
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-bg" data-sheet-close></div>
-  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <button class="sheet-x" type="button" data-sheet-close data-aria-zh="关闭" data-aria-en="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <div class="sheet-head"><img id="sheet-img" alt=""><div><h2 id="sheet-title"></h2><p id="sheet-use"></p></div></div>
-    <div class="gallery" id="gallery"></div>
-    <a class="btn btn-wa" id="sheet-wa" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span id="sheet-wa-txt"></span></a>
-  </div>
-</div>
-
-<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-labelledby="zoom-cap">
-  <button class="sheet-x" type="button" data-aria-zh="关闭" data-aria-en="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-  <img id="zoom-img" alt="">
-  <p id="zoom-cap"></p>
-</div>
-
 <div class="egg" id="egg" hidden>
   <div class="egg-bg" data-egg-close></div>
   <div class="egg-card" role="dialog" aria-modal="true" aria-labelledby="egg-title" aria-describedby="egg-desc">
     <div class="egg-emoji" aria-hidden="true">🎉</div>
     <h2 id="egg-title"><span class="z">恭喜你发现彩蛋！</span><span class="e">You found the easter egg!</span></h2>
-    <p id="egg-desc"><span class="z">冷气玩够了吧 😆 换我们来照顾你的冷气：任何冷气免费检查，没有隐藏费用。</span><span class="e">Had enough fun with the aircond? 😆 Let us take care of yours: free check for any aircond, no hidden charges.</span></p>
+    <p id="egg-desc"><span class="z">冷气玩够了吧 😆 换我们来照顾你的冷气：任何冷气都可以免费检查，没有隐藏费用。</span><span class="e">Had enough fun with the aircond? 😆 Let us take care of yours: free check for any aircond, no hidden charges.</span></p>
     <div class="egg-actions">
       <a class="btn btn-wa" id="egg-wa" data-wa="egg"><span class="z">❄️ 预约免费检查</span><span class="e">❄️ Book a free check</span></a>
       <button class="btn btn-white" id="egg-close" type="button" data-egg-close><span class="z">继续玩 😝</span><span class="e">Keep playing 😝</span></button>
@@ -660,8 +713,8 @@ const waUrl = (text) => `https://wa.me/${intl(CONFIG.whatsapp)}?text=${encodeURI
 const tail = (l) => (l === 'zh' ? '\n\n公司/工厂名称：\n地址：' : '\n\nCompany / factory name:\nAddress: ');
 const OPENING = {
   general: { zh: '你好 KAH，我想咨询工厂冷气服务。', en: "Hi KAH, I'd like to ask about aircond service for our factory." },
-  egg: { zh: '你好 KAH，我想预约免费检查冷气（从网站彩蛋来的 😆）。', en: "Hi KAH, I'd like to book a free aircond check (found the website easter egg 😆)." },
-  visit: { zh: '你好 KAH，我们工厂的冷气想请你们派师傅上门看看。', en: "Hi KAH, we'd like you to send someone to check the aircond at our factory." },
+  egg: { zh: '你好 KAH，我想预约免费冷气检查（在网站上发现了彩蛋 😆）。', en: "Hi KAH, I'd like to book a free aircond check (found the website easter egg 😆)." },
+  visit: { zh: '你好 KAH，想请你们派师傅来我们工厂看看冷气。', en: "Hi KAH, we'd like you to send someone to check the aircond at our factory." },
 };
 function fillNumbers() {
   $$('[data-num]').forEach((el) => { el.textContent = CONFIG[el.dataset.num]; });
@@ -675,43 +728,28 @@ function updateWaLinks() {
 const FOUNDED = 2001;
 function fillYears() { const y = String(new Date().getFullYear() - FOUNDED); $$('[data-years]').forEach((el) => { el.textContent = y; }); }
 
-/* ===================== 冷气类型：按钮 + 相册 ===================== */
+/* ===================== 冷气类型：展示框 ===================== */
 const TYPES = [
-  { id: 'ducted', img: 'images/type-ducted.webp', name: { zh: '风管式', en: 'Ducted' }, use: { zh: '厂房、办公区', en: 'Plant floors, offices' }, photos: [
-    ['images/ceramtec-before.jpg', { zh: 'CeramTec 厂房 · 施工前', en: 'CeramTec plant · before' }],
-    ['images/ceramtec-after.jpg', { zh: 'CeramTec 厂房 · 风管完成后', en: 'CeramTec plant · ducting done' }],
-    ['images/ducted-60hp.jpg', { zh: '60HP 风管式机组', en: '60HP ducted unit' }],
-  ] },
-  { id: 'outdoor', img: 'images/type-outdoor.webp', name: { zh: '室外机 / 冷凝机组', en: 'Condensing units' }, use: { zh: '所有分体系统', en: 'Every split system' }, photos: [
-    ['images/hero-condensing-unit.jpg', { zh: '冷房用的冷凝机组', en: 'Condensing unit for a cool room' }],
-  ] },
-  { id: 'chiller', img: 'images/type-chiller.webp', name: { zh: '冷水机与工厂设备', en: 'Chillers & plant equipment' }, use: { zh: '工厂、冷房', en: 'Factories, cool rooms' }, photos: [
-    ['images/chiller.jpg', { zh: '新供应的冷水机组', en: 'Newly supplied chillers' }],
-    ['images/cooling-coil.jpg', { zh: '冷却盘管维修与改装', en: 'Cooling coil repair & modification' }],
-    ['images/wcpu-repair.jpg', { zh: '85HP 水冷机组维修', en: '85HP water-cooled unit repair' }],
-    ['images/air-dryer.jpg', { zh: '空气干燥机保养', en: 'Air dryer servicing' }],
-  ] },
-  { id: 'tower', img: 'images/type-tower.webp', name: { zh: '冷却塔', en: 'Cooling towers' }, use: { zh: '工厂', en: 'Factories' }, photos: [
-    ['images/cooling-tower.jpg', { zh: '冷却塔维修', en: 'Cooling tower repair' }],
-    ['images/hero-cooling-tower.jpg', { zh: '屋顶冷却塔保养', en: 'Rooftop cooling tower servicing' }],
-  ] },
-  { id: 'cassette', img: 'images/type-cassette.webp', name: { zh: '嵌入式', en: 'Ceiling cassette' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'ceiling', img: 'images/type-ceiling.webp', name: { zh: '吊顶式', en: 'Ceiling exposed' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'floor', img: 'images/type-floor.webp', name: { zh: '落地式', en: 'Floor-standing' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'wall', img: 'images/type-wall34.webp', name: { zh: '挂壁式', en: 'Wall-mounted' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'wall', img: 'images/photo-wall.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '挂在墙上，最常见的那种', en: 'On the wall, the most common kind' }, name: { zh: '挂壁式', en: 'Wall-mounted' }, use: { zh: '', en: '' } },
+  { id: 'cassette', img: 'images/photo-cassette.jpg', stock: 1, cr: 'CFEE (Westpoint) · CC BY-SA 4.0', what: { zh: '嵌在天花板里，四面出风', en: 'Set into the ceiling, blows four ways' }, name: { zh: '嵌入式', en: 'Ceiling cassette' }, use: { zh: '', en: '' } },
+  { id: 'ceiling', img: 'images/photo-ceiling.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '挂在天花板下面，一台吹一大片', en: 'Hangs under the ceiling, covers a wide area' }, name: { zh: '吊顶式', en: 'Ceiling exposed' }, use: { zh: '', en: '' } },
+  { id: 'floor', img: 'images/photo-floor.jpg', stock: 1, cr: 'Nameless245 · CC BY 4.0', what: { zh: '像柜子一样立在地上', en: 'Stands on the floor like a cabinet' }, name: { zh: '落地式', en: 'Floor-standing' }, use: { zh: '', en: '' } },
+  { id: 'outdoor', img: 'images/photo-outdoor.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '放在屋外的那一台，把热排出去', en: 'The unit outside that pushes the heat out' }, name: { zh: '室外机 / 冷凝机组', en: 'Condensing units' }, use: { zh: '所有分离式冷气', en: 'Every split system' } },
+  { id: 'ducted', img: 'images/photo-ducted.jpg', stock: 1, cr: 'pinqui · CC BY-SA 3.0', what: { zh: '机器藏在天花板上，用风管把冷风送到各处', en: 'Hidden above the ceiling; ducts carry cold air everywhere' }, name: { zh: '风管式', en: 'Ducted' }, use: { zh: '厂房、办公区', en: 'Plant floors, offices' } },
+  { id: 'chiller', img: 'images/photo-chiller.jpg', stock: 1, cr: 'P199 · Public domain', what: { zh: '先把水冷却，再用冷水给整个厂降温', en: 'Chills water, then uses it to cool the whole plant' }, name: { zh: '冷水机与工厂设备', en: 'Chillers & plant equipment' }, use: { zh: '工厂、冷房', en: 'Factories, cool rooms' } },
+  { id: 'tower', img: 'images/photo-tower.jpg', stock: 1, cr: 'Aloofmanish · CC BY-SA 4.0', what: { zh: '屋顶上的大水箱，帮冷水机散热', en: 'The big boxes on the roof that cool the chiller water' }, name: { zh: '冷却塔', en: 'Cooling towers' }, use: { zh: '工厂', en: 'Factories' } },
 ];
 const grid = $('#types-grid');
 function renderTypes() {
   grid.textContent = '';
   TYPES.forEach((t, i) => {
-    const n = t.photos.length;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'card type';
-    b.innerHTML = `<span class="type-img"><img src="${t.img}" width="640" height="520" loading="lazy" decoding="async" alt=""></span>
-      <span class="type-body"><span class="tn">${L(t.name)}</span>
-      <span class="more${n ? '' : ' none'}"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>${n ? (lang() === 'zh' ? `${n} 张现场照片` : `${n} site photo${n > 1 ? 's' : ''}`) : (lang() === 'zh' ? '照片整理中' : 'Photos coming soon')}</span></span>`;
-    b.addEventListener('click', () => { if (arcDragged) return; if (i === arcActive) openSheet(i, b); else arcGo(i); });
+    b.innerHTML = `<span class="type-img"><img src="${t.img}" width="800" height="640" loading="lazy" decoding="async" alt=""></span>
+      <span class="type-body"><span class="tn">${L(t.name)}</span></span>`;
+    /* 只当导航用：点旁边那张转到正中；正中那张点了不做事 */
+    b.addEventListener('click', () => { if (!arcDragged && i !== arcActive) arcGo(i); });
     grid.appendChild(b);
   });
   dots.textContent = '';
@@ -724,7 +762,7 @@ function renderTypes() {
   layoutArc();
 }
 
-/* 弧形焦点画廊：正中那台最大最近，两边沿弧线往后退 */
+/* 弧形展示框：正中那台最大最近，两边沿弧线往后退 */
 const dots = $('#arc-dots');
 let arcActive = 0, arcDragged = false;
 function layoutArc() {
@@ -770,91 +808,21 @@ grid.addEventListener('pointerup', (e) => {
 grid.addEventListener('pointercancel', () => { arcX = null; });
 let arcRaf = 0;
 window.addEventListener('resize', () => { if (!arcRaf) arcRaf = requestAnimationFrame(() => { arcRaf = 0; layoutArc(); }); });
-const sheet = $('#sheet');
-let sheetIdx = -1, sheetFrom = null, sheetTimer = 0;
-function renderSheetWa() {
-  if (sheetIdx < 0) return;
-  const t = TYPES[sheetIdx], l = lang();
-  $('#sheet-wa').href = waUrl((l === 'zh' ? `你好 KAH，我想咨询：${t.name.zh}。` : `Hi KAH, I'd like to ask about: ${t.name.en}.`) + tail(l));
-  $('#sheet-wa-txt').textContent = l === 'zh' ? `咨询${t.name.zh}` : `Ask about ${t.name.en}`;
+/* 展示框自己慢慢转：每 3.5 秒换下一台；客户一碰（点、拖、鼠标停在上面、键盘）就停，10 秒没动作再继续。
+   只在滑到这一区、网页在前面时才转 */
+{
+  const typesSec = $('#types');
+  let arcSeen = false, arcIdleUntil = 0, arcHover = false;
+  const arcHold = () => { arcIdleUntil = Date.now() + 10000; };
+  setInterval(() => {
+    if (reduced || !arcSeen || arcHover || document.hidden || Date.now() < arcIdleUntil) return;
+    arcGo(arcActive + 1);
+  }, 3500);
+  ['pointerdown', 'keydown', 'focusin'].forEach((ev) => typesSec.addEventListener(ev, arcHold));
+  grid.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') arcHover = true; });
+  grid.addEventListener('pointerleave', () => { if (arcHover) { arcHover = false; arcHold(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { arcSeen = es[es.length - 1].isIntersecting; }, { threshold: 0.4 }).observe(grid);
 }
-function renderSheet() {
-  const t = TYPES[sheetIdx];
-  $('#sheet-img').src = t.img;
-  $('#sheet-title').textContent = L(t.name);
-  $('#sheet-use').textContent = '';
-  const g = $('#gallery');
-  g.textContent = '';
-  if (t.photos.length) {
-    t.photos.forEach(([src, cap]) => {
-      const f = document.createElement('figure');
-      f.innerHTML = `<img src="${src}" alt="${L(cap)}" decoding="async"><figcaption>${L(cap)}</figcaption>`;
-      f.setAttribute('role', 'button');
-      f.tabIndex = 0;
-      f.setAttribute('aria-label', (lang() === 'zh' ? '放大：' : 'Enlarge: ') + L(cap));
-      const open = () => openZoom(src, L(cap), f);
-      f.addEventListener('click', open);
-      f.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
-      g.appendChild(f);
-    });
-  } else {
-    for (let k = 0; k < 3; k++) {
-      const f = document.createElement('figure');
-      f.className = 'empty';
-      f.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span>${lang() === 'zh' ? '现场照片待放' : 'Site photo coming soon'}</span>`;
-      g.appendChild(f);
-    }
-  }
-  renderSheetWa();
-}
-/* 照片放大：点任何地方或按 Esc 关闭 */
-const zoom = $('#zoom');
-let zoomFrom = null;
-function openZoom(src, cap, from) {
-  zoomFrom = from;
-  $('#zoom-img').src = src;
-  $('#zoom-img').alt = cap;
-  $('#zoom-cap').textContent = cap;
-  zoom.hidden = false;
-  $('.sheet-x', zoom).focus({ preventScroll: true });
-}
-function closeZoom() {
-  if (zoom.hidden) return false;
-  zoom.hidden = true;
-  if (zoomFrom) zoomFrom.focus({ preventScroll: true });
-  return true;
-}
-zoom.addEventListener('click', closeZoom);
-function sheetKey(ev) {
-  if (ev.key === 'Escape') { ev.preventDefault(); if (!closeZoom()) closeSheet(); return; }
-  if (!zoom.hidden) { if (ev.key === 'Tab') { ev.preventDefault(); $('.sheet-x', zoom).focus(); } return; }
-  if (ev.key === 'Tab') {
-    const f = $$('button, a[href]', sheet).filter((x) => x.offsetParent !== null);
-    const i = f.indexOf(document.activeElement);
-    ev.preventDefault();
-    f[ev.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 ? 0 : i + 1)].focus();
-  }
-}
-function openSheet(i, from) {
-  clearTimeout(sheetTimer);
-  sheetIdx = i; sheetFrom = from;
-  renderSheet();
-  sheet.hidden = false;
-  void sheet.offsetWidth;
-  sheet.classList.add('show');
-  document.body.style.overflow = 'hidden';
-  $('.sheet-x', sheet).focus({ preventScroll: true });
-  document.addEventListener('keydown', sheetKey);
-}
-function closeSheet() {
-  if (sheet.hidden) return;
-  sheet.classList.remove('show');
-  document.body.style.overflow = '';
-  document.removeEventListener('keydown', sheetKey);
-  sheetTimer = setTimeout(() => { sheet.hidden = true; sheetIdx = -1; }, reduced ? 0 : 320);
-  if (sheetFrom) sheetFrom.focus({ preventScroll: true });
-}
-$$('[data-sheet-close]').forEach((el) => el.addEventListener('click', closeSheet));
 
 /* ===================== 首页：住家墙上的冷气 + 会跟着你的风 ===================== */
 const hero = $('#home'), fx = $('#fx'), canvas = $('#wind'), ctx = canvas.getContext('2d');
@@ -877,7 +845,9 @@ function dropBooks() {
     if (f < BOOKS.frames - 1) requestAnimationFrame(tick);
   })(t0);
 }
-setTimeout(dropBooks, 9200);
+/* 从「真的看到首页」那一刻才开始计时（网页在背后先打开时不算），所以每次都看得到书倒下 */
+let booksArmed = false;
+function armBooks() { if (booksArmed || document.hidden) return; booksArmed = true; setTimeout(dropBooks, 9200); }
 
 // 以下坐标来自 Blender（占整张场景图的百分比）
 const QUAD = [[65.988, 36.998], [69.913, 36.493], [69.934, 38.551], [66.004, 39.022]];   // 屏幕：左上、右上、右下、左下
@@ -891,7 +861,6 @@ let targets = [], coldShape = { rx: 1, ry: 1, cy: 0 };
 let heroVisible = false, rafId = 0, lastNow = 0;
 let autoStarted = false, autoTimer = 0, autoRun = false;
 let hintDone = store.get('kah_hint_done') === '1', hintTimer = 0;
-let toggles = 0, eggShown = false;
 const ptr = { x: 0, y: 0, t: -1e9 };
 let bias = 0;
 
@@ -1056,20 +1025,54 @@ function userToggle() {
   clearTimeout(autoTimer); autoStarted = true; autoRun = false;
   setPower(!power);
   hideHintForever();
-  toggles += 1;
-  if (toggles === 4 && !eggShown) { eggShown = true; setTimeout(openEgg, reduced ? 0 : 450); }
 }
 ac.addEventListener('click', userToggle);
+/* 提示：只做提醒，不替客户开关冷气。一个「手指点两下」的圆点（两下相隔 0.5 秒）在冷气上：
+   首页一出现在屏幕上就马上点两下，之后每 10 秒再提醒一次；滑走就暂停，回到首页又马上提醒。
+   客户自己点过冷气就不再提醒（每次打开网页都会重来） */
+let tipGone = false, remindTimer = 0;
+const ghost = $('#ghost-tap');
+function remindNow() {
+  clearTimeout(remindTimer); remindTimer = 0;
+  if (tipGone || reduced) return;
+  ghost.classList.remove('go2'); void ghost.offsetWidth; ghost.classList.add('go2');
+  remindTimer = setTimeout(remindNow, 10000);
+}
+function remindPause() { clearTimeout(remindTimer); remindTimer = 0; }
 function scheduleHint() {}
-function hideHintForever() {}
-function startAuto() { if (autoStarted) return; autoStarted = true; autoTimer = setTimeout(() => { autoRun = true; setPower(true); }, 2200); }
+function hideHintForever() { tipGone = true; remindPause(); clearTimeout(hintTimer); ghost.classList.remove('go2'); }
+function startAuto() {
+  if (autoStarted || document.hidden) return; autoStarted = true;
+  autoTimer = setTimeout(() => {
+    const on = () => { autoRun = true; setPower(true); }; // 冷气自己开；提醒圆点另外跑（remindNow）
+    on();
+  }, 500);
+}
+/* 每次打开都从头播：离开超过 20 秒（切到别的分页、或网页被收到背后）再回来，
+   而且人还在首页那一屏，就整页重新开始：冷气关着、书还没倒 */
+let awayAt = 0, heroSeen = false;
+const goAway = () => { if (!awayAt) awayAt = Date.now(); };
+function comeBack() {
+  if (!awayAt) return;
+  const long = Date.now() - awayAt > 20000; awayAt = 0;
+  if (long && window.scrollY < window.innerHeight * 0.6) location.reload();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { goAway(); return; }
+  comeBack();
+  if (heroSeen) { startAuto(); armBooks(); }
+});
+window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 if ('IntersectionObserver' in window) {
   new IntersectionObserver((entries) => {
     const en = entries[entries.length - 1];
+    if (en.boundingClientRect.width === 0) { heroVisible = false; goAway(); return; } // 网页被藏起来了，不是滑走
+    comeBack();
     heroVisible = en.isIntersecting;
-    if (heroVisible) { ensureLoop(); if (en.intersectionRatio >= 0.2) startAuto(); }
+    if (!heroVisible) remindPause(); else if (en.intersectionRatio >= 0.2 && !remindTimer) remindNow();
+    if (heroVisible) { ensureLoop(); if (en.intersectionRatio >= 0.2) { heroSeen = true; startAuto(); armBooks(); } }
   }, { threshold: [0, 0.2, 0.5] }).observe(hero);
-} else { heroVisible = true; ensureLoop(); startAuto(); }
+} else { heroVisible = true; heroSeen = true; ensureLoop(); startAuto(); armBooks(); }
 
 function refresh() { measure(); render(false); }
 let resizeRaf = 0;
@@ -1119,7 +1122,6 @@ function applyLang(l, save) {
   $$('[data-aria-zh]').forEach((el) => el.setAttribute('aria-label', l === 'zh' ? el.dataset.ariaZh : el.dataset.ariaEn));
   $$('[data-alt-zh]').forEach((el) => { el.alt = l === 'zh' ? el.dataset.altZh : el.dataset.altEn; });
   updateWaLinks(); renderTypes();
-  if (sheetIdx >= 0) { renderSheet(); sheetFrom = grid.children[sheetIdx] || null; }
   if (save) store.set('kah_lang', l);
   refresh();
 }
@@ -1152,16 +1154,30 @@ if ('IntersectionObserver' in window && !reduced) {
 /* 滑到时淡入：标题先出来，下面的小字晚一点点 */
 if ('IntersectionObserver' in window && !reduced) {
   const titles = $$('.tr-title, #types .sec-title, #contact .sec-title');
-  const texts = $$('.clients-cap, #types .sec-desc, .ct-lead, #types .eyebrow, #contact .eyebrow');
+  const texts = $$('.clients-cap, #types .sec-desc, .ct-lead, #types .eyebrow, #contact .eyebrow, .vow-cap');
   titles.forEach((el) => el.classList.add('rise'));
   texts.forEach((el) => { el.classList.add('rise'); if (!el.classList.contains('eyebrow')) el.style.setProperty('--rd', '.15s'); });
   const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   [...titles, ...texts].forEach((el) => dio.observe(el));
 }
+/* 问题区标题：手机点一下「又出状况了」，再抖一次 */
+$$('.tr-title .l2').forEach((s) => s.addEventListener('click', () => { s.classList.remove('again'); void s.offsetWidth; s.classList.add('again'); }));
+/* 「你看不到的地方」6 点：滑到时一个接一个浮上来 */
+if ('IntersectionObserver' in window && !reduced) {
+  const vs = $$('.vow-list li');
+  vs.forEach((li, i) => { li.classList.add('rise'); li.style.setProperty('--rd', (i * 0.15).toFixed(2) + 's'); });
+  const vo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); vo.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  vs.forEach((li) => vo.observe(li));
+}
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.2).toFixed(2) + 's'));
 if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add('calm');
-$('#year').textContent = new Date().getFullYear();
+/* 页尾：手机上点一下大字 KAH 也会变凉（第 3 版：只有大字，碰到字母变凉，没有粒子） */
+(() => {
+  $$('#kah-big span').forEach((s) => s.addEventListener('click', () => {
+    s.classList.add('cool'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('cool'), 2600);
+  }));
+})();
 applyLang(lang(), false);
 if (reduced) { autoStarted = true; setPower(true); scheduleHint(); }
 else { for (let i = 0; i < 14; i++) spawnHeat(rand(0, 3)); }
