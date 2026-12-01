@@ -30,9 +30,6 @@ const CONFIG = {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23185FA5'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" as="image" href="images/hero-warm.webp" type="image/webp">
 <link rel="preload" as="image" href="images/hero-cool.webp" type="image/webp">
-<!-- 页尾大字 KAH 用的手写字（接近 logo 的笔刷字），只下载 K A H 三个字，很小；没网时退回系统的手写字 -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&text=KAH&display=swap">
 <style>
 :root{
   --bg:#F6FAFE;--bg-alt:#EDF5FC;--card:#FFFFFF;--line:#D5E3F0;
@@ -253,15 +250,20 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 /* 上面的问句压小、用暖色，像一句开场白；整区唯一的大字留给中间「这一天，可以不用这样过」 */
 .tr-title{margin:0;text-align:center;color:#9A3412;font-size:clamp(20px,4.6vw,28px);font-weight:700;line-height:1.4;letter-spacing:.02em;opacity:.85}
 @media(min-width:760px){.tr-title br{display:none}}
-/* KAH 的回答：不用客户去找。中间那句凉下来之后，每条消息底下一条接一条长出 KAH 的回复 */
-.trouble .msg{flex-wrap:wrap}
-.rep{flex:1 0 100%;display:flex;gap:9px;align-items:flex-start;max-height:0;margin:0;padding:0 12px;border-radius:14px;background:linear-gradient(135deg,#0C447C,#185FA5);opacity:0;overflow:hidden;transition:max-height .9s cubic-bezier(.2,.7,.2,1),opacity .7s ease .15s,margin .9s cubic-bezier(.2,.7,.2,1),padding .9s cubic-bezier(.2,.7,.2,1)}
-.rav{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--title);font-size:9.5px;font-weight:900;letter-spacing:.02em}
-.rep p{margin:0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.85)}
-.rep b{display:block;margin-bottom:1px;font-size:14.5px;color:#fff}
-#trouble .msg.replied{animation:none;opacity:1;transform:none}
-.msg.replied .rep{max-height:160px;margin-top:10px;padding:10px 12px 11px;opacity:1}
-@media(prefers-reduced-motion:reduce){.rep{transition:none}}
+
+/* ---------- 跟别家不一样的 4 点：首页按钮下面一排小标签。冷气开了、凉下来时一颗颗冒出来（像被冷风吹出来）；碰一下/鼠标停一下看说明 ---------- */
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none;max-width:34em}
+.perks li{position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid #D5E3F0;box-shadow:0 2px 8px rgba(12,68,124,.06);font-size:13px;font-weight:700;color:var(--title);cursor:help;outline:none;
+  opacity:0;transform:translateY(6px) scale(.96);transition:opacity .4s ease var(--pd,0s),transform .5s cubic-bezier(.2,1.4,.4,1) var(--pd,0s),border-color .2s,background-color .2s}
+.perks.in li{opacity:1;transform:none}
+.perks li .i{width:16px;height:16px;color:var(--cold);stroke-width:2}
+.perks li:hover,.perks li:focus-visible,.perks li.open{border-color:#9EC3E6;background:#fff}
+.perks .tip{position:absolute;left:0;top:calc(100% + 8px);z-index:6;width:max-content;max-width:min(280px,80vw);padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #D5E3F0;box-shadow:0 12px 30px rgba(12,68,124,.14);font-size:13.5px;font-weight:500;line-height:1.55;color:var(--text);
+  opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .2s,visibility 0s .2s;pointer-events:none}
+.perks li:hover .tip,.perks li:focus-visible .tip,.perks li.open .tip{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.perks li:hover,.perks li:focus-visible,.perks li.open{z-index:10}
+@media(max-width:759px){.perks{position:relative}.perks li{position:static}.perks .tip{left:0;right:0;top:auto;bottom:calc(100% + 8px);width:auto;max-width:none}}
+@media(prefers-reduced-motion:reduce){.perks li{opacity:1;transform:none;transition:none}}
 .orbit{position:relative;display:grid;gap:14px;margin-top:34px;
   grid-template-areas:"w1" "w2" "w3" "core" "w4" "w5" "w6"}
 .w1{grid-area:w1}.w2{grid-area:w2}.w3{grid-area:w3}.w4{grid-area:w4}.w5{grid-area:w5}.w6{grid-area:w6}
@@ -450,10 +452,10 @@ html[lang=en] .eyebrow{text-transform:uppercase}
 @media(min-width:760px){.contact .btn-wa{width:auto}}
 /* 页尾：大字 KAH（摸一下字母会变凉） */
 .bigmark{position:relative;margin-top:56px;-webkit-user-select:none;user-select:none}
-.kah-big{display:flex;justify-content:center;margin:0 0 -.2em;font-family:"Kaushan Script","Brush Script MT",cursive;font-size:clamp(130px,30vw,380px);font-weight:400;line-height:1;letter-spacing:.01em;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 92%);mask-image:linear-gradient(180deg,#000 35%,transparent 92%)}
-/* 颜色照 logo：金黄字身、青蓝描边、紫灰影子 */
-.kah-big span{color:#E2C24E;-webkit-text-stroke:.012em #1FA9C4;text-shadow:.035em .045em 0 rgba(96,80,120,.85);opacity:.82;cursor:default;transition:opacity 1.4s ease,text-shadow 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.kah-big span:hover,.kah-big span.cool{opacity:1;text-shadow:.035em .045em 0 rgba(96,80,120,.85),0 0 50px rgba(127,224,255,.55);transform:translateY(-.04em);transition-duration:.6s}
+.kah-big{display:flex;justify-content:center;margin:0 0 -.24em;font-size:clamp(130px,31vw,400px);font-weight:900;line-height:.9;letter-spacing:-.03em;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 92%);mask-image:linear-gradient(180deg,#000 35%,transparent 92%)}
+/* 跟上一版一样淡淡的大字，只是颜色换成 logo 的：上面青蓝、下面金黄 */
+.kah-big span{color:transparent;background:linear-gradient(180deg,#2BB4CC 10%,#4B8FB0 45%,#E2C24E 85%);-webkit-background-clip:text;background-clip:text;opacity:.16;cursor:default;transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.kah-big span:hover,.kah-big span.cool{opacity:.5;filter:drop-shadow(0 0 30px rgba(127,224,255,.45));transform:translateY(-.04em);transition-duration:.6s}
 @media(prefers-reduced-motion:reduce){.kah-big span{transition:none}}
 
 /* ---------- 电脑：右下角 WhatsApp；手机：底部 WhatsApp ---------- */
@@ -552,6 +554,17 @@ html[lang=en] .eyebrow{text-transform:uppercase}
       </h1>
       <p class="hero-lead"><span class="z">KAH 在森美兰做冷气，做了 <b data-years>25</b> 年。芙蓉、汝来、波德申，再远到淡边、瓜拉庇劳，厂房在哪里，师傅就到哪里。</span><span class="e">KAH has been doing aircond in Negeri Sembilan for <b data-years>25</b> years. Seremban, Nilai, Port Dickson, all the way out to Tampin and Kuala Pilah: wherever your plant is, we'll be there.</span></p>
       <div class="hero-cta"><a class="btn btn-wa" data-wa="visit"><svg class="i"><use href="#i-wa"/></svg><span class="z">请师傅上门看看</span><span class="e">Ask us to come and check</span></a></div>
+      <!-- 跟别家不一样的 4 点（用户亲口说的）：冷气一开、房间凉下来时，这 4 颗小标签一颗颗冒出来；碰一下看说明 -->
+      <ul class="perks" id="perks">
+        <li tabindex="0"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 10.5a6 6 0 0 1-12 0C6 9.5 12 3 12 3z"/></svg><span class="z">Alkaline 药水</span><span class="e">Alkaline chemical</span>
+          <span class="tip"><span class="z">不用 soda 药水。不伤铝片和铜管，洗得更干净，吹出来的风没有异味，冷气也更耐用。</span><span class="e">Not soda. Gentle on aluminium fins and copper pipes, cleans deeper, no odour in the air, and the unit lasts longer.</span></span></li>
+        <li tabindex="0"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l2.6 2 3.2-.3.9 3.1 2.6 1.9-1.2 3 1.2 3-2.6 1.9-.9 3.1-3.2-.3L12 21l-2.6-2-3.2.3-.9-3.1-2.6-1.9 1.2-3-1.2-3 2.6-1.9.9-3.1 3.2.3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span class="z">新加坡经验</span><span class="e">Singapore experience</span>
+          <span class="tip"><span class="z">师傅在新加坡做过，把那边的经验带回森美兰的厂房。</span><span class="e">Our technicians have worked in Singapore and bring that experience back to plants in Negeri Sembilan.</span></span></li>
+        <li tabindex="0"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="z">每种冷气都有保修</span><span class="e">Warranty on every type</span>
+          <span class="tip"><span class="z">每一种冷气都有保修，装的、修的，我们都负责到底。</span><span class="e">Every type of aircond comes with a warranty. Installed or repaired, we stand behind it.</span></span></li>
+        <li tabindex="0"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 3v18M12 8h3M12 12h3"/></svg><span class="z">每次都有记录</span><span class="e">Every job on record</span>
+          <span class="tip"><span class="z">装冷气、修冷气，每一次都记下来。想知道上次做了什么，问一声就查得到。</span><span class="e">Installs and repairs, every job is written down. Ask, and we'll tell you what was done last time.</span></span></li>
+      </ul>
     </div>
 
     <div class="stage" id="stage">
@@ -588,13 +601,13 @@ html[lang=en] .eyebrow{text-transform:uppercase}
     <div class="orbit">
       <div class="msg w1" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>09:12</time></p>
         <p class="say"><span class="z">冷气又坏？？整条线都停了！</span><span class="e">Aircond's down AGAIN?? The whole line has stopped!</span></p></div>
-        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">每一种冷气都有保修</span><span class="e">Every type of unit comes with a warranty</span></b><span class="z">装的、修的，我们都负责到底。</span><span class="e">Whether we installed it or repaired it, we stand behind it.</span></p></div></div>
+      </div>
       <div class="msg w2" style="--av:#B45309"><span class="av"><span class="z">主</span><span class="e">S</span></span><div><p class="who"><b><span class="z">生产主管</span><span class="e">Supervisor</span></b><time>10:05</time></p>
         <p class="say"><span class="z">师傅到底几点到？订单赶不完了！</span><span class="e">When is the technician coming? We can't make the orders!</span></p></div>
-        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">一条 WhatsApp，就安排师傅上门</span><span class="e">One WhatsApp and we send someone over</span></b><span class="z">说说厂里的情况，剩下的，交给我们。</span><span class="e">Tell us what's happening at your plant. Leave the rest to us.</span></p></div></div>
+      </div>
       <div class="msg w3" style="--av:#9A3412"><span class="av"><span class="z">工</span><span class="e">W</span></span><div><p class="who"><b><span class="z">员工</span><span class="e">Worker</span></b><time>13:40</time></p>
         <p class="say"><span class="z">热到头都晕了，真的做不下去……</span><span class="e">It's so hot I'm dizzy. I really can't keep going…</span></p></div>
-        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">我们用 Alkaline 药水洗</span><span class="e">We clean with alkaline chemical</span></b><span class="z">不用 soda 药水。洗得更干净，吹出来的风没有异味。</span><span class="e">Not soda chemical. It cleans deeper, and the air comes out with no odour.</span></p></div></div>
+      </div>
       <div class="core">
         <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
         <p class="core-big"><span class="z">这一天<br>可以不用这样过</span><span class="e">It doesn't have to<br>go like this</span></p>
@@ -604,13 +617,13 @@ html[lang=en] .eyebrow{text-transform:uppercase}
       </div>
       <div class="msg w4" style="--av:#B91C1C"><span class="av">QC</span><div><p class="who"><b>QC</b><time>14:18</time></p>
         <p class="say"><span class="z">这批又不合格，机器烫到不行。</span><span class="e">This batch failed again. The machines are boiling.</span></p></div>
-        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">先免费检查，找出问题在哪</span><span class="e">A free check first, to find what's wrong</span></b><span class="z">师傅在新加坡做过，经验带回森美兰的厂房。</span><span class="e">Our technicians have worked in Singapore and bring that experience to plants here.</span></p></div></div>
+      </div>
       <div class="msg w5" style="--av:#A16207"><span class="av"><span class="z">财</span><span class="e">F</span></span><div><p class="who"><b><span class="z">财务</span><span class="e">Finance</span></b><time><span class="z">月底</span><span class="e">Month-end</span></time></p>
         <p class="say"><span class="z">电费怎么又涨了？！谁来解释一下</span><span class="e">Why is the power bill up AGAIN?! Someone explain</span></p></div>
-        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">Alkaline 药水不伤铝片和铜管</span><span class="e">Alkaline chemical is gentle on fins and pipes</span></b><span class="z">冷气更耐用，钱花得更值。</span><span class="e">The unit lasts longer, so your money goes further.</span></p></div></div>
+      </div>
       <div class="msg w6" style="--av:#C2410C"><span class="av"><span class="z">老</span><span class="e">B</span></span><div><p class="who"><b><span class="z">老板</span><span class="e">Boss</span></b><time>17:30</time></p>
         <p class="say"><span class="z">上次保养是什么时候？没人记得？</span><span class="e">When was it last serviced? Nobody remembers?</span></p></div>
-        <div class="rep"><span class="rav">KAH</span><p><b><span class="z">我们记得，每一次都记下来</span><span class="e">We remember. Every job is written down</span></b><span class="z">装冷气、修冷气都有记录，一看就知道这台冷气的来龙去脉。</span><span class="e">Installs and repairs alike, so we know the unit's whole story at a glance.</span></p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1118,6 +1131,7 @@ hero.addEventListener('pointerleave', () => { ptr.t = -1e9; });
 function setPower(on) {
   power = on;
   scene.classList.toggle('on', on);
+  if (on) { const pk = $('#perks'); if (pk) setTimeout(() => pk.classList.add('in'), reduced ? 0 : 900); }
   ac.setAttribute('aria-pressed', String(on));
   if (reduced) { room = on ? T_SET : T_ROOM; render(false); } else ensureLoop();
 }
@@ -1266,17 +1280,15 @@ if ('IntersectionObserver' in window && !reduced) {
   const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   [...titles, ...texts].forEach((el) => dio.observe(el));
 }
-/* KAH 的回答：中间那句凉下来（.calm）之后约 1.2 秒，有回答的消息底下一条接一条长出回复，间隔 0.9 秒 */
-{
-  const tr = $('#trouble'), withRep = $$('.trouble .msg').filter((m) => m.querySelector('.rep'));
-  let done = false;
-  const reply = () => {
-    if (done) return; done = true;
-    withRep.forEach((m, i) => setTimeout(() => m.classList.add('replied'), reduced ? 0 : 1000 + i * 600));
-  };
-  if (tr.classList.contains('calm')) reply();
-  else new MutationObserver((_, mo) => { if (tr.classList.contains('calm')) { mo.disconnect(); reply(); } }).observe(tr, { attributes: true, attributeFilter: ['class'] });
-}
+/* 4 颗小标签：一颗颗错开冒出来；手机上点一下打开说明，点别处关掉 */
+(() => {
+  const perks = $('#perks'); if (!perks) return;
+  const items = $$('li', perks);
+  items.forEach((li, i) => li.style.setProperty('--pd', (i * 0.18).toFixed(2) + 's'));
+  if (reduced) perks.classList.add('in');
+  items.forEach((li) => li.addEventListener('click', (e) => { e.stopPropagation(); const was = li.classList.contains('open'); items.forEach((x) => x.classList.remove('open')); if (!was) li.classList.add('open'); }));
+  document.addEventListener('click', () => items.forEach((x) => x.classList.remove('open')));
+})();
 /* 安心：中间那句出来后，四周的消息一条接一条被打勾、摆正 */
 $$('.msg').forEach((m, i) => m.style.setProperty('--sd', (i * 0.2).toFixed(2) + 's'));
 if (reduced || !('IntersectionObserver' in window)) $('#trouble').classList.add('calm');
