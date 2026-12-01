@@ -791,13 +791,17 @@ function fillYears() { const y = String(new Date().getFullYear() - FOUNDED); $$(
 
 /* ===================== 冷气类型：按钮 + 相册 ===================== */
 const TYPES = [
+  { id: 'wall', img: 'images/photo-wall.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '挂在墙上，最常见的那种', en: 'On the wall, the most common kind' }, name: { zh: '挂壁式', en: 'Wall-mounted' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'cassette', img: 'images/photo-cassette.jpg', stock: 1, cr: 'CFEE (Westpoint) · CC BY-SA 4.0', what: { zh: '嵌在天花板里，四面出风', en: 'Set into the ceiling, blows four ways' }, name: { zh: '嵌入式', en: 'Ceiling cassette' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'ceiling', img: 'images/photo-ceiling.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '挂在天花板下面，一台吹一大片', en: 'Hangs under the ceiling, covers a wide area' }, name: { zh: '吊顶式', en: 'Ceiling exposed' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'floor', img: 'images/photo-floor.jpg', stock: 1, cr: 'Nameless245 · CC BY 4.0', what: { zh: '像柜子一样立在地上', en: 'Stands on the floor like a cabinet' }, name: { zh: '落地式', en: 'Floor-standing' }, use: { zh: '', en: '' }, photos: [] },
+  { id: 'outdoor', img: 'images/photo-outdoor.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '放在屋外的那一台，把热排出去', en: 'The unit outside that pushes the heat out' }, name: { zh: '室外机 / 冷凝机组', en: 'Condensing units' }, use: { zh: '所有分体系统', en: 'Every split system' }, photos: [
+    ['images/hero-condensing-unit.jpg', { zh: '冷房用的冷凝机组', en: 'Condensing unit for a cool room' }],
+  ] },
   { id: 'ducted', img: 'images/photo-ducted.jpg', stock: 1, cr: 'pinqui · CC BY-SA 3.0', what: { zh: '机器藏在天花板上，用风管把冷风送到各处', en: 'Hidden above the ceiling; ducts carry cold air everywhere' }, name: { zh: '风管式', en: 'Ducted' }, use: { zh: '厂房、办公区', en: 'Plant floors, offices' }, photos: [
     ['images/ceramtec-before.jpg', { zh: 'CeramTec 厂房 · 施工前', en: 'CeramTec plant · before' }],
     ['images/ceramtec-after.jpg', { zh: 'CeramTec 厂房 · 风管完成后', en: 'CeramTec plant · ducting done' }],
     ['images/ducted-60hp.jpg', { zh: '60HP 风管式机组', en: '60HP ducted unit' }],
-  ] },
-  { id: 'outdoor', img: 'images/photo-outdoor.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '放在屋外的那一台，把热排出去', en: 'The unit outside that pushes the heat out' }, name: { zh: '室外机 / 冷凝机组', en: 'Condensing units' }, use: { zh: '所有分体系统', en: 'Every split system' }, photos: [
-    ['images/hero-condensing-unit.jpg', { zh: '冷房用的冷凝机组', en: 'Condensing unit for a cool room' }],
   ] },
   { id: 'chiller', img: 'images/photo-chiller.jpg', stock: 1, cr: 'P199 · Public domain', what: { zh: '先把水变冷，再用冷水冷整个厂', en: 'Chills water, then uses it to cool the whole plant' }, name: { zh: '冷水机与工厂设备', en: 'Chillers & plant equipment' }, use: { zh: '工厂、冷房', en: 'Factories, cool rooms' }, photos: [
     ['images/chiller.jpg', { zh: '新供应的冷水机组', en: 'Newly supplied chillers' }],
@@ -809,10 +813,6 @@ const TYPES = [
     ['images/cooling-tower.jpg', { zh: '冷却塔维修', en: 'Cooling tower repair' }],
     ['images/hero-cooling-tower.jpg', { zh: '屋顶冷却塔保养', en: 'Rooftop cooling tower servicing' }],
   ] },
-  { id: 'cassette', img: 'images/photo-cassette.jpg', stock: 1, cr: 'CFEE (Westpoint) · CC BY-SA 4.0', what: { zh: '嵌在天花板里，四面出风', en: 'Set into the ceiling, blows four ways' }, name: { zh: '嵌入式', en: 'Ceiling cassette' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'ceiling', img: 'images/photo-ceiling.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '挂在天花板下面，一台吹一大片', en: 'Hangs under the ceiling, covers a wide area' }, name: { zh: '吊顶式', en: 'Ceiling exposed' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'floor', img: 'images/photo-floor.jpg', stock: 1, cr: 'Nameless245 · CC BY 4.0', what: { zh: '像柜子一样立在地上', en: 'Stands on the floor like a cabinet' }, name: { zh: '落地式', en: 'Floor-standing' }, use: { zh: '', en: '' }, photos: [] },
-  { id: 'wall', img: 'images/photo-wall.jpg', stock: 1, cr: 'Dinkun Chen · CC BY-SA 4.0', what: { zh: '挂在墙上，最常见的那种', en: 'On the wall, the most common kind' }, name: { zh: '挂壁式', en: 'Wall-mounted' }, use: { zh: '', en: '' }, photos: [] },
 ];
 const grid = $('#types-grid');
 function renderTypes() {
